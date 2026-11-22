@@ -48,6 +48,8 @@ def main():
         os.environ["ACWW_ROM"] = str(build / "acww_plus_release.nds")
         tests = [t + ["off"] if tuple(t[:2]) in RELEASE_OFF else t for t in TESTS]
         tests = [t for t in tests if not (tuple(t[:2]) in RELEASE_OFF and t[2] in ("bench", "day"))]
+    if region == "eu":
+        tests = tests + [["test_qol.py", "museum_duplicate", "museum_single", "museum_cancel"]]
     for t in tests:
         t0 = time.time()
         r = subprocess.run([sys.executable, str(T / t[0])] + t[1:], capture_output=True, text=True)

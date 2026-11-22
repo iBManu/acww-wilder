@@ -47,6 +47,20 @@ static const u32 s_item_value_orig[4] = {
 
 /* Fruit kind (0..4) and count of an item; count 0 = not fruit. */
 static int fruit_count(u16 item, int *kind) {
+#ifdef ACWW_EU_FEATURES
+    if (item>=0x1554 && item<=0x155C) {
+        *kind=12+item-0x1554;return 1;
+    }
+    if (item>=0x1618 && item<0x1660) {
+        *kind=12+((item-0x1618)>>3);return ((item-0x1618)&7)+2;
+    }
+    if (item >= EXOTIC_FIRST && item < EXOTIC_FIRST + EXOTIC_KINDS * 9) {
+        unsigned offset = item - EXOTIC_FIRST;
+        unsigned k = (offset * 57) >> 9;
+        *kind = 5 + k;
+        return offset - 9 * k + 1;
+    }
+#endif
     if (item >= FRUIT_FIRST && item <= FRUIT_LAST) {
         *kind = item - FRUIT_FIRST;
         return 1;
@@ -59,6 +73,12 @@ static int fruit_count(u16 item, int *kind) {
 }
 
 static u16 fruit_item(int kind, int count) {
+#ifdef ACWW_EU_FEATURES
+    if (kind>=12)
+        return count==1 ? 0x1554+kind-12 : 0x1618 + (kind-12)*8+count-2;
+    if (kind >= 5)
+        return EXOTIC_FIRST + (kind - 5) * 9 + count - 1;
+#endif
     return count == 1 ? FRUIT_FIRST + kind : FRUIT_STACK_FIRST + kind * 8 + count - 2;
 }
 
@@ -103,7 +123,14 @@ int hook_item_value(const u16 *item) {
 
 /* Hook: the pockets screen's "what does dropping the held item on the player do" (3 calls). Stacks are eaten. */
 int hook_equip_kind(u8 *ps) {
-    if (ps[PS_HELD_STATE] == 2 && ps[PS_HELD_FROM] == 0 && stack_less_one(*(u16 *)(ps + PS_HELD_ITEM))) {
+    u16 item = *(u16 *)(ps + PS_HELD_ITEM);
+    int fruit_kind=-1;
+    fruit_count(item,&fruit_kind);
+    if (ps[PS_HELD_STATE] == 2 && ps[PS_HELD_FROM] == 0 && (stack_less_one(item)
+#ifdef ACWW_EU_FEATURES
+            || exotic_ordinal(item) >= 0
+#endif
+            ) && fruit_kind<12) {
         return EQUIP_EAT;
     }
     return FN_EQUIP_KIND(ps);
@@ -124,6 +151,9 @@ int hook_queue_eat(const u16 *item) {
 u16 hook_equip_result(u8 *ps, int kind, u32 item) {
     u16 rest = stack_less_one((u16)item);
     u16 held = FN_EQUIP_RESULT(ps, kind, item);
+    if (kind == 5 && held == ITEM_BRUSH) {
+        return ITEM_EMPTY;
+    }
     return (kind == EQUIP_EAT && rest) ? rest : held;
 }
 
@@ -144,5 +174,11 @@ int hook_bury_field_ids(s16 *obj, s16 *obj2, u32 item) {
     if (fruit_count((u16)item, &kind) >= 2) {
         item = fruit_item(kind, 1);
     }
+#ifdef ACWW_EU_FEATURES
+    if (exotic_ordinal(item) >= 0 && exotic_tree_record()) {
+        *obj = item; /* Keep the species in the request until the tile is granted. */
+        return 1;
+    }
+#endif
     return FN_BURY_FIELD_IDS(obj, obj2, item);
 }

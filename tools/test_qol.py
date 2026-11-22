@@ -151,10 +151,9 @@ def to_blathers(e):
     e.press("a", hold=6, after=100)               # choices shown
 
 
-def museum_run(tag, choice_downs, marks, pick, expect):
-    """Opens Blathers' picker (choice index choice_downs), X on the slots in marks, A on pick, then A through the
-    talk (yes / "Sure is!" / "Yep!" are the defaults). expect(before, after) checks the pockets."""
-    pokes = {0xC + 0x1B22 + 2 * i: (MUSEUM_POCKET[i] if i < len(MUSEUM_POCKET) else 0xFFF1) for i in range(15)}
+def museum_run(tag, choice_downs, marks, pick, expect, items=MUSEUM_POCKET, cancel=False):
+    """Visit Blathers and select the requested slots in his tray (EU) or picker (US)."""
+    pokes = {0xC + 0x1B22 + 2 * i: (items[i] if i < len(items) else 0xFFF1) for i in range(15)}
     save = prepare_save(BUILD / f"test_qol_{tag}.sav", pokes=pokes)
     with Emu(ROM_PLUS, str(save), tag=f"qol_{tag}") as e:
         e.boot_to_town()
@@ -162,7 +161,9 @@ def museum_run(tag, choice_downs, marks, pick, expect):
         for _ in range(choice_downs):
             e.press("down", hold=6, after=30)
         e.press("a", hold=6, after=200)           # the topic
-        armed = {l.split()[1]: int(l.split()[0], 16) for l in open(BUILD / "heap.map")}["s_armed"]
+        batch = REGION == "eu"
+        with (BUILD / "heap.map").open() as symbols:
+            armed = {l.split()[1]: int(l.split()[0], 16) for l in symbols}["s_batch_mode" if batch else "s_armed"]
         for _ in range(20):                       # A through the talk until the picker is requested
             if e.u8(armed):
                 break
@@ -170,14 +171,16 @@ def museum_run(tag, choice_downs, marks, pick, expect):
         e.press("a", hold=6, after=400)           # "...what you wish to donate!" -> the picker fades in
         before = pockets(e)
         cur = 0
-        for slot in sorted(marks) + [pick]:
+        for slot in sorted(marks | {pick}) if batch else sorted(marks) + [pick]:
             while cur < slot:
                 e.press("right", hold=6, after=30)
                 cur += 1
-            if slot in marks and slot != pick:
+            if batch:
+                e.press("y", hold=6, after=30)   # move to the other grid
+            elif slot in marks and slot != pick:
                 e.press("x", hold=6, after=30)
         e.shot(f"{tag}_marked")
-        e.press("a", hold=6, after=200)           # pick
+        e.press(("b" if cancel else "start") if batch else "a", hold=6, after=200)
         for _ in range(60):
             e.press("a", hold=6, after=110)
         e.shot(f"{tag}_end")
@@ -199,7 +202,7 @@ STAGES = {
     # "Check a fossil!": the first unassessed fossil marked, the second picked: both assessed (and, A being the
     # default answer, then donated too: assessed fossils or empty slots)
     "museum_assess": lambda: museum_run("museum_assess", 1, {2}, 3, lambda b, a: all(
-        is_fossil(x) or x == 0xFFF1 for x in a[2:4]) and a[:2] == b[:2] and a[4:6] == b[4:6]),
+        is_fossil(x) or (REGION != "eu" and x == 0xFFF1) for x in a[2:4]) and a[:2] == b[:2] and a[4:6] == b[4:6]),
     "nook": nook_run,
     # a 1,000 bag already in slot 1: it becomes a 2,000 bag
     "bells": lambda: bells_run("bells", [FILLER, BAG_1000, FILLER], [FILLER, BAG_1000 + 1, FILLER]),
@@ -228,6 +231,17 @@ STAGES = {
     # dropping a stack drops all of it
     "fruit_drop": lambda: pocket_menu_run("fruit_drop", apples(3), False, 1, 0xFFF1, ((2, 10), apples(3))),
 }
+
+if REGION == "eu":
+    STAGES.update({
+        "museum_duplicate": lambda: museum_run("museum_duplicate", 0, {0}, 1,
+            lambda b, a: sorted(a[:2]) == sorted([b[0], 0xFFF1]) and a[2:] == b[2:],
+            items=[0x12E8, 0x12E8, FILLER]),
+        "museum_single": lambda: museum_run("museum_single", 1, set(), 0,
+            lambda b, a: is_fossil(a[0]) and a[1:] == b[1:], items=[0x1549, FILLER]),
+        "museum_cancel": lambda: museum_run("museum_cancel", 1, set(), 0,
+            lambda b, a: a == b, items=[0x1549, FILLER], cancel=True),
+    })
 
 
 def main():

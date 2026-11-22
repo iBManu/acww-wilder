@@ -204,6 +204,12 @@ def link_elf_object(obj_path: Path, base_addr: int, externs=None, relocs_out=Non
             if r_type == 2:  # R_ARM_ABS32
                 addend = r_addend if is_rela else struct.unpack_from("<i", t_buf, r_offset)[0]
                 val = (S + addend) & 0xFFFFFFFF
+                # mwccarm's -thumb objects use even STT_FUNC values. Absolute
+                # function pointers (including tail calls via BX) still need
+                # the Thumb bit. Keep symbol addresses and BL destinations even.
+                if sym["info"] & 0xF == 2 and 0 < sym["shndx"] < len(sections):
+                    if sections[sym["shndx"]]["flags"] & 0x4:  # SHF_EXECINSTR
+                        val |= 1
                 struct.pack_into("<I", t_buf, r_offset, val)
                 if relocs_out is not None and not sym["external"] and sym["shndx"] != 0xFFF1:   # SHN_ABS stays
                     relocs_out.append(P - base_addr)
@@ -240,11 +246,12 @@ def module_info():
 
 
 def apply_patches(syms):
-    from patches import PATCHES, RELEASE_DISABLED
+    from patches import PATCHES, RELEASE_DISABLED, EU_PATCHES, EU_REPLACED_HOOKS, EU_REPLACED_SITES
     mods = module_info()
     data = {}
     skip = [x for x in os.environ.get("ACWW_SKIP", "").split(",") if x]   # experiments: skip patches by value
-    for mod, addr, kind, expect, value, note in PATCHES:
+    patches = [p for p in PATCHES if p[4] not in EU_REPLACED_HOOKS and p[:2] not in EU_REPLACED_SITES] + EU_PATCHES if REGION == "eu" else PATCHES
+    for mod, addr, kind, expect, value, note in patches:
         if REGION_ADDR is not None:      # EU module, address and bytes -> this region's
             if REGION_EXPECT.get(addr, "") is None:
                 print(f"      NONE  {mod} 0x{addr:08X} {value} (no counterpart in {REGION}: remap_region.ABSENT)")
@@ -266,10 +273,10 @@ def apply_patches(syms):
         exp = bytes.fromhex(expect)
         if buf[off: off + len(exp)] != exp:
             raise RuntimeError(f"{mod} 0x{addr:08X}: expected {expect}, found {buf[off:off+len(exp)].hex()} ({note})")
-        if kind == "bl":
+        if kind in ("bl", "bl_r4", "bl_r5"):
             if value not in syms:
                 raise RuntimeError(f"missing payload symbol {value}")
-            new = encode_thumb_bl(addr, syms[value])
+            new = encode_thumb_bl(addr, syms[value if kind == "bl" else f"{value}_{kind}"])
         elif kind == "ptr":
             new = struct.pack("<I", syms[value] | 1)
         elif kind == "dptr":
@@ -291,20 +298,35 @@ def apply_patches(syms):
 def apply_file_patches():
     """Restores the files edited by the previous build, then applies tools/file_patches.py on fresh copies."""
     import file_patches
-    from file_patches import FILE_PATCHES
+    from file_patches import FILE_PATCHES, EU_FILE_PATCHES
     file_patches.LANGS = regions.REGIONS[REGION]["langs"]
     src = VANILLA_EXTRACTED / "files"
     dst = EXTRACTED_DIR / "files"
     log = BUILD_DIR / "files_modified.txt"
     if log.exists():
         for rel in log.read_text().split():
-            shutil.copyfile(src / rel, dst / rel)
+            if (src / rel).exists():
+                shutil.copyfile(src / rel, dst / rel)
+            else:
+                (dst / rel).unlink(missing_ok=True)
     done = []
-    for fn in FILE_PATCHES:
+    for fn in FILE_PATCHES + (EU_FILE_PATCHES if REGION == "eu" else []):
         for rel in fn(src, dst):
             done.append(str(rel).replace(chr(92), "/"))
             print(f"      files/{done[-1]}  ({fn.__name__})")
     log.write_text(chr(10).join(done) + chr(10))
+    # dsd creates FNT names for new files but writes their FAT extents only
+    # when they are present in the physical path order.
+    order = EXTRACTED_DIR / "path_order.txt"
+    entries = order.read_text().splitlines()
+    known = set(entries)
+    entries.extend("/" + rel for rel in done if "/" + rel not in known)
+    order.write_text("\n".join(entries) + "\n")
+
+    catalog = ROOT_DIR / "translations" / "texts.csv"
+    if catalog.is_file():
+        from mod_text import apply
+        print(f"      Applied {apply(catalog, src, dst, done, REGION)} edited text entries")
 
 
 def region_sources():
@@ -315,7 +337,7 @@ def region_sources():
         return src
     out = BUILD_DIR / "src"
     for p in sorted(src.rglob("*")):
-        if p.suffix not in (".c", ".h"):
+        if p.suffix not in (".c", ".h") or p.name.startswith("eu_"):
             continue
         rel = p.relative_to(src)
         text = regions.translate_c(p.read_text(encoding="utf-8"), REGION_ADDR, f"src/{rel.as_posix()}")
@@ -343,7 +365,7 @@ HEAP_OBJ_O = BUILD_DIR / "acww_heap.o"
 regions.make_vanilla(REGION)            # the US files are extracted from the owner's dump on first use
 _CONSTS = regions.build_constants(REGION)
 HEAP_CODE_BASE = _CONSTS["HEAP_CODE_BASE"]              # EU 0x0229F9A0
-HEAP_CODE_RESERVE = 0x2000
+HEAP_CODE_RESERVE = 0x10400 if REGION == "eu" else 0x2000
 ARENA_LO_LITERAL = _CONSTS["ARENA_LO_LITERAL"]          # EU 0x02117BD8, unk_autoload_2: SDK main arena lo
                                                         # (OS_InitArena / OS_GetInitArenaLo)
 AUTOLOAD2_BASE = _CONSTS["AUTOLOAD2_BASE"]              # EU 0x020E8180
@@ -355,12 +377,26 @@ HX_EXPORTS = ["hx_claim_vram", "hx_can_place", "hx_load_model", "hx_is_seat_mode
 
 def build_heap_code(itcm_syms):
     """src/heap/*.c -> autoload 4 at HEAP_CODE_BASE; the SDK main arena starts HEAP_CODE_RESERVE later."""
-    files = sorted(p for p in (SRC_DIR / "heap").glob("*.c"))
-    HEAP_UNITY_C.write_text("".join(f'#include "{p.as_posix()}"' + chr(10) for p in files))
+    files = sorted(p for p in (SRC_DIR / "heap").glob("*.c")
+                   if (REGION == "eu" and p.name != "museum_bulk.c")
+                   or (REGION != "eu" and not p.name.startswith("eu_")))
+    defines = "#define ACWW_EU_FEATURES 1\n" if REGION == "eu" else ""
+    HEAP_UNITY_C.write_text(defines + "".join(f'#include "{p.as_posix()}"' + chr(10) for p in files))
     compile_c_source(HEAP_UNITY_C, HEAP_OBJ_O)
     table = 4 * (1 + len(HX_EXPORTS))
     image, syms, _ = link_elf_object(HEAP_OBJ_O, HEAP_CODE_BASE + table, externs=itcm_syms)
     blob = struct.pack(f"<{1 + len(HX_EXPORTS)}I", HX_MAGIC, *[syms[n] | 1 for n in HX_EXPORTS]) + image
+    if REGION == "eu":
+        from patches import EU_PATCHES
+        # Some inlined scene checks retain the selected furniture in a saved register.
+        # The veneer passes it to C without clobbering LR or the saved registers.
+        for _, _, kind, _, symbol, _ in EU_PATCHES:
+            if kind not in ("bl_r4", "bl_r5") or f"{symbol}_{kind}" in syms:
+                continue
+            blob += bytes(-len(blob) % 4)
+            syms[f"{symbol}_{kind}"] = HEAP_CODE_BASE + len(blob)
+            blob += struct.pack("<HHHHI", 0x1C20 if kind == "bl_r4" else 0x1C28,
+                                0x4B01, 0x4718, 0x46C0, syms[symbol] | 1)
     if len(blob) > HEAP_CODE_RESERVE:
         raise RuntimeError(f"heap code is {len(blob)} bytes, reserve is {HEAP_CODE_RESERVE}")
     # dsd orders autoloads by index, and the crt0 handles them in that order. The main BSS clear (vanilla autoload
@@ -432,6 +468,7 @@ def main():
     if end_addr > ITCM_END_ADDR:
         raise RuntimeError(f"Payload overflows ITCM end 0x{ITCM_END_ADDR:08X}!")
 
+
     print("[3/4] Patching binaries (fresh vanilla copies + tools/patches.py)...")
     vanilla_itcm = (VANILLA_EXTRACTED / "arm9" / "itcm.bin").read_bytes()
     if len(vanilla_itcm) > PAYLOAD_OFFSET_IN_ITCM:
@@ -448,7 +485,53 @@ def main():
     shutil.copyfile(VANILLA_EXTRACTED / "arm9" / "arm9.yaml", EXTRACTED_DIR / "arm9" / "arm9.yaml")
     shutil.copyfile(VANILLA_EXTRACTED / "arm9_overlays" / "overlays.yaml", EXTRACTED_DIR / "arm9_overlays" / "overlays.yaml")
     heap_syms = build_heap_code(syms)
-    apply_patches({**heap_syms, **syms})    # hooks can point at ITCM or code-home functions
+    storage_blob = None
+    if REGION == "eu":
+        obj=BUILD_DIR/"home_storage_ui.o"
+        compile_c_source(SRC_DIR/"storage/ui.c",obj)
+        # mwcc declares undefined functions as STT_NOTYPE. Unlike a direct BL,
+        # its imported tail calls use BX and require an explicit Thumb bit.
+        imports=("fruit_count","home_storage_capacity","home_storage_items","home_storage_changed",
+                 "body_colors_refresh","home_wardrobe_apply","home_storage_open","inventory_extra_mode",
+                 "inventory_storage_leaving","look_change")
+        exports={**heap_syms,**syms}
+        storage_blob, storage_syms, _ = link_elf_object(obj,0x0229B340,
+            externs={name:exports[name]|1 for name in imports})
+        if 0x0229B340+len(storage_blob)>HEAP_CODE_BASE:
+            raise RuntimeError("Home storage UI overlaps the permanent code arena")
+        heap_syms.update({n:a for n,a in storage_syms.items() if n and not n.startswith(("@","."))
+                          and 0x0229B340<=a<0x0229B340+len(storage_blob)})
+        (BUILD_DIR/"heap.map").write_text("".join(f"0x{a:08X} {n}\n" for n,a in sorted(heap_syms.items(),key=lambda kv:kv[1])))
+    catalog_blob=None
+    if REGION=="eu":
+        obj=BUILD_DIR/"home_storage_catalog.o"
+        compile_c_source(SRC_DIR/"storage/catalog.c",obj)
+        imports=("home_storage_capacity","home_storage_items","home_storage_changed","home_storage_open",
+                 "inventory_extra_mode","inventory_catalog_leaving","hook_inventory_child_closed",
+                 "home_wardrobe_mode","home_wardrobe_apply","look_change","body_colors_refresh","inventory_storage_leaving")
+        catalog_blob,catalog_syms,_=link_elf_object(obj,0x0229B980,externs={n:({**heap_syms,**syms})[n]|1 for n in imports})
+        if 0x0229B980+len(catalog_blob)>HEAP_CODE_BASE:raise RuntimeError("Storage catalog overlaps permanent heap code")
+        heap_syms.update({n:a for n,a in catalog_syms.items() if n and not n.startswith(("@",".")) and 0x0229B980<=a<0x0229B980+len(catalog_blob)})
+    apply_patches({**heap_syms, **syms})
+    if storage_blob is not None:
+        overlay=EXTRACTED_DIR/"arm9_overlays/ov102.bin"
+        original=overlay.read_bytes()
+        if len(original)!=0x2A40:raise RuntimeError("Unexpected storage overlay layout")
+        overlay.write_bytes(original+bytes(0xE0)+storage_blob)
+        table=EXTRACTED_DIR/"arm9_overlays/overlays.yaml"
+        value=table.read_text()
+        pattern=r"(  - id: 102\n    base_address: 36276256\n    code_size: )10816(\n    bss_size: )224"
+        value,count=re.subn(pattern,lambda m:m[1]+str(len(original)+0xE0+len(storage_blob))+m[2]+"0",value)
+        if count!=1:raise RuntimeError("Unexpected storage overlay table")
+        table.write_text(value)
+    # hooks can point at ITCM or code-home functions
+    if REGION=="eu":
+        from calendar_relocate import relocate_calendar
+        relocate_calendar(EXTRACTED_DIR)
+    if catalog_blob is not None:
+        from storage_catalog_patches import patch_catalog
+        patch_catalog(EXTRACTED_DIR,catalog_blob,heap_syms,encode_thumb_bl)
+        (BUILD_DIR/"heap.map").write_text("".join(f"0x{a:08X} {n}\n" for n,a in sorted(heap_syms.items(),key=lambda kv:kv[1])))
     if os.environ.get("ACWW_NO_FILES") != "1":
         apply_file_patches()
 

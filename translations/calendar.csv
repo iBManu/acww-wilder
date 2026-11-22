@@ -1,0 +1,42 @@
+﻿key,max_chars,ENG,FRN,GER,ITA,SPN
+posts,12,Posts,Notes,Brett,Avvisi,Anuncios
+calendar,9,Calendar,Calend.,Kalend.,Calend.,Calend.
+empty_day,30,No events.,Aucun evenement.,Keine Termine.,Nessun evento.,No hay eventos.
+birthday,12,Birthday!,Anniversaire,Geburtstag,Compleanno,Cumpleanos
+help,30,L/R: Month  A: Next  B: Posts,L/R: Mois  A: Suite  B: Notes,L/R: Monat  A: Mehr  B: Brett,L/R: Mese  A: Altro  B: Avvisi,L/R: Mes  A: Otro  B: Anuncios
+open_calendar,14,Calendar,Calendrier,Kalender,Calendario,Calendario
+legend,30,* Birthday  + Event,* Anniversaire  + Evenement,* Geburtstag  + Fest,* Compleanno  + Evento,* Cumpleanos  + Evento
+today,30,Today,Auj.,Heute,Oggi,Hoy
+january,14,January,Janvier,Januar,Gennaio,Enero
+february,14,February,Fevrier,Februar,Febbraio,Febrero
+march,14,March,Mars,Marz,Marzo,Marzo
+april,14,April,Avril,April,Aprile,Abril
+may,14,May,Mai,Mai,Maggio,Mayo
+june,14,June,Juin,Juni,Giugno,Junio
+july,14,July,Juillet,Juli,Luglio,Julio
+august,14,August,Aout,August,Agosto,Agosto
+september,14,September,Septembre,September,Settembre,Septiembre
+october,14,October,Octobre,Oktober,Ottobre,Octubre
+november,14,November,Novembre,November,Novembre,Noviembre
+december,14,December,Decembre,Dezember,Dicembre,Diciembre
+sunday,3,Su,Di,So,Do,Do
+monday,3,Mo,Lu,Mo,Lu,Lu
+tuesday,3,Tu,Ma,Di,Ma,Ma
+wednesday,3,We,Me,Mi,Me,Mi
+thursday,3,Th,Je,Do,Gi,Ju
+friday,3,Fr,Ve,Fr,Ve,Vi
+saturday,3,Sa,Sa,Sa,Sa,Sa
+fishing_tourney,30,Fishing Tourney,Tournoi de peche,Angelturnier,Torneo di pesca,Torneo de Pesca
+bug_off,30,Bug-Off,Insectosafari,Insektikus-Turnier,Insettomania,Caza de Bichos
+flea_market,30,Flea Market,Marche aux puces,Flohmarkt,Mercatino,Mercadillo
+la_di_day,30,La-Di-Day,Jour tralalere,La-Di-Tag,Giorno della musica,Dia Lalala
+yay_day,30,Yay Day,Jour de l amitie,Schmeicheltag,Giorno dei complimenti,Dia del Peloteo
+flower_fest,30,Flower Fest,Fete des fleurs,Blumenfest,Festa dei fiori,Festival de las Flores
+fireworks,30,Fireworks Show,Feu d artifice,Feuerwerk,Fuochi artificiali,Fuegos Artificiales
+acorn_festival,30,Acorn Festival,Fete du chene,Eichenfest,Festa delle ghiande,Festival de las Bellotas
+bright_nights,30,Bright Nights,Nuits phares,Lichterwoche,Notti luminose,Noches con Encanto
+countdown,30,New Year'S Eve,Reveillon,Silvester,San Silvestro,Nochevieja
+new_year,30,New Year'S Day,Nouvel An,Neujahr,Capodanno,Ano Nuevo
+halloween,30,Halloween,Halloween,Halloween,Halloween,Halloween
+christmas,30,Christmas,Noel,Weihnachten,Natale,Navidad
+concert,30,K.K. Slider concert,Concert de Keke,K.K.-Konzert,Concerto di K.K.,Concierto de Totakeke

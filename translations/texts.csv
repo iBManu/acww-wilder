@@ -1,0 +1,1301 @@
+region;file;id;text
+eu;item_info/ENG/dma.bin;0x156E;2 apples
+eu;item_info/ENG/dma.bin;0x156F;3 apples
+eu;item_info/ENG/dma.bin;0x1570;4 apples
+eu;item_info/ENG/dma.bin;0x1571;5 apples
+eu;item_info/ENG/dma.bin;0x1572;6 apples
+eu;item_info/ENG/dma.bin;0x1573;7 apples
+eu;item_info/ENG/dma.bin;0x1574;8 apples
+eu;item_info/ENG/dma.bin;0x1575;9 apples
+eu;item_info/ENG/dma.bin;0x1576;2 oranges
+eu;item_info/ENG/dma.bin;0x1577;3 oranges
+eu;item_info/ENG/dma.bin;0x1578;4 oranges
+eu;item_info/ENG/dma.bin;0x1579;5 oranges
+eu;item_info/ENG/dma.bin;0x157A;6 oranges
+eu;item_info/ENG/dma.bin;0x157B;7 oranges
+eu;item_info/ENG/dma.bin;0x157C;8 oranges
+eu;item_info/ENG/dma.bin;0x157D;9 oranges
+eu;item_info/ENG/dma.bin;0x157E;2 pears
+eu;item_info/ENG/dma.bin;0x157F;3 pears
+eu;item_info/ENG/dma.bin;0x1580;4 pears
+eu;item_info/ENG/dma.bin;0x1581;5 pears
+eu;item_info/ENG/dma.bin;0x1582;6 pears
+eu;item_info/ENG/dma.bin;0x1583;7 pears
+eu;item_info/ENG/dma.bin;0x1584;8 pears
+eu;item_info/ENG/dma.bin;0x1585;9 pears
+eu;item_info/ENG/dma.bin;0x1586;2 peaches
+eu;item_info/ENG/dma.bin;0x1587;3 peaches
+eu;item_info/ENG/dma.bin;0x1588;4 peaches
+eu;item_info/ENG/dma.bin;0x1589;5 peaches
+eu;item_info/ENG/dma.bin;0x158A;6 peaches
+eu;item_info/ENG/dma.bin;0x158B;7 peaches
+eu;item_info/ENG/dma.bin;0x158C;8 peaches
+eu;item_info/ENG/dma.bin;0x158D;9 peaches
+eu;item_info/ENG/dma.bin;0x158E;2 cherries
+eu;item_info/ENG/dma.bin;0x158F;3 cherries
+eu;item_info/ENG/dma.bin;0x1590;4 cherries
+eu;item_info/ENG/dma.bin;0x1591;5 cherries
+eu;item_info/ENG/dma.bin;0x1592;6 cherries
+eu;item_info/ENG/dma.bin;0x1593;7 cherries
+eu;item_info/ENG/dma.bin;0x1594;8 cherries
+eu;item_info/ENG/dma.bin;0x1595;9 cherries
+eu;item_info/ENG/dma.bin;0x1596;paintbrush
+eu;item_info/ENG/dma.bin;0x1597;works gyroid
+eu;item_info/ENG/dma.bin;0x1598;lemon
+eu;item_info/ENG/dma.bin;0x1599;2 lemons
+eu;item_info/ENG/dma.bin;0x159A;3 lemons
+eu;item_info/ENG/dma.bin;0x159B;4 lemons
+eu;item_info/ENG/dma.bin;0x159C;5 lemons
+eu;item_info/ENG/dma.bin;0x159D;6 lemons
+eu;item_info/ENG/dma.bin;0x159E;7 lemons
+eu;item_info/ENG/dma.bin;0x159F;8 lemons
+eu;item_info/ENG/dma.bin;0x15A0;9 lemons
+eu;item_info/ENG/dma.bin;0x15A1;lychee
+eu;item_info/ENG/dma.bin;0x15A2;2 lychees
+eu;item_info/ENG/dma.bin;0x15A3;3 lychees
+eu;item_info/ENG/dma.bin;0x15A4;4 lychees
+eu;item_info/ENG/dma.bin;0x15A5;5 lychees
+eu;item_info/ENG/dma.bin;0x15A6;6 lychees
+eu;item_info/ENG/dma.bin;0x15A7;7 lychees
+eu;item_info/ENG/dma.bin;0x15A8;8 lychees
+eu;item_info/ENG/dma.bin;0x15A9;9 lychees
+eu;item_info/ENG/dma.bin;0x15AA;mango
+eu;item_info/ENG/dma.bin;0x15AB;2 mangoes
+eu;item_info/ENG/dma.bin;0x15AC;3 mangoes
+eu;item_info/ENG/dma.bin;0x15AD;4 mangoes
+eu;item_info/ENG/dma.bin;0x15AE;5 mangoes
+eu;item_info/ENG/dma.bin;0x15AF;6 mangoes
+eu;item_info/ENG/dma.bin;0x15B0;7 mangoes
+eu;item_info/ENG/dma.bin;0x15B1;8 mangoes
+eu;item_info/ENG/dma.bin;0x15B2;9 mangoes
+eu;item_info/ENG/dma.bin;0x15B3;durian
+eu;item_info/ENG/dma.bin;0x15B4;2 durians
+eu;item_info/ENG/dma.bin;0x15B5;3 durians
+eu;item_info/ENG/dma.bin;0x15B6;4 durians
+eu;item_info/ENG/dma.bin;0x15B7;5 durians
+eu;item_info/ENG/dma.bin;0x15B8;6 durians
+eu;item_info/ENG/dma.bin;0x15B9;7 durians
+eu;item_info/ENG/dma.bin;0x15BA;8 durians
+eu;item_info/ENG/dma.bin;0x15BB;9 durians
+eu;item_info/ENG/dma.bin;0x15BC;persimmon
+eu;item_info/ENG/dma.bin;0x15BD;2 persimmons
+eu;item_info/ENG/dma.bin;0x15BE;3 persimmons
+eu;item_info/ENG/dma.bin;0x15BF;4 persimmons
+eu;item_info/ENG/dma.bin;0x15C0;5 persimmons
+eu;item_info/ENG/dma.bin;0x15C1;6 persimmons
+eu;item_info/ENG/dma.bin;0x15C2;7 persimmons
+eu;item_info/ENG/dma.bin;0x15C3;8 persimmons
+eu;item_info/ENG/dma.bin;0x15C4;9 persimmons
+eu;item_info/ENG/dma.bin;0x15C5;banana
+eu;item_info/ENG/dma.bin;0x15C6;2 bananas
+eu;item_info/ENG/dma.bin;0x15C7;3 bananas
+eu;item_info/ENG/dma.bin;0x15C8;4 bananas
+eu;item_info/ENG/dma.bin;0x15C9;5 bananas
+eu;item_info/ENG/dma.bin;0x15CA;6 bananas
+eu;item_info/ENG/dma.bin;0x15CB;7 bananas
+eu;item_info/ENG/dma.bin;0x15CC;8 bananas
+eu;item_info/ENG/dma.bin;0x15CD;9 bananas
+eu;item_info/FRN/dma.bin;0x156E;2 pommes
+eu;item_info/FRN/dma.bin;0x156F;3 pommes
+eu;item_info/FRN/dma.bin;0x1570;4 pommes
+eu;item_info/FRN/dma.bin;0x1571;5 pommes
+eu;item_info/FRN/dma.bin;0x1572;6 pommes
+eu;item_info/FRN/dma.bin;0x1573;7 pommes
+eu;item_info/FRN/dma.bin;0x1574;8 pommes
+eu;item_info/FRN/dma.bin;0x1575;9 pommes
+eu;item_info/FRN/dma.bin;0x1576;2 oranges
+eu;item_info/FRN/dma.bin;0x1577;3 oranges
+eu;item_info/FRN/dma.bin;0x1578;4 oranges
+eu;item_info/FRN/dma.bin;0x1579;5 oranges
+eu;item_info/FRN/dma.bin;0x157A;6 oranges
+eu;item_info/FRN/dma.bin;0x157B;7 oranges
+eu;item_info/FRN/dma.bin;0x157C;8 oranges
+eu;item_info/FRN/dma.bin;0x157D;9 oranges
+eu;item_info/FRN/dma.bin;0x157E;2 poires
+eu;item_info/FRN/dma.bin;0x157F;3 poires
+eu;item_info/FRN/dma.bin;0x1580;4 poires
+eu;item_info/FRN/dma.bin;0x1581;5 poires
+eu;item_info/FRN/dma.bin;0x1582;6 poires
+eu;item_info/FRN/dma.bin;0x1583;7 poires
+eu;item_info/FRN/dma.bin;0x1584;8 poires
+eu;item_info/FRN/dma.bin;0x1585;9 poires
+eu;item_info/FRN/dma.bin;0x1586;2 pêches
+eu;item_info/FRN/dma.bin;0x1587;3 pêches
+eu;item_info/FRN/dma.bin;0x1588;4 pêches
+eu;item_info/FRN/dma.bin;0x1589;5 pêches
+eu;item_info/FRN/dma.bin;0x158A;6 pêches
+eu;item_info/FRN/dma.bin;0x158B;7 pêches
+eu;item_info/FRN/dma.bin;0x158C;8 pêches
+eu;item_info/FRN/dma.bin;0x158D;9 pêches
+eu;item_info/FRN/dma.bin;0x158E;2 cerises
+eu;item_info/FRN/dma.bin;0x158F;3 cerises
+eu;item_info/FRN/dma.bin;0x1590;4 cerises
+eu;item_info/FRN/dma.bin;0x1591;5 cerises
+eu;item_info/FRN/dma.bin;0x1592;6 cerises
+eu;item_info/FRN/dma.bin;0x1593;7 cerises
+eu;item_info/FRN/dma.bin;0x1594;8 cerises
+eu;item_info/FRN/dma.bin;0x1595;9 cerises
+eu;item_info/FRN/dma.bin;0x1596;pinceau
+eu;item_info/FRN/dma.bin;0x1597;gyroïde travaux
+eu;item_info/FRN/dma.bin;0x1598;citron
+eu;item_info/FRN/dma.bin;0x1599;2 citrons
+eu;item_info/FRN/dma.bin;0x159A;3 citrons
+eu;item_info/FRN/dma.bin;0x159B;4 citrons
+eu;item_info/FRN/dma.bin;0x159C;5 citrons
+eu;item_info/FRN/dma.bin;0x159D;6 citrons
+eu;item_info/FRN/dma.bin;0x159E;7 citrons
+eu;item_info/FRN/dma.bin;0x159F;8 citrons
+eu;item_info/FRN/dma.bin;0x15A0;9 citrons
+eu;item_info/FRN/dma.bin;0x15A1;litchi
+eu;item_info/FRN/dma.bin;0x15A2;2 litchis
+eu;item_info/FRN/dma.bin;0x15A3;3 litchis
+eu;item_info/FRN/dma.bin;0x15A4;4 litchis
+eu;item_info/FRN/dma.bin;0x15A5;5 litchis
+eu;item_info/FRN/dma.bin;0x15A6;6 litchis
+eu;item_info/FRN/dma.bin;0x15A7;7 litchis
+eu;item_info/FRN/dma.bin;0x15A8;8 litchis
+eu;item_info/FRN/dma.bin;0x15A9;9 litchis
+eu;item_info/FRN/dma.bin;0x15AA;mangue
+eu;item_info/FRN/dma.bin;0x15AB;2 mangues
+eu;item_info/FRN/dma.bin;0x15AC;3 mangues
+eu;item_info/FRN/dma.bin;0x15AD;4 mangues
+eu;item_info/FRN/dma.bin;0x15AE;5 mangues
+eu;item_info/FRN/dma.bin;0x15AF;6 mangues
+eu;item_info/FRN/dma.bin;0x15B0;7 mangues
+eu;item_info/FRN/dma.bin;0x15B1;8 mangues
+eu;item_info/FRN/dma.bin;0x15B2;9 mangues
+eu;item_info/FRN/dma.bin;0x15B3;durian
+eu;item_info/FRN/dma.bin;0x15B4;2 durians
+eu;item_info/FRN/dma.bin;0x15B5;3 durians
+eu;item_info/FRN/dma.bin;0x15B6;4 durians
+eu;item_info/FRN/dma.bin;0x15B7;5 durians
+eu;item_info/FRN/dma.bin;0x15B8;6 durians
+eu;item_info/FRN/dma.bin;0x15B9;7 durians
+eu;item_info/FRN/dma.bin;0x15BA;8 durians
+eu;item_info/FRN/dma.bin;0x15BB;9 durians
+eu;item_info/FRN/dma.bin;0x15BC;kaki
+eu;item_info/FRN/dma.bin;0x15BD;2 kakis
+eu;item_info/FRN/dma.bin;0x15BE;3 kakis
+eu;item_info/FRN/dma.bin;0x15BF;4 kakis
+eu;item_info/FRN/dma.bin;0x15C0;5 kakis
+eu;item_info/FRN/dma.bin;0x15C1;6 kakis
+eu;item_info/FRN/dma.bin;0x15C2;7 kakis
+eu;item_info/FRN/dma.bin;0x15C3;8 kakis
+eu;item_info/FRN/dma.bin;0x15C4;9 kakis
+eu;item_info/FRN/dma.bin;0x15C5;banane
+eu;item_info/FRN/dma.bin;0x15C6;2 bananes
+eu;item_info/FRN/dma.bin;0x15C7;3 bananes
+eu;item_info/FRN/dma.bin;0x15C8;4 bananes
+eu;item_info/FRN/dma.bin;0x15C9;5 bananes
+eu;item_info/FRN/dma.bin;0x15CA;6 bananes
+eu;item_info/FRN/dma.bin;0x15CB;7 bananes
+eu;item_info/FRN/dma.bin;0x15CC;8 bananes
+eu;item_info/FRN/dma.bin;0x15CD;9 bananes
+eu;item_info/GER/dma.bin;0x156E;2 Äpfel
+eu;item_info/GER/dma.bin;0x156F;3 Äpfel
+eu;item_info/GER/dma.bin;0x1570;4 Äpfel
+eu;item_info/GER/dma.bin;0x1571;5 Äpfel
+eu;item_info/GER/dma.bin;0x1572;6 Äpfel
+eu;item_info/GER/dma.bin;0x1573;7 Äpfel
+eu;item_info/GER/dma.bin;0x1574;8 Äpfel
+eu;item_info/GER/dma.bin;0x1575;9 Äpfel
+eu;item_info/GER/dma.bin;0x1576;2 Orangen
+eu;item_info/GER/dma.bin;0x1577;3 Orangen
+eu;item_info/GER/dma.bin;0x1578;4 Orangen
+eu;item_info/GER/dma.bin;0x1579;5 Orangen
+eu;item_info/GER/dma.bin;0x157A;6 Orangen
+eu;item_info/GER/dma.bin;0x157B;7 Orangen
+eu;item_info/GER/dma.bin;0x157C;8 Orangen
+eu;item_info/GER/dma.bin;0x157D;9 Orangen
+eu;item_info/GER/dma.bin;0x157E;2 Birnen
+eu;item_info/GER/dma.bin;0x157F;3 Birnen
+eu;item_info/GER/dma.bin;0x1580;4 Birnen
+eu;item_info/GER/dma.bin;0x1581;5 Birnen
+eu;item_info/GER/dma.bin;0x1582;6 Birnen
+eu;item_info/GER/dma.bin;0x1583;7 Birnen
+eu;item_info/GER/dma.bin;0x1584;8 Birnen
+eu;item_info/GER/dma.bin;0x1585;9 Birnen
+eu;item_info/GER/dma.bin;0x1586;2 Pfirsiche
+eu;item_info/GER/dma.bin;0x1587;3 Pfirsiche
+eu;item_info/GER/dma.bin;0x1588;4 Pfirsiche
+eu;item_info/GER/dma.bin;0x1589;5 Pfirsiche
+eu;item_info/GER/dma.bin;0x158A;6 Pfirsiche
+eu;item_info/GER/dma.bin;0x158B;7 Pfirsiche
+eu;item_info/GER/dma.bin;0x158C;8 Pfirsiche
+eu;item_info/GER/dma.bin;0x158D;9 Pfirsiche
+eu;item_info/GER/dma.bin;0x158E;2 Kirschen
+eu;item_info/GER/dma.bin;0x158F;3 Kirschen
+eu;item_info/GER/dma.bin;0x1590;4 Kirschen
+eu;item_info/GER/dma.bin;0x1591;5 Kirschen
+eu;item_info/GER/dma.bin;0x1592;6 Kirschen
+eu;item_info/GER/dma.bin;0x1593;7 Kirschen
+eu;item_info/GER/dma.bin;0x1594;8 Kirschen
+eu;item_info/GER/dma.bin;0x1595;9 Kirschen
+eu;item_info/GER/dma.bin;0x1596;Pinsel
+eu;item_info/GER/dma.bin;0x1597;Bau-Gyroid
+eu;item_info/GER/dma.bin;0x1598;Zitrone
+eu;item_info/GER/dma.bin;0x1599;2 Zitronen
+eu;item_info/GER/dma.bin;0x159A;3 Zitronen
+eu;item_info/GER/dma.bin;0x159B;4 Zitronen
+eu;item_info/GER/dma.bin;0x159C;5 Zitronen
+eu;item_info/GER/dma.bin;0x159D;6 Zitronen
+eu;item_info/GER/dma.bin;0x159E;7 Zitronen
+eu;item_info/GER/dma.bin;0x159F;8 Zitronen
+eu;item_info/GER/dma.bin;0x15A0;9 Zitronen
+eu;item_info/GER/dma.bin;0x15A1;Litschi
+eu;item_info/GER/dma.bin;0x15A2;2 Litschis
+eu;item_info/GER/dma.bin;0x15A3;3 Litschis
+eu;item_info/GER/dma.bin;0x15A4;4 Litschis
+eu;item_info/GER/dma.bin;0x15A5;5 Litschis
+eu;item_info/GER/dma.bin;0x15A6;6 Litschis
+eu;item_info/GER/dma.bin;0x15A7;7 Litschis
+eu;item_info/GER/dma.bin;0x15A8;8 Litschis
+eu;item_info/GER/dma.bin;0x15A9;9 Litschis
+eu;item_info/GER/dma.bin;0x15AA;Mango
+eu;item_info/GER/dma.bin;0x15AB;2 Mangos
+eu;item_info/GER/dma.bin;0x15AC;3 Mangos
+eu;item_info/GER/dma.bin;0x15AD;4 Mangos
+eu;item_info/GER/dma.bin;0x15AE;5 Mangos
+eu;item_info/GER/dma.bin;0x15AF;6 Mangos
+eu;item_info/GER/dma.bin;0x15B0;7 Mangos
+eu;item_info/GER/dma.bin;0x15B1;8 Mangos
+eu;item_info/GER/dma.bin;0x15B2;9 Mangos
+eu;item_info/GER/dma.bin;0x15B3;Durian
+eu;item_info/GER/dma.bin;0x15B4;2 Durian
+eu;item_info/GER/dma.bin;0x15B5;3 Durian
+eu;item_info/GER/dma.bin;0x15B6;4 Durian
+eu;item_info/GER/dma.bin;0x15B7;5 Durian
+eu;item_info/GER/dma.bin;0x15B8;6 Durian
+eu;item_info/GER/dma.bin;0x15B9;7 Durian
+eu;item_info/GER/dma.bin;0x15BA;8 Durian
+eu;item_info/GER/dma.bin;0x15BB;9 Durian
+eu;item_info/GER/dma.bin;0x15BC;Kaki
+eu;item_info/GER/dma.bin;0x15BD;2 Kakis
+eu;item_info/GER/dma.bin;0x15BE;3 Kakis
+eu;item_info/GER/dma.bin;0x15BF;4 Kakis
+eu;item_info/GER/dma.bin;0x15C0;5 Kakis
+eu;item_info/GER/dma.bin;0x15C1;6 Kakis
+eu;item_info/GER/dma.bin;0x15C2;7 Kakis
+eu;item_info/GER/dma.bin;0x15C3;8 Kakis
+eu;item_info/GER/dma.bin;0x15C4;9 Kakis
+eu;item_info/GER/dma.bin;0x15C5;Banane
+eu;item_info/GER/dma.bin;0x15C6;2 Bananen
+eu;item_info/GER/dma.bin;0x15C7;3 Bananen
+eu;item_info/GER/dma.bin;0x15C8;4 Bananen
+eu;item_info/GER/dma.bin;0x15C9;5 Bananen
+eu;item_info/GER/dma.bin;0x15CA;6 Bananen
+eu;item_info/GER/dma.bin;0x15CB;7 Bananen
+eu;item_info/GER/dma.bin;0x15CC;8 Bananen
+eu;item_info/GER/dma.bin;0x15CD;9 Bananen
+eu;item_info/ITA/dma.bin;0x156E;2 mele
+eu;item_info/ITA/dma.bin;0x156F;3 mele
+eu;item_info/ITA/dma.bin;0x1570;4 mele
+eu;item_info/ITA/dma.bin;0x1571;5 mele
+eu;item_info/ITA/dma.bin;0x1572;6 mele
+eu;item_info/ITA/dma.bin;0x1573;7 mele
+eu;item_info/ITA/dma.bin;0x1574;8 mele
+eu;item_info/ITA/dma.bin;0x1575;9 mele
+eu;item_info/ITA/dma.bin;0x1576;2 arance
+eu;item_info/ITA/dma.bin;0x1577;3 arance
+eu;item_info/ITA/dma.bin;0x1578;4 arance
+eu;item_info/ITA/dma.bin;0x1579;5 arance
+eu;item_info/ITA/dma.bin;0x157A;6 arance
+eu;item_info/ITA/dma.bin;0x157B;7 arance
+eu;item_info/ITA/dma.bin;0x157C;8 arance
+eu;item_info/ITA/dma.bin;0x157D;9 arance
+eu;item_info/ITA/dma.bin;0x157E;2 pere
+eu;item_info/ITA/dma.bin;0x157F;3 pere
+eu;item_info/ITA/dma.bin;0x1580;4 pere
+eu;item_info/ITA/dma.bin;0x1581;5 pere
+eu;item_info/ITA/dma.bin;0x1582;6 pere
+eu;item_info/ITA/dma.bin;0x1583;7 pere
+eu;item_info/ITA/dma.bin;0x1584;8 pere
+eu;item_info/ITA/dma.bin;0x1585;9 pere
+eu;item_info/ITA/dma.bin;0x1586;2 pesche
+eu;item_info/ITA/dma.bin;0x1587;3 pesche
+eu;item_info/ITA/dma.bin;0x1588;4 pesche
+eu;item_info/ITA/dma.bin;0x1589;5 pesche
+eu;item_info/ITA/dma.bin;0x158A;6 pesche
+eu;item_info/ITA/dma.bin;0x158B;7 pesche
+eu;item_info/ITA/dma.bin;0x158C;8 pesche
+eu;item_info/ITA/dma.bin;0x158D;9 pesche
+eu;item_info/ITA/dma.bin;0x158E;2 ciliegie
+eu;item_info/ITA/dma.bin;0x158F;3 ciliegie
+eu;item_info/ITA/dma.bin;0x1590;4 ciliegie
+eu;item_info/ITA/dma.bin;0x1591;5 ciliegie
+eu;item_info/ITA/dma.bin;0x1592;6 ciliegie
+eu;item_info/ITA/dma.bin;0x1593;7 ciliegie
+eu;item_info/ITA/dma.bin;0x1594;8 ciliegie
+eu;item_info/ITA/dma.bin;0x1595;9 ciliegie
+eu;item_info/ITA/dma.bin;0x1596;pennello
+eu;item_info/ITA/dma.bin;0x1597;giroide lavori
+eu;item_info/ITA/dma.bin;0x1598;limone
+eu;item_info/ITA/dma.bin;0x1599;2 limoni
+eu;item_info/ITA/dma.bin;0x159A;3 limoni
+eu;item_info/ITA/dma.bin;0x159B;4 limoni
+eu;item_info/ITA/dma.bin;0x159C;5 limoni
+eu;item_info/ITA/dma.bin;0x159D;6 limoni
+eu;item_info/ITA/dma.bin;0x159E;7 limoni
+eu;item_info/ITA/dma.bin;0x159F;8 limoni
+eu;item_info/ITA/dma.bin;0x15A0;9 limoni
+eu;item_info/ITA/dma.bin;0x15A1;litchi
+eu;item_info/ITA/dma.bin;0x15A2;2 litchi
+eu;item_info/ITA/dma.bin;0x15A3;3 litchi
+eu;item_info/ITA/dma.bin;0x15A4;4 litchi
+eu;item_info/ITA/dma.bin;0x15A5;5 litchi
+eu;item_info/ITA/dma.bin;0x15A6;6 litchi
+eu;item_info/ITA/dma.bin;0x15A7;7 litchi
+eu;item_info/ITA/dma.bin;0x15A8;8 litchi
+eu;item_info/ITA/dma.bin;0x15A9;9 litchi
+eu;item_info/ITA/dma.bin;0x15AA;mango
+eu;item_info/ITA/dma.bin;0x15AB;2 manghi
+eu;item_info/ITA/dma.bin;0x15AC;3 manghi
+eu;item_info/ITA/dma.bin;0x15AD;4 manghi
+eu;item_info/ITA/dma.bin;0x15AE;5 manghi
+eu;item_info/ITA/dma.bin;0x15AF;6 manghi
+eu;item_info/ITA/dma.bin;0x15B0;7 manghi
+eu;item_info/ITA/dma.bin;0x15B1;8 manghi
+eu;item_info/ITA/dma.bin;0x15B2;9 manghi
+eu;item_info/ITA/dma.bin;0x15B3;durian
+eu;item_info/ITA/dma.bin;0x15B4;2 durian
+eu;item_info/ITA/dma.bin;0x15B5;3 durian
+eu;item_info/ITA/dma.bin;0x15B6;4 durian
+eu;item_info/ITA/dma.bin;0x15B7;5 durian
+eu;item_info/ITA/dma.bin;0x15B8;6 durian
+eu;item_info/ITA/dma.bin;0x15B9;7 durian
+eu;item_info/ITA/dma.bin;0x15BA;8 durian
+eu;item_info/ITA/dma.bin;0x15BB;9 durian
+eu;item_info/ITA/dma.bin;0x15BC;caco
+eu;item_info/ITA/dma.bin;0x15BD;2 cachi
+eu;item_info/ITA/dma.bin;0x15BE;3 cachi
+eu;item_info/ITA/dma.bin;0x15BF;4 cachi
+eu;item_info/ITA/dma.bin;0x15C0;5 cachi
+eu;item_info/ITA/dma.bin;0x15C1;6 cachi
+eu;item_info/ITA/dma.bin;0x15C2;7 cachi
+eu;item_info/ITA/dma.bin;0x15C3;8 cachi
+eu;item_info/ITA/dma.bin;0x15C4;9 cachi
+eu;item_info/ITA/dma.bin;0x15C5;banana
+eu;item_info/ITA/dma.bin;0x15C6;2 banane
+eu;item_info/ITA/dma.bin;0x15C7;3 banane
+eu;item_info/ITA/dma.bin;0x15C8;4 banane
+eu;item_info/ITA/dma.bin;0x15C9;5 banane
+eu;item_info/ITA/dma.bin;0x15CA;6 banane
+eu;item_info/ITA/dma.bin;0x15CB;7 banane
+eu;item_info/ITA/dma.bin;0x15CC;8 banane
+eu;item_info/ITA/dma.bin;0x15CD;9 banane
+eu;item_info/SPN/dma.bin;0x156E;2 manzanas
+eu;item_info/SPN/dma.bin;0x156F;3 manzanas
+eu;item_info/SPN/dma.bin;0x1570;4 manzanas
+eu;item_info/SPN/dma.bin;0x1571;5 manzanas
+eu;item_info/SPN/dma.bin;0x1572;6 manzanas
+eu;item_info/SPN/dma.bin;0x1573;7 manzanas
+eu;item_info/SPN/dma.bin;0x1574;8 manzanas
+eu;item_info/SPN/dma.bin;0x1575;9 manzanas
+eu;item_info/SPN/dma.bin;0x1576;2 naranjas
+eu;item_info/SPN/dma.bin;0x1577;3 naranjas
+eu;item_info/SPN/dma.bin;0x1578;4 naranjas
+eu;item_info/SPN/dma.bin;0x1579;5 naranjas
+eu;item_info/SPN/dma.bin;0x157A;6 naranjas
+eu;item_info/SPN/dma.bin;0x157B;7 naranjas
+eu;item_info/SPN/dma.bin;0x157C;8 naranjas
+eu;item_info/SPN/dma.bin;0x157D;9 naranjas
+eu;item_info/SPN/dma.bin;0x157E;2 peras
+eu;item_info/SPN/dma.bin;0x157F;3 peras
+eu;item_info/SPN/dma.bin;0x1580;4 peras
+eu;item_info/SPN/dma.bin;0x1581;5 peras
+eu;item_info/SPN/dma.bin;0x1582;6 peras
+eu;item_info/SPN/dma.bin;0x1583;7 peras
+eu;item_info/SPN/dma.bin;0x1584;8 peras
+eu;item_info/SPN/dma.bin;0x1585;9 peras
+eu;item_info/SPN/dma.bin;0x1586;2 melocotones
+eu;item_info/SPN/dma.bin;0x1587;3 melocotones
+eu;item_info/SPN/dma.bin;0x1588;4 melocotones
+eu;item_info/SPN/dma.bin;0x1589;5 melocotones
+eu;item_info/SPN/dma.bin;0x158A;6 melocotones
+eu;item_info/SPN/dma.bin;0x158B;7 melocotones
+eu;item_info/SPN/dma.bin;0x158C;8 melocotones
+eu;item_info/SPN/dma.bin;0x158D;9 melocotones
+eu;item_info/SPN/dma.bin;0x158E;2 cerezas
+eu;item_info/SPN/dma.bin;0x158F;3 cerezas
+eu;item_info/SPN/dma.bin;0x1590;4 cerezas
+eu;item_info/SPN/dma.bin;0x1591;5 cerezas
+eu;item_info/SPN/dma.bin;0x1592;6 cerezas
+eu;item_info/SPN/dma.bin;0x1593;7 cerezas
+eu;item_info/SPN/dma.bin;0x1594;8 cerezas
+eu;item_info/SPN/dma.bin;0x1595;9 cerezas
+eu;item_info/SPN/dma.bin;0x1596;pincel
+eu;item_info/SPN/dma.bin;0x1597;giroide de obras
+eu;item_info/SPN/dma.bin;0x1598;limón
+eu;item_info/SPN/dma.bin;0x1599;2 limones
+eu;item_info/SPN/dma.bin;0x159A;3 limones
+eu;item_info/SPN/dma.bin;0x159B;4 limones
+eu;item_info/SPN/dma.bin;0x159C;5 limones
+eu;item_info/SPN/dma.bin;0x159D;6 limones
+eu;item_info/SPN/dma.bin;0x159E;7 limones
+eu;item_info/SPN/dma.bin;0x159F;8 limones
+eu;item_info/SPN/dma.bin;0x15A0;9 limones
+eu;item_info/SPN/dma.bin;0x15A1;lichi
+eu;item_info/SPN/dma.bin;0x15A2;2 lichis
+eu;item_info/SPN/dma.bin;0x15A3;3 lichis
+eu;item_info/SPN/dma.bin;0x15A4;4 lichis
+eu;item_info/SPN/dma.bin;0x15A5;5 lichis
+eu;item_info/SPN/dma.bin;0x15A6;6 lichis
+eu;item_info/SPN/dma.bin;0x15A7;7 lichis
+eu;item_info/SPN/dma.bin;0x15A8;8 lichis
+eu;item_info/SPN/dma.bin;0x15A9;9 lichis
+eu;item_info/SPN/dma.bin;0x15AA;mango
+eu;item_info/SPN/dma.bin;0x15AB;2 mangos
+eu;item_info/SPN/dma.bin;0x15AC;3 mangos
+eu;item_info/SPN/dma.bin;0x15AD;4 mangos
+eu;item_info/SPN/dma.bin;0x15AE;5 mangos
+eu;item_info/SPN/dma.bin;0x15AF;6 mangos
+eu;item_info/SPN/dma.bin;0x15B0;7 mangos
+eu;item_info/SPN/dma.bin;0x15B1;8 mangos
+eu;item_info/SPN/dma.bin;0x15B2;9 mangos
+eu;item_info/SPN/dma.bin;0x15B3;durián
+eu;item_info/SPN/dma.bin;0x15B4;2 durianes
+eu;item_info/SPN/dma.bin;0x15B5;3 durianes
+eu;item_info/SPN/dma.bin;0x15B6;4 durianes
+eu;item_info/SPN/dma.bin;0x15B7;5 durianes
+eu;item_info/SPN/dma.bin;0x15B8;6 durianes
+eu;item_info/SPN/dma.bin;0x15B9;7 durianes
+eu;item_info/SPN/dma.bin;0x15BA;8 durianes
+eu;item_info/SPN/dma.bin;0x15BB;9 durianes
+eu;item_info/SPN/dma.bin;0x15BC;caqui
+eu;item_info/SPN/dma.bin;0x15BD;2 caquis
+eu;item_info/SPN/dma.bin;0x15BE;3 caquis
+eu;item_info/SPN/dma.bin;0x15BF;4 caquis
+eu;item_info/SPN/dma.bin;0x15C0;5 caquis
+eu;item_info/SPN/dma.bin;0x15C1;6 caquis
+eu;item_info/SPN/dma.bin;0x15C2;7 caquis
+eu;item_info/SPN/dma.bin;0x15C3;8 caquis
+eu;item_info/SPN/dma.bin;0x15C4;9 caquis
+eu;item_info/SPN/dma.bin;0x15C5;plátano
+eu;item_info/SPN/dma.bin;0x15C6;2 plátanos
+eu;item_info/SPN/dma.bin;0x15C7;3 plátanos
+eu;item_info/SPN/dma.bin;0x15C8;4 plátanos
+eu;item_info/SPN/dma.bin;0x15C9;5 plátanos
+eu;item_info/SPN/dma.bin;0x15CA;6 plátanos
+eu;item_info/SPN/dma.bin;0x15CB;7 plátanos
+eu;item_info/SPN/dma.bin;0x15CC;8 plátanos
+eu;item_info/SPN/dma.bin;0x15CD;9 plátanos
+eu;script/ENG/2d/2d_menu.bmg;245;Eat one
+eu;script/ENG/2d/2d_menu.bmg;246;Split one
+eu;script/ENG/message/obj/etc/error_.bmg;32;Replacing this design also\nchanges where you've used it.\nPaste again to confirm.
+eu;script/ENG/message/obj/etc/error_.bmg;33;The design could not be saved.
+eu;script/ENG/message/sp/etc/sequence1_.bmg;67;What would you like to\nchange?{2:2:4447481f}\nSkin tone.\nShoes.\nSocks.\nThat's all.
+eu;script/ENG/message/sp/etc/sequence1_.bmg;68;What kind of skin tone\nwould you like?{2:1:454643}\nLighter.\nDarker.\nThis is fine.
+eu;script/ENG/message/sp/etc/sequence1_.bmg;69;There we go!{1:0:0500}\nHow does that look?
+eu;script/ENG/message/sp/etc/sequence1_.bmg;70;There we go!{1:0:0500}\nHow does that look?
+eu;script/ENG/message/sp/etc/sequence1_.bmg;71;How about these shoes?
+eu;script/ENG/message/sp/etc/sequence1_.bmg;72;How about these socks?
+eu;script/ENG/message/sp/etc/sequence1_.bmg;73;What would you like to\nchange in the attic?
+eu;script/ENG/message/sp/etc/sequence1_.bmg;74;The original wallpaper\nis back up.
+eu;script/ENG/message/sp/etc/sequence1_.bmg;75;The original flooring\nis back down.
+eu;script/ENG/message/sp/etc/sequence1_.bmg;76;You need an empty\npocket slot.
+eu;script/ENG/message/sp/etc/sequence1_.bmg;77;The original covering\nis already in place.
+eu;script/ENG/message/sp/etc/sequence1_.bmg;78;I can't change that\ncovering right now.
+eu;script/ENG/message/sp/etc/sequence2_.bmg;160;Like the bridge here?\nOur goal is 40,000 Bells.{2:4:ffff}\nYes, here\nKeep looking
+eu;script/ENG/message/sp/etc/sequence2_.bmg;161;Like the campsite here?\nOur goal is 40,000 Bells.{2:4:ffff}\nYes, here\nKeep looking
+eu;script/ENG/message/sp/etc/sequence2_.bmg;162;Remove this bridge?\nDemolition is free.{2:4:ffff}\nYes, here\nKeep looking
+eu;script/ENG/message/sp/etc/sequence2_.bmg;163;Remove this campsite?\nDemolition is free.{2:4:ffff}\nYes, here\nKeep looking
+eu;script/ENG/message/sp/etc/sequence2_.bmg;164;The project won't fit here.\nTry another riverbank.
+eu;script/ENG/message/sp/etc/sequence2_.bmg;165;It's settled. We'll take it\ndown tomorrow.
+eu;script/ENG/message/sp/etc/sequence2_.bmg;166;You don't have enough Bells.
+eu;script/ENG/message/sp/etc/sequence2_.bmg;167;The town needs two bridges.
+eu;script/ENG/message/sp/etc/sequence2_.bmg;168;Nobody is camping today.
+eu;script/ENG/message/sp/etc/sequence2_.bmg;169;Hi! I'm {4:f}.\nThis place is lovely.
+eu;script/ENG/message/sp/etc/sequence2_.bmg;170;I like it here.\nI could stay for good!
+eu;script/ENG/message/sp/etc/sequence2_.bmg;171;Want me to move here?{2:4:ffff}\nInvite\nCancel
+eu;script/ENG/message/sp/etc/sequence2_.bmg;172;Your town is full.\nWho should move out?{2:5:ffffff}\nYou choose randomly\nI'll choose\nCancel
+eu;script/ENG/message/sp/etc/sequence2_.bmg;173;Choose a resident.{2:7:ffffffffff}\n-\n-\n-\nSee others\nCancel
+eu;script/ENG/message/sp/etc/sequence2_.bmg;174;OK for {4:f}\nto move out?{2:4:ffff}\nInvite\nCancel
+eu;script/ENG/message/sp/etc/sequence2_.bmg;175;See you tomorrow!\nI am packing up.
+eu;script/ENG/message/sp/etc/sequence2_.bmg;176;That move isn't possible now.
+eu;script/ENG/message/sp/etc/sequence2_.bmg;177;Thanks! I'll move in tomorrow.
+eu;script/ENG/message/sp/etc/sequence2_.bmg;178;Choose a resident.{2:6:ffffffff}\n-\n-\nSee others\nCancel
+eu;script/ENG/message/sp/etc/sequence2_.bmg;179;Shall we try here? I've got\nthe plans right here!{2:5:ffffff}\nPreview here\nCancel project\nKeep looking
+eu;script/ENG/message/sp/etc/sequence2_.bmg;180;{4:f} Bells to go!\nHow much can you give?{2:5:ffffff}\nMake a donation\nCancel project\nNot now
+eu;script/ENG/message/sp/etc/sequence2_.bmg;181;Site reserved! Talk to the\ngyroid to make a donation.
+eu;script/ENG/message/sp/etc/sequence2_.bmg;182;Thanks! Only {4:f} Bells\nleft to go!
+eu;script/ENG/message/sp/etc/sequence2_.bmg;183;Project canceled.\nI'll put the plans away!
+eu;script/ENG/message/sp/etc/sequence2_.bmg;184;Something is in the way.\nI didn't charge you!
+eu;script/ENG/message/sp/etc/sequence2_.bmg;185;Goal reached! The project\nwill be ready tomorrow.
+eu;script/ENG/message/sp/etc/sequence2_.bmg;186;Lead me to your chosen\nspot. Once we're there, talk\nto me and I'll get out the\nplans.
+eu;script/ENG/message/sp/etc/sequence2_.bmg;187;Cancel the project? I'll\nreturn your donations.{2:4:ffff}\nCancel project\nKeep it
+eu;script/ENG/message/sp/etc/sequence2_.bmg;188;Project canceled. Here's\nyour donation back.
+eu;script/ENG/message/sp/etc/sequence2_.bmg;189;Your wallet is too full.\nMake room and come back.
+eu;script/ENG/message/sp/etc/sequence2_.bmg;190;If you want to start\nanother project, come talk\nto me. I will keep the plans\nhere!
+eu;script/ENG/message/sp/etc/sequence3_.bmg;52;{7:30}Yarr! With all this rain,\nme cab'll end up floatin'\nout to sea...\n{7:30}If we wash up on a desert\nisland, what fruit would ye\neat every day, matey?{2:7:ffffffffff}\nAny fruit\nApple\nOrange\nPear\nMore fruit
+eu;script/ENG/message/sp/etc/sequence3_.bmg;53;{7:30}Yarr! With all this rain,\nme cab'll end up floatin'\nout to sea...\n{7:30}If we wash up on a desert\nisland, what fruit would ye\neat every day, matey?{2:7:ffffff}\nPeach\nCherry\nBack
+eu;script/ENG/message/sp/npc/opelican_.bmg;4;{7:0}So now you don't want\nto move?\n{ff:0:04}(Make up your mind!){ff:0:00}\nSo,{1:0:0500} what is it?{1:0:0500} {7:b}What do you\nneed to know about?\n{ff:0:04}(You're really buggin' me!){ff:0:00}{2:7:3d49a1a001}\nThe environment.\nTown tune.\nOther services\nPublic works\nNothing! Sheesh!
+eu;script/ENG/message/sp/npc/opelican_.bmg;8;{7:0}Yeah, what is it?\n{ff:0:04}(Ugh, I'm so bored.){1:0:0f00}{ff:0:00}\n\nWelcome {ff:0:04}(yeah, right){ff:0:00} to\nthe {ff:0:08}civic center{ff:0:00}.\n\n{7:b}What do you need to know\nabout?{2:6:3d49a001}\nThe environment.\nTown tune!\nPublic works\nOh, nothing.
+eu;script/ENG/message/sp/npc/opelican_.bmg;28;{7:4}What?{1:0:0500} You're quitting?{1:0:0a00}\n{7:15}{ff:0:04}(Are you kidding me?!)\n\n{7:0}{ff:0:00}Fine! {1:0:0500}Anything else you\nneed to know about?{1:0:0f00}{ff:0:04}\n(Hurry up!){ff:0:00}{2:7:3d49a1a001}\nThe environment.\nThe town tune!\nOther services\nPublic works\nNope.
+eu;script/ENG/message/sp/npc/opelican_.bmg;52;{7:0}Fine, fine{1:0:0500}.{1:0:0500}.{1:0:0500}.{1:0:0f00}\n{ff:0:04}(Ugh, quit bothering me.){1:0:0f00}{ff:0:00}\n\nThis is the{ff:0:08} civic center{ff:0:00}.{7:b}\nWhat do you need to know\nabout?{2:7:3d49a1a001}\nThe environment!\nThe town tune!\nOther services\nPublic works\nNothing.
+eu;script/ENG/message/sp/npc/opelican_.bmg;93;"{7:0}OK, {1:0:0500}I registered your town\ntune. {0:1}{1:1}\n{ff:0:04}(Why are you still there?){ff:0:00}\n{7:b}What do you want to hear\nabout?{1:0:0f00} {ff:0:04}(Hurry up already!\n""Love Birds"" is on soon!){ff:0:00}{2:7:3d49a1a001}\nThe environment?\nTown tune!\nOther services\nPublic works\nNothing."
+eu;script/ENG/message/sp/npc/opelican_.bmg;94;{7:0}So, now you don't want to\nmess with the town tune?{1:0:0f00}\n{ff:0:04}(Make up your mind!)\n{ff:0:00}So, {1:0:0500}{7:b}what do you want to\nknow about then?!{1:0:0f00}{ff:0:04}\n(I wish you'd go away!){ff:0:00}{2:7:3d49a1a001}\nThe environment.\nThe town tune.\nOther services\nPublic works\nNothing.
+eu;script/ENG/message/sp/npc/opelican_.bmg;99;{7:0}All right, all right,{1:0:0500} I've\nrecorded your town tune! {0:1}{1:0:0500}\n{ff:0:04}(I really deserve a raise!)\n{ff:0:00}{7:b}So, what do you need to\nknow about now?{1:0:0f00}{ff:0:04}\n(I'm not psychic, you know!){ff:0:00}{2:6:3d49a001}\nThe environment.\nTown tune.\nPublic works\nNothing, OK?!
+eu;script/ENG/message/sp/npc/opelican_.bmg;100;{7:0}So you don't want to mess\nwith the town tune then?{1:0:0f00}\n{ff:0:04}(Then stop bugging me!){ff:0:00}\nAnd,{1:0:0500} what.{1:0:0500}.{1:0:0500}.{1:0:0500}?\n{7:b}You're still here! WHAT?!{1:0:0f00}\n{ff:0:04}(I ain't got all day!){ff:0:00}{2:6:3d49a001}\nThe environment...\nTown tune?\nPublic works\nOh, nothing.
+eu;script/ENG/message/sp/npc/opelican_.bmg;160;{7:0}A {ff:0:08}public works project{ff:0:00}?{1:0:0f00}\nFine. Pick a spot and pay\nthe gyroid a bit at a time.{1:1}{ff:0:04}(At least I don't have to\ncarry all those bricks.){ff:0:00}{1:1}{7:b}So, what are we building?{2:5:a2a334}\nBuild a bridge\nDemolish a project\nBack
+eu;script/ENG/message/sp/npc/opelican_.bmg;161;{7:0}Yes, more services.{1:0:0a00} {ff:0:04}(So\nmuch for a quiet shift.){ff:0:00}\n{7:b}What do you need?{2:5:193534}\nDonations.\nI'm moving.\nBack
+eu;script/ENG/message/sp/npc/opelican_.bmg;162;Fine, I'll come along. Tell\nme when you find the spot.\nI hope it's close.
+eu;script/ENG/message/sp/npc/opelican_.bmg;163;A project is already\nunderway. Even gyroids need\na break!
+eu;script/ENG/message/sp/npc/opelican_.bmg;164;We need at least two\nbridges. Think of the\nneighbors!
+eu;script/ENG/message/sp/npc/opelican_.bmg;165;We have a campsite.\nOne campfire is enough!
+eu;script/ENG/message/sp/npc/opelican_.bmg;168;We haven't picked a spot.\nWhat shall we do?{2:5:020134}\nResume\nCancel project\nBack
+eu;script/ENG/message/sp/npc/opelican_.bmg;169;Project canceled.\nI'll put the plans away!
+eu;script/ENG/message/sp/npc/owl_.bmg;235;{7:4}Hoo! That's quite a lot\nof fossils! I've identified\nevery one of them.\nI'd be delighted to exhibit\nany we don't have. For now,\nI'll return them to you!
+eu;script/ENG/message/sp/npc/owl_.bmg;236;{7:14}Hoo! Thank you for your\ngenerous donation. I'll put\nthese on display!
+eu;script/ENG/message/sp/npc/owl_.bmg;237;{7:0}I've accepted the pieces\nwe can display. The rest\nare yours to keep, hoo!
+eu;script/ENG/message/sp/npc/owl_.bmg;238;{7:0}I'm afraid we can't exhibit\nany of these. Here they\nare, safe and sound!
+eu;script/ENG/message/sp/npc/owl_.bmg;239;{7:0}There aren't any fossils\nfor me to identify here.\nI'll return these to you!
+eu;script/ENG/message/sp/npc/ypelican_.bmg;4;{7:14}You've decided not to move\nafter all? {1:0:0500}Well, it can be\nhard to start all over.\n{7:0}Might there be {7:b}anything\nelse that I can help you\nwith?{2:7:3d49a1a001}\nThe environment.\nTown tune.\nOther services\nPublic works\nNope!
+eu;script/ENG/message/sp/npc/ypelican_.bmg;8;{7:14}Hello, and welcome to the\n{ff:0:08}civic center{ff:0:00}.{1:0:1400}\n{7:b}What can I do for you?{2:6:3d49a001}\nThe environment.\nTown tune!\nPublic works\nNothing really.
+eu;script/ENG/message/sp/npc/ypelican_.bmg;28;{7:4}Oh.{1:0:0500}.{1:0:0500}.{1:0:0500} So you're not going\nto?{1:0:1400} {7:14}Oh, no, {1:0:0500}it's no problem\nat all.\n{7:0}Is there anything else {7:b}I can\nhelp you with?{2:7:3d49a1a001}\nThe environment.\nTown tunes.\nOther services\nPublic works\nOh, nothing.
+eu;script/ENG/message/sp/npc/ypelican_.bmg;52;{7:14}This is the {4:3}\n{ff:0:08}civic center{ff:0:00}.{1:0:1400} {7:b}What can I\nhelp you with?{2:7:3d49a1a001}\nThe environment!\nTown tunes!\nOther services\nPublic works\nNothing!
+eu;script/ENG/message/sp/npc/ypelican_.bmg;93;{7:0}Your new town tune has\nbeen successfully saved. {0:1}\nIt's lovely!\nIs there {7:b}anything else I can\nhelp you with?{2:7:3d49a1a001}\nThe environment!\nTown tune!\nOther services\nPublic works\nNo, nothing.
+eu;script/ENG/message/sp/npc/ypelican_.bmg;94;{7:0}So you don't want to\nchange the town tune after\nall?{1:0:0a00} Very well.\nIs there {7:b}anything else I can\nhelp you with?{2:7:3d49a1a001}\nThe environment.\nTown tune!\nOther services\nPublic works\nOh, nothing.
+eu;script/ENG/message/sp/npc/ypelican_.bmg;99;{7:0}Yes,{1:0:0500} I have replaced the\ntown tune for you.{0:1}\n\nIs there anything else\n{7:b}that I can help you with?{2:6:3d49a001}\nThe environment.\nTown tune!\nPublic works\nNo thanks!
+eu;script/ENG/message/sp/npc/ypelican_.bmg;100;{7:0}Having second thoughts\nabout changing the town\ntune, are you?\nIs there anything else\n{7:b}that I can help you with?{2:6:3d49a001}\nThe environment.\nTown tune.\nPublic works\nNo thanks.
+eu;script/ENG/message/sp/npc/ypelican_.bmg;160;{7:14}A {ff:0:08}public works project{ff:0:00}!{1:0:0a00}\nWhat a lovely way to make\nour town even nicer!{1:1}{7:0}You choose the spot, and\neveryone can donate Bells\nto the gyroid. Little by\nlittle!{1:1}{7:b}What would you like to\nbuild?{2:5:a2a334}\nBuild a bridge\nDemolish a project\nBack
+eu;script/ENG/message/sp/npc/ypelican_.bmg;161;{7:14}Of course!{1:0:0a00} What else can I\nhelp you with?{7:b}{2:5:193534}\nDonations!\nMoving!\nBack
+eu;script/ENG/message/sp/npc/ypelican_.bmg;162;Lead the way! When you find\na good spot, talk to me and\nwe'll take a look.
+eu;script/ENG/message/sp/npc/ypelican_.bmg;163;A project is already\nunderway. Even gyroids need\na break!
+eu;script/ENG/message/sp/npc/ypelican_.bmg;164;We need at least two\nbridges. Think of the\nneighbors!
+eu;script/ENG/message/sp/npc/ypelican_.bmg;165;We have a campsite.\nOne campfire is enough!
+eu;script/ENG/message/sp/npc/ypelican_.bmg;168;We haven't picked a spot.\nWhat shall we do?{2:5:020134}\nResume\nCancel project\nBack
+eu;script/ENG/message/sp/npc/ypelican_.bmg;169;Project canceled.\nI'll put the plans away!
+eu;script/ENG/select/select2.bmg;22;Change my look.
+eu;script/ENG/select/select2.bmg;25;Attic settings
+eu;script/ENG/select/select2.bmg;26;Remove wallpaper
+eu;script/ENG/select/select2.bmg;27;Remove flooring
+eu;script/ENG/select/select2.bmg;28;Back
+eu;script/FRN/2d/2d_menu.bmg;245;En manger un
+eu;script/FRN/2d/2d_menu.bmg;246;En séparer un
+eu;script/FRN/message/obj/etc/error_.bmg;32;Ce motif changera partout\noù il est utilisé. Colle-le\nencore pour confirmer.
+eu;script/FRN/message/obj/etc/error_.bmg;33;Échec de la sauvegarde.
+eu;script/FRN/message/sp/etc/sequence1_.bmg;67;What would you like to\nchange?{2:2:4447481f}\nSkin tone.\nShoes.\nSocks.\nThat's all.
+eu;script/FRN/message/sp/etc/sequence1_.bmg;68;What kind of skin tone\nwould you like?{2:1:454643}\nLighter.\nDarker.\nThis is fine.
+eu;script/FRN/message/sp/etc/sequence1_.bmg;69;There we go!{1:0:0500}\nHow does that look?
+eu;script/FRN/message/sp/etc/sequence1_.bmg;70;There we go!{1:0:0500}\nHow does that look?
+eu;script/FRN/message/sp/etc/sequence1_.bmg;71;How about these shoes?
+eu;script/FRN/message/sp/etc/sequence1_.bmg;72;How about these socks?
+eu;script/FRN/message/sp/etc/sequence1_.bmg;73;What would you like to\nchange in the attic?
+eu;script/FRN/message/sp/etc/sequence1_.bmg;74;The original wallpaper\nis back up.
+eu;script/FRN/message/sp/etc/sequence1_.bmg;75;The original flooring\nis back down.
+eu;script/FRN/message/sp/etc/sequence1_.bmg;76;You need an empty\npocket slot.
+eu;script/FRN/message/sp/etc/sequence1_.bmg;77;The original covering\nis already in place.
+eu;script/FRN/message/sp/etc/sequence1_.bmg;78;I can't change that\ncovering right now.
+eu;script/FRN/message/sp/etc/sequence2_.bmg;160;Like the bridge here?\nOur goal is 40,000 Bells.{2:4:ffff}\nYes, here\nKeep looking
+eu;script/FRN/message/sp/etc/sequence2_.bmg;161;Like the campsite here?\nOur goal is 40,000 Bells.{2:4:ffff}\nYes, here\nKeep looking
+eu;script/FRN/message/sp/etc/sequence2_.bmg;162;Remove this bridge?\nDemolition is free.{2:4:ffff}\nYes, here\nKeep looking
+eu;script/FRN/message/sp/etc/sequence2_.bmg;163;Remove this campsite?\nDemolition is free.{2:4:ffff}\nYes, here\nKeep looking
+eu;script/FRN/message/sp/etc/sequence2_.bmg;164;The project won't fit here.\nTry another riverbank.
+eu;script/FRN/message/sp/etc/sequence2_.bmg;165;It's settled. We'll take it\ndown tomorrow.
+eu;script/FRN/message/sp/etc/sequence2_.bmg;166;You don't have enough Bells.
+eu;script/FRN/message/sp/etc/sequence2_.bmg;167;The town needs two bridges.
+eu;script/FRN/message/sp/etc/sequence2_.bmg;168;Nobody is camping today.
+eu;script/FRN/message/sp/etc/sequence2_.bmg;169;Hi! I'm {4:f}.\nThis place is lovely.
+eu;script/FRN/message/sp/etc/sequence2_.bmg;170;I like it here.\nI could stay for good!
+eu;script/FRN/message/sp/etc/sequence2_.bmg;171;Want me to move here?{2:4:ffff}\nInvite\nCancel
+eu;script/FRN/message/sp/etc/sequence2_.bmg;172;Your town is full.\nWho should move out?{2:5:ffffff}\nYou choose randomly\nI'll choose\nCancel
+eu;script/FRN/message/sp/etc/sequence2_.bmg;173;Choose a resident.{2:7:ffffffffff}\n-\n-\n-\nSee others\nCancel
+eu;script/FRN/message/sp/etc/sequence2_.bmg;174;OK for {4:f}\nto move out?{2:4:ffff}\nInvite\nCancel
+eu;script/FRN/message/sp/etc/sequence2_.bmg;175;See you tomorrow!\nI am packing up.
+eu;script/FRN/message/sp/etc/sequence2_.bmg;176;That move isn't possible now.
+eu;script/FRN/message/sp/etc/sequence2_.bmg;177;Thanks! I'll move in tomorrow.
+eu;script/FRN/message/sp/etc/sequence2_.bmg;178;Choose a resident.{2:6:ffffffff}\n-\n-\nSee others\nCancel
+eu;script/FRN/message/sp/etc/sequence2_.bmg;179;Shall we try here? I've got\nthe plans right here!{2:5:ffffff}\nPreview here\nCancel project\nKeep looking
+eu;script/FRN/message/sp/etc/sequence2_.bmg;180;{4:f} Bells to go!\nHow much can you give?{2:5:ffffff}\nMake a donation\nCancel project\nNot now
+eu;script/FRN/message/sp/etc/sequence2_.bmg;181;Site reserved! Talk to the\ngyroid to make a donation.
+eu;script/FRN/message/sp/etc/sequence2_.bmg;182;Thanks! Only {4:f} Bells\nleft to go!
+eu;script/FRN/message/sp/etc/sequence2_.bmg;183;Project canceled.\nI'll put the plans away!
+eu;script/FRN/message/sp/etc/sequence2_.bmg;184;Something is in the way.\nI didn't charge you!
+eu;script/FRN/message/sp/etc/sequence2_.bmg;185;Goal reached! The project\nwill be ready tomorrow.
+eu;script/FRN/message/sp/etc/sequence2_.bmg;186;Conduis-moi jusqu'au site.\nParle-moi sur place et je\nsortirai les plans.
+eu;script/FRN/message/sp/etc/sequence2_.bmg;187;Cancel the project? I'll\nreturn your donations.{2:4:ffff}\nCancel project\nKeep it
+eu;script/FRN/message/sp/etc/sequence2_.bmg;188;Project canceled. Here's\nyour donation back.
+eu;script/FRN/message/sp/etc/sequence2_.bmg;189;Your wallet is too full.\nMake room and come back.
+eu;script/FRN/message/sp/etc/sequence2_.bmg;190;If you want to start\nanother project, come talk\nto me. I will keep the plans\nhere!
+eu;script/FRN/message/sp/etc/sequence3_.bmg;52;{7:30}Ohé ! Avec toute cette pluie,\nmon taxi va finir par flotter\nen pleine mer...\n{7:30}Si on échoue sur une île\ndéserte, quel fruit mangerais-\ntu chaque jour, moussaillon ?{2:7:ffffffffff}\nPeu importe\nPomme\nOrange\nPoire\nAutres fruits
+eu;script/FRN/message/sp/etc/sequence3_.bmg;53;{7:30}Ohé ! Avec toute cette pluie,\nmon taxi va finir par flotter\nen pleine mer...\n{7:30}Si on échoue sur une île\ndéserte, quel fruit mangerais-\ntu chaque jour, moussaillon ?{2:7:ffffff}\nPêche\nCerise\nRetour
+eu;script/FRN/message/sp/npc/opelican_.bmg;4;{7:0}Comme ça, tu ne veux plus\ndéménager?\n{ff:0:04}(Tu te décides ou quoi!){ff:0:00}\nBon,{1:0:0500} et maintenant?{1:0:0500} {7:b}Tu as\nbesoin d'informations?\n{ff:0:04}(Tu me fatigues vraiment!){ff:0:00}{2:7:3d49a1a001}\nL'environnement.\nHymne de la ville.\nAutres services\nTravaux publics\nRien! Bye bye!
+eu;script/FRN/message/sp/npc/opelican_.bmg;8;{7:0}Ouais, qu'est-ce qu'il y a?\n{ff:0:04}(Pff, je suis fatiguée.){1:0:0f00}{ff:0:00}\n\nBienvenue {ff:0:04}(mouaich){ff:0:00} au\n{ff:0:08}bureau d'accueil{ff:0:00}.\n\n{7:b}Qu'est-ce que tu veux\nsavoir?{2:6:3d49a001}\nL'environnement.\nHymne de la ville!\nTravaux publics\nOh rien.
+eu;script/FRN/message/sp/npc/opelican_.bmg;28;{7:4}Quoi?{1:0:0500} Tu arrêtes?{1:0:0a00}\n{7:15}{ff:0:04}(Tu te moques de moi?!)\n\n{7:0}{ff:0:00}Bien! {1:0:0500}Tu veux savoir\nautre chose?{1:0:0f00}{ff:0:04}\n(Dépêche-toi!){ff:0:00}{2:7:3d49a1a001}\nL'environnement.\nHymne de la ville!\nAutres services\nTravaux publics\nRien.
+eu;script/FRN/message/sp/npc/opelican_.bmg;52;{7:0}Bien bien{1:0:0500}.{1:0:0500}.{1:0:0500}.{1:0:0f00}\n{ff:0:04}(Laisse-moi tranquille.){1:0:0f00}{ff:0:00}\n\nTu es au {ff:0:08}bureau d'accueil{ff:0:00}.{7:b}\nTu as des questions sur\nquelque chose de précis?{2:7:3d49a1a001}\nL'environnement!\nHymne de la ville!\nAutres services\nTravaux publics\nRien.
+eu;script/FRN/message/sp/npc/opelican_.bmg;93;"{7:0}Ok, {1:0:0500}j'ai enregistré ton\nhymne. {0:1}{1:1} {ff:0:04}(Qu'est-ce\nque tu fais encore ici?){ff:0:00}\n{7:b}Qu'est-ce qu'il y a encore?{1:0:0f00}\n{ff:0:04}(Vite! ""Les tourtereaux""\npassent bientôt à la télé!){ff:0:00}{2:7:3d49a1a001}\nL'environnement?\nHymne de la ville!\nAutres services\nTravaux publics\nRien."
+eu;script/FRN/message/sp/npc/opelican_.bmg;94;{7:0}Comme ça, tu ne veux plus\ntoucher à l'hymne?{1:0:0f00}\n{ff:0:04}(Décide-toi un peu!)\n{ff:0:00}Bon, {1:0:0500}{7:b}qu'est-ce que tu veux\nsavoir alors?!{1:0:0f00}{ff:0:04}\n(Fiche-moi la paix un peu!){ff:0:00}{2:7:3d49a1a001}\nL'environnement.\nHymne de la ville.\nAutres services\nTravaux publics\nRien.
+eu;script/FRN/message/sp/npc/opelican_.bmg;99;{7:0}Oui oui,{1:0:0500} j'ai enregistré\nl'hymne de la ville! {0:1}{1:0:0500}\n{ff:0:04}(Je veux une augmentation!)\n{ff:0:00}{7:b}Qu'est-ce que tu veux\nsavoir maintenant?{1:0:0f00}{ff:0:04}\n(Je suis pas télépathe!){ff:0:00}{2:6:3d49a001}\nL'environnement.\nHymne de la ville.\nTravaux publics\nRien, compris?
+eu;script/FRN/message/sp/npc/opelican_.bmg;100;{7:0}Alors tu ne veux plus\nchanger l'hymne de la ville?{1:0:0f00}\n{ff:0:04}(Lâche-moi un peu!){ff:0:00}\nEt puis quoi.{1:0:0500}.{1:0:0500}.{1:0:0500}?\n{7:b}T'es encore là! TU VEUX\nQUOI?{1:0:0f00} {ff:0:04}(Je bosse, moi!){ff:0:00}{2:6:3d49a001}\nL'environnement...\nHymne de la ville.\nTravaux publics\nOh rien.
+eu;script/FRN/message/sp/npc/opelican_.bmg;160;"A project can change our\ntown! You pick the site; the\ngyroid collects the\ndonations.{2:5:a2a334}\nConstruire un pont\nDémolir un ouvrage\nRetour"
+eu;script/FRN/message/sp/npc/opelican_.bmg;161;Autres services{2:5:193534}\nLes dons.\nJe déménage.\nRetour
+eu;script/FRN/message/sp/npc/opelican_.bmg;162;Fine, I'll come along. Tell\nme when you find the spot.\nI hope it's close.
+eu;script/FRN/message/sp/npc/opelican_.bmg;163;A project is already\nunderway. Even gyroids need\na break!
+eu;script/FRN/message/sp/npc/opelican_.bmg;164;We need at least two\nbridges. Think of the\nneighbors!
+eu;script/FRN/message/sp/npc/opelican_.bmg;165;We have a campsite.\nOne campfire is enough!
+eu;script/FRN/message/sp/npc/opelican_.bmg;168;We haven't picked a spot.\nWhat shall we do?{2:5:020134}\nResume\nCancel project\nRetour
+eu;script/FRN/message/sp/npc/opelican_.bmg;169;Project canceled.\nI'll put the plans away!
+eu;script/FRN/message/sp/npc/owl_.bmg;235;{7:4}Hoo! That's quite a lot\nof fossils! I've identified\nevery one of them.\nI'd be delighted to exhibit\nany we don't have. For now,\nI'll return them to you!
+eu;script/FRN/message/sp/npc/owl_.bmg;236;{7:14}Hoo! Thank you for your\ngenerous donation. I'll put\nthese on display!
+eu;script/FRN/message/sp/npc/owl_.bmg;237;{7:0}I've accepted the pieces\nwe can display. The rest\nare yours to keep, hoo!
+eu;script/FRN/message/sp/npc/owl_.bmg;238;{7:0}I'm afraid we can't exhibit\nany of these. Here they\nare, safe and sound!
+eu;script/FRN/message/sp/npc/owl_.bmg;239;{7:0}There aren't any fossils\nfor me to identify here.\nI'll return these to you!
+eu;script/FRN/message/sp/npc/ypelican_.bmg;4;{7:14}Alors, tu ne veux pas\ndéménager?{1:0:0500} C'est parfois\ndifficile de refaire sa vie.\n{7:0}Y a-t-il{7:b} autre chose\nqui t'intéresse?{2:7:3d49a1a001}\nL'environnement.\nHymne de la ville.\nAutres services\nTravaux publics\nNon!
+eu;script/FRN/message/sp/npc/ypelican_.bmg;8;{7:14}Bonjour et bienvenue au\n{ff:0:08}bureau d'accueil{ff:0:00}.{1:0:1400}\n{7:b}Que puis-je pour toi?{2:6:3d49a001}\nL'environnement.\nHymne de la ville!\nTravaux publics\nRien, merci.
+eu;script/FRN/message/sp/npc/ypelican_.bmg;28;{7:4}Oh.{1:0:0500}.{1:0:0500}.{1:0:0500} tu ne veux pas nous\naider?{1:0:1400} {7:14}Oh, non, {1:0:0500}aucun\nproblème.\n{7:0}As-tu besoin {7:b}d'autre chose?{2:7:3d49a1a001}\nL'environnement.\nHymne de la ville.\nAutres services\nTravaux publics\nNon!
+eu;script/FRN/message/sp/npc/ypelican_.bmg;52;{7:14}Voici le {ff:0:08}bureau d'accueil{ff:0:00} de\n{4:3}.{1:0:1400} {7:b}Que\npuis-je pour toi?{2:7:3d49a1a001}\nL'environnement.\nHymne de la ville.\nAutres services\nTravaux publics\nRien!
+eu;script/FRN/message/sp/npc/ypelican_.bmg;93;{7:0}Ton nouvel hymne de la ville\nvient d'être sauvegardé. {0:1}\nIl est ravissant!\nAs-tu {7:b}besoin d'autre chose?{2:7:3d49a1a001}\nL'environnement!\nHymne de la ville!\nAutres services\nTravaux publics\nNon, rien.
+eu;script/FRN/message/sp/npc/ypelican_.bmg;94;{7:0}Tu ne veux pas changer \nl'hymne de la ville en fin \nde compte?{1:0:0a00} Très bien.\nAs-tu {7:b}besoin d'autre chose?{2:7:3d49a1a001}\nL'environnement!\nHymne de la ville!\nAutres services\nTravaux publics\nOh, rien du tout.
+eu;script/FRN/message/sp/npc/ypelican_.bmg;99;{7:0}Voilà,{1:0:0500} j'ai modifié\nl'hymne de la ville.{0:1}\n\nY a-t-il autre chose{7:b} que\nje puisse faire pour toi?{2:6:3d49a001}\nL'environnement.\nHymne de la ville!\nTravaux publics\nNon merci!
+eu;script/FRN/message/sp/npc/ypelican_.bmg;100;{7:0}Tu hésites à changer\nl'hymne de la ville, \nn'est-ce pas?\nY a-t-il autre chose {7:b}que \nje puisse faire pour toi?{2:6:3d49a001}\nL'environnement.\nHymne de la ville.\nTravaux publics\nNon merci.
+eu;script/FRN/message/sp/npc/ypelican_.bmg;160;"A project can change our\ntown! You pick the site; the\ngyroid collects the\ndonations.{2:5:a2a334}\nConstruire un pont\nDémolir un ouvrage\nRetour"
+eu;script/FRN/message/sp/npc/ypelican_.bmg;161;Autres services{2:5:193534}\nLes dons.\nJe déménage.\nRetour
+eu;script/FRN/message/sp/npc/ypelican_.bmg;162;Lead the way! When you find\na good spot, talk to me and\nwe'll take a look.
+eu;script/FRN/message/sp/npc/ypelican_.bmg;163;A project is already\nunderway. Even gyroids need\na break!
+eu;script/FRN/message/sp/npc/ypelican_.bmg;164;We need at least two\nbridges. Think of the\nneighbors!
+eu;script/FRN/message/sp/npc/ypelican_.bmg;165;We have a campsite.\nOne campfire is enough!
+eu;script/FRN/message/sp/npc/ypelican_.bmg;168;We haven't picked a spot.\nWhat shall we do?{2:5:020134}\nResume\nCancel project\nRetour
+eu;script/FRN/message/sp/npc/ypelican_.bmg;169;Project canceled.\nI'll put the plans away!
+eu;script/FRN/select/select2.bmg;22;Change my look.
+eu;script/FRN/select/select2.bmg;25;Attic settings
+eu;script/FRN/select/select2.bmg;26;Remove wallpaper
+eu;script/FRN/select/select2.bmg;27;Remove flooring
+eu;script/FRN/select/select2.bmg;28;Back
+eu;script/GER/2d/2d_menu.bmg;245;Eins essen
+eu;script/GER/2d/2d_menu.bmg;246;Eins abteilen
+eu;script/GER/message/obj/etc/error_.bmg;32;Das Motiv ändert sich auch\nan seinen Einsatzorten. Erneut\neinfügen zum Bestätigen.
+eu;script/GER/message/obj/etc/error_.bmg;33;Motiv konnte nicht sichern.
+eu;script/GER/message/sp/etc/sequence1_.bmg;67;What would you like to\nchange?{2:2:4447481f}\nSkin tone.\nShoes.\nSocks.\nThat's all.
+eu;script/GER/message/sp/etc/sequence1_.bmg;68;What kind of skin tone\nwould you like?{2:1:454643}\nLighter.\nDarker.\nThis is fine.
+eu;script/GER/message/sp/etc/sequence1_.bmg;69;There we go!{1:0:0500}\nHow does that look?
+eu;script/GER/message/sp/etc/sequence1_.bmg;70;There we go!{1:0:0500}\nHow does that look?
+eu;script/GER/message/sp/etc/sequence1_.bmg;71;How about these shoes?
+eu;script/GER/message/sp/etc/sequence1_.bmg;72;How about these socks?
+eu;script/GER/message/sp/etc/sequence1_.bmg;73;What would you like to\nchange in the attic?
+eu;script/GER/message/sp/etc/sequence1_.bmg;74;The original wallpaper\nis back up.
+eu;script/GER/message/sp/etc/sequence1_.bmg;75;The original flooring\nis back down.
+eu;script/GER/message/sp/etc/sequence1_.bmg;76;You need an empty\npocket slot.
+eu;script/GER/message/sp/etc/sequence1_.bmg;77;The original covering\nis already in place.
+eu;script/GER/message/sp/etc/sequence1_.bmg;78;I can't change that\ncovering right now.
+eu;script/GER/message/sp/etc/sequence2_.bmg;160;Like the bridge here?\nOur goal is 40,000 Bells.{2:4:ffff}\nYes, here\nKeep looking
+eu;script/GER/message/sp/etc/sequence2_.bmg;161;Like the campsite here?\nOur goal is 40,000 Bells.{2:4:ffff}\nYes, here\nKeep looking
+eu;script/GER/message/sp/etc/sequence2_.bmg;162;Remove this bridge?\nDemolition is free.{2:4:ffff}\nYes, here\nKeep looking
+eu;script/GER/message/sp/etc/sequence2_.bmg;163;Remove this campsite?\nDemolition is free.{2:4:ffff}\nYes, here\nKeep looking
+eu;script/GER/message/sp/etc/sequence2_.bmg;164;The project won't fit here.\nTry another riverbank.
+eu;script/GER/message/sp/etc/sequence2_.bmg;165;It's settled. We'll take it\ndown tomorrow.
+eu;script/GER/message/sp/etc/sequence2_.bmg;166;You don't have enough Bells.
+eu;script/GER/message/sp/etc/sequence2_.bmg;167;The town needs two bridges.
+eu;script/GER/message/sp/etc/sequence2_.bmg;168;Nobody is camping today.
+eu;script/GER/message/sp/etc/sequence2_.bmg;169;Hi! I'm {4:f}.\nThis place is lovely.
+eu;script/GER/message/sp/etc/sequence2_.bmg;170;I like it here.\nI could stay for good!
+eu;script/GER/message/sp/etc/sequence2_.bmg;171;Want me to move here?{2:4:ffff}\nInvite\nCancel
+eu;script/GER/message/sp/etc/sequence2_.bmg;172;Your town is full.\nWho should move out?{2:5:ffffff}\nYou choose randomly\nI'll choose\nCancel
+eu;script/GER/message/sp/etc/sequence2_.bmg;173;Choose a resident.{2:7:ffffffffff}\n-\n-\n-\nSee others\nCancel
+eu;script/GER/message/sp/etc/sequence2_.bmg;174;OK for {4:f}\nto move out?{2:4:ffff}\nInvite\nCancel
+eu;script/GER/message/sp/etc/sequence2_.bmg;175;See you tomorrow!\nI am packing up.
+eu;script/GER/message/sp/etc/sequence2_.bmg;176;That move isn't possible now.
+eu;script/GER/message/sp/etc/sequence2_.bmg;177;Thanks! I'll move in tomorrow.
+eu;script/GER/message/sp/etc/sequence2_.bmg;178;Choose a resident.{2:6:ffffffff}\n-\n-\nSee others\nCancel
+eu;script/GER/message/sp/etc/sequence2_.bmg;179;Shall we try here? I've got\nthe plans right here!{2:5:ffffff}\nPreview here\nCancel project\nKeep looking
+eu;script/GER/message/sp/etc/sequence2_.bmg;180;{4:f} Bells to go!\nHow much can you give?{2:5:ffffff}\nMake a donation\nCancel project\nNot now
+eu;script/GER/message/sp/etc/sequence2_.bmg;181;Site reserved! Talk to the\ngyroid to make a donation.
+eu;script/GER/message/sp/etc/sequence2_.bmg;182;Thanks! Only {4:f} Bells\nleft to go!
+eu;script/GER/message/sp/etc/sequence2_.bmg;183;Project canceled.\nI'll put the plans away!
+eu;script/GER/message/sp/etc/sequence2_.bmg;184;Something is in the way.\nI didn't charge you!
+eu;script/GER/message/sp/etc/sequence2_.bmg;185;Goal reached! The project\nwill be ready tomorrow.
+eu;script/GER/message/sp/etc/sequence2_.bmg;186;Führ mich zur Baustelle.\nSprich mich dort an, dann\nhole ich die Pläne heraus.
+eu;script/GER/message/sp/etc/sequence2_.bmg;187;Cancel the project? I'll\nreturn your donations.{2:4:ffff}\nCancel project\nKeep it
+eu;script/GER/message/sp/etc/sequence2_.bmg;188;Project canceled. Here's\nyour donation back.
+eu;script/GER/message/sp/etc/sequence2_.bmg;189;Your wallet is too full.\nMake room and come back.
+eu;script/GER/message/sp/etc/sequence2_.bmg;190;If you want to start\nanother project, come talk\nto me. I will keep the plans\nhere!
+eu;script/GER/message/sp/etc/sequence3_.bmg;52;{7:30}Arrr! Bei all dem Regen\ntreibt mein Taxi bald\naufs offene Meer...\n{7:30}Wenn wir auf einer einsamen\nInsel stranden: Welches Obst\äßest du jeden Tag, Matrose?{2:7:ffffffffff}\nAlles schmeckt\nApfel\nOrange\nBirne\nMehr Obst
+eu;script/GER/message/sp/etc/sequence3_.bmg;53;{7:30}Arrr! Bei all dem Regen\ntreibt mein Taxi bald\naufs offene Meer...\n{7:30}Wenn wir auf einer einsamen\nInsel stranden: Welches Obst\äßest du jeden Tag, Matrose?{2:7:ffffff}\nPfirsich\nKirsche\nZurück
+eu;script/GER/message/sp/npc/opelican_.bmg;4;{7:0}Willst du doch nicht\numziehen?\n{ff:0:04}(Entscheide dich mal!){ff:0:00}\nAlso,{1:0:0500} was?{1:0:0500} {7:b}Worüber willst du\nwas wissen?\n{ff:0:04}(Du nervst!){ff:0:00}{2:7:3d49a1a001}\nUmwelt.\nStadtmelodie.\nMehr Dienste\nBauprojekte\nNichts! Pah!
+eu;script/GER/message/sp/npc/opelican_.bmg;8;{7:0}Ja, was denn?\n{ff:0:04}(Würg. Mir ist langweilig.){1:0:0f00}{ff:0:00}\n\nWillkommen {ff:0:04}(ja, klar){ff:0:00} im\n{ff:0:08}Bürgerbüro{ff:0:00}.\n\n{7:b}Worüber willst du mehr\nwissen?{2:6:3d49a001}\nUmwelt.\nStadtmelodie.\nBauprojekte\nNichts.
+eu;script/GER/message/sp/npc/opelican_.bmg;28;{7:4}Was?{1:0:0500} Also doch nicht?{1:0:0a00}\n{7:15}{ff:0:04}(Willst du mich veralbern?)\n\n{7:0}{ff:0:00}Schön! {1:0:0500}Sonst noch was?{1:0:0f00}{ff:0:04}\n(Mach schon!){ff:0:00}{2:7:3d49a1a001}\nDie Umwelt.\nStadtmelodie.\nMehr Dienste\nBauprojekte\nNichts.
+eu;script/GER/message/sp/npc/opelican_.bmg;52;{7:0}Gut, gut{1:0:0500}.{1:0:0500}.{1:0:0500}.{1:0:0f00}\n{ff:0:04}(Würg, hör auf, mich zu\nbelästigen.){1:0:0f00}{ff:0:00}\nDies ist das {ff:0:08}Bürgerbüro{ff:0:00}.{7:b}\nWorüber willst du etwas\nwissen?{2:7:3d49a1a001}\nUmwelt!\nStadtmelodie.\nMehr Dienste\nBauprojekte\nNichts.
+eu;script/GER/message/sp/npc/opelican_.bmg;93;"{7:0}O.K., {1:0:0500}ich habe deine Stadt-\nmelodie gespeichert.{0:1}{1:1}\n{ff:0:04}(Was machst du noch hier?){ff:0:00}\n{7:b}Was willst du noch?{1:0:0f00}\n{ff:0:04}(Beeil dich! Gleich fängt die\n""Tierstraße"" an!){ff:0:00}{2:7:3d49a1a001}\nUmwelt.\nStadtmelodie.\nMehr Dienste\nBauprojekte\nNichts."
+eu;script/GER/message/sp/npc/opelican_.bmg;94;{7:0}Jetzt willst du die Melodie\ndoch nicht ändern?{1:0:0f00}\n{ff:0:04}(Entscheide dich endlich!)\n{ff:0:00}Ja, {1:0:0500}{7:b}worüber möchtest du\nmehr erfahren?{1:0:0f00}{ff:0:04}\n(Geh endlich nach Hause!){ff:0:00}{2:7:3d49a1a001}\nUmwelt.\nStadtmelodie.\nMehr Dienste\nBauprojekte\nNichts.
+eu;script/GER/message/sp/npc/opelican_.bmg;99;{7:0}Okay, okay,{1:0:0500} ich habe deine\nStadtmelodie gespeichert! {0:1}{1:0:0500}\n{ff:0:04}(Ich will Schmerzensgeld!)\n{ff:0:00}{7:b}So, was möchtest du\nfragen?{1:0:0f00} {ff:0:04}(Gedanken lesen\nkann ich nicht, weißt du?){ff:0:00}{2:6:3d49a001}\nDie Umwelt.\nStadtmelodie.\nBauprojekte\nNichts, klar?!?
+eu;script/GER/message/sp/npc/opelican_.bmg;100;{7:0}Willst du die Stadtmelodie\ndoch nicht ändern?{1:0:0f00}\n{ff:0:04}(Dann nerv mich nicht so!){ff:0:00}\nUnd,{1:0:0500} was.{1:0:0500}.{1:0:0500}.{1:0:0500}? {7:b}Du bist ja\nimmer noch hier! WAS!?!{1:0:0f00}\n{ff:0:04}(Heute noch!){ff:0:00}{2:6:3d49a001}\nUmwelt...\nStadtmelodie?\nBauprojekte\nAch, nichts.
+eu;script/GER/message/sp/npc/opelican_.bmg;160;"A project can change our\ntown! You pick the site; the\ngyroid collects the\ndonations.{2:5:a2a334}\nBrücke bauen\nProjekt abreißen\nZurück"
+eu;script/GER/message/sp/npc/opelican_.bmg;161;Mehr Dienste{2:5:193534}\nSpenden.\nUmziehen.\nZurück
+eu;script/GER/message/sp/npc/opelican_.bmg;162;Fine, I'll come along. Tell\nme when you find the spot.\nI hope it's close.
+eu;script/GER/message/sp/npc/opelican_.bmg;163;A project is already\nunderway. Even gyroids need\na break!
+eu;script/GER/message/sp/npc/opelican_.bmg;164;We need at least two\nbridges. Think of the\nneighbors!
+eu;script/GER/message/sp/npc/opelican_.bmg;165;We have a campsite.\nOne campfire is enough!
+eu;script/GER/message/sp/npc/opelican_.bmg;168;We haven't picked a spot.\nWhat shall we do?{2:5:020134}\nResume\nCancel project\nZurück
+eu;script/GER/message/sp/npc/opelican_.bmg;169;Project canceled.\nI'll put the plans away!
+eu;script/GER/message/sp/npc/owl_.bmg;235;{7:4}Hoo! That's quite a lot\nof fossils! I've identified\nevery one of them.\nI'd be delighted to exhibit\nany we don't have. For now,\nI'll return them to you!
+eu;script/GER/message/sp/npc/owl_.bmg;236;{7:14}Hoo! Thank you for your\ngenerous donation. I'll put\nthese on display!
+eu;script/GER/message/sp/npc/owl_.bmg;237;{7:0}I've accepted the pieces\nwe can display. The rest\nare yours to keep, hoo!
+eu;script/GER/message/sp/npc/owl_.bmg;238;{7:0}I'm afraid we can't exhibit\nany of these. Here they\nare, safe and sound!
+eu;script/GER/message/sp/npc/owl_.bmg;239;{7:0}There aren't any fossils\nfor me to identify here.\nI'll return these to you!
+eu;script/GER/message/sp/npc/ypelican_.bmg;4;{7:14}Also möchtest du doch nicht\numziehen? {1:0:0500}Ja, ein Neuanfang\nkann ganz schön hart sein.\n{7:0}Kann ich dir vielleicht {7:b}\nirgendwie anders\nweiterhelfen?{2:7:3d49a1a001}\nDie Umwelt.\nStadtmelodie.\nMehr Dienste\nBauprojekte\nNein!
+eu;script/GER/message/sp/npc/ypelican_.bmg;8;{7:14}Hallo und willkommen im\n{ff:0:08}Bürgerbüro{ff:0:00}.{1:0:1400}\n{7:b}Was kann ich für dich tun?{2:6:3d49a001}\nDie Umwelt.\nStadtmelodie!\nBauprojekte\nNichts, danke.
+eu;script/GER/message/sp/npc/ypelican_.bmg;28;{7:4}Oh.{1:0:0500}.{1:0:0500}.{1:0:0500} Du möchtest also\nnicht?{1:0:1400} {7:14}Oh, nein, {1:0:0500}überhaupt\nkein Problem.\n{7:0}Gibt es noch etwas, {7:b}wobei\nich dir helfen kann?{2:7:3d49a1a001}\nDie Umwelt.\nStadtmelodie.\nMehr Dienste\nBauprojekte\nOh, nichts.
+eu;script/GER/message/sp/npc/ypelican_.bmg;52;{7:14}Dies ist das {ff:0:08}Bürgerbüro{ff:0:00} von\n{4:3}{1:0:1400}. {7:b}Wie kann ich\ndir helfen?{2:7:3d49a1a001}\nDie Umwelt!\nStadtmelodie!\nMehr Dienste\nBauprojekte\nNichts!
+eu;script/GER/message/sp/npc/ypelican_.bmg;93;{7:0}Deine neue Stadtmelodie\nwurde gespeichert.{0:1}\nSie ist wunderschön.\nGibt es {7:b}noch etwas, was ich\nfür dich tun kann?{2:7:3d49a1a001}\nDie Umwelt!\nStadtmelodie!\nMehr Dienste\nBauprojekte\nNein, nichts.
+eu;script/GER/message/sp/npc/ypelican_.bmg;94;{7:0}Du möchtest die Stadt-\nmelodie also doch nicht\nändern?{1:0:0a00} Sehr schön.\nGibt es {7:b}noch etwas, was\nich für dich tun kann?{2:7:3d49a1a001}\nDie Umwelt.\nStadtmelodie!\nMehr Dienste\nBauprojekte\nNein, nichts.
+eu;script/GER/message/sp/npc/ypelican_.bmg;99;{7:0}Ja,{1:0:0500} ich habe die\nStadtmelodie für dich\nersetzt.{0:1}\nGibt es noch etwas, {7:b}was ich\nfür dich tun kann?{2:6:3d49a001}\nDie Umwelt.\nStadtmelodie!\nBauprojekte\nNein danke!
+eu;script/GER/message/sp/npc/ypelican_.bmg;100;{7:0}Möchtest du die\nStadtmelodie also doch\nnicht ändern?\nGibt es noch etwas,{7:b} womit\nich dir helfen kann?{2:6:3d49a001}\nDie Umwelt.\nStadtmelodie.\nBauprojekte\nNein danke.
+eu;script/GER/message/sp/npc/ypelican_.bmg;160;"A project can change our\ntown! You pick the site; the\ngyroid collects the\ndonations.{2:5:a2a334}\nBrücke bauen\nProjekt abreißen\nZurück"
+eu;script/GER/message/sp/npc/ypelican_.bmg;161;Mehr Dienste{2:5:193534}\nSpenden!\nUmziehen!\nZurück
+eu;script/GER/message/sp/npc/ypelican_.bmg;162;Lead the way! When you find\na good spot, talk to me and\nwe'll take a look.
+eu;script/GER/message/sp/npc/ypelican_.bmg;163;A project is already\nunderway. Even gyroids need\na break!
+eu;script/GER/message/sp/npc/ypelican_.bmg;164;We need at least two\nbridges. Think of the\nneighbors!
+eu;script/GER/message/sp/npc/ypelican_.bmg;165;We have a campsite.\nOne campfire is enough!
+eu;script/GER/message/sp/npc/ypelican_.bmg;168;We haven't picked a spot.\nWhat shall we do?{2:5:020134}\nResume\nCancel project\nZurück
+eu;script/GER/message/sp/npc/ypelican_.bmg;169;Project canceled.\nI'll put the plans away!
+eu;script/GER/select/select2.bmg;22;Change my look.
+eu;script/GER/select/select2.bmg;25;Attic settings
+eu;script/GER/select/select2.bmg;26;Remove wallpaper
+eu;script/GER/select/select2.bmg;27;Remove flooring
+eu;script/GER/select/select2.bmg;28;Back
+eu;script/ITA/2d/2d_menu.bmg;245;Mangiane uno
+eu;script/ITA/2d/2d_menu.bmg;246;Separane uno
+eu;script/ITA/message/obj/etc/error_.bmg;32;Cambierà anche il modello\ngià in uso. Incolla ancora\nper confermare.
+eu;script/ITA/message/obj/etc/error_.bmg;33;Impossibile salvare il modello.
+eu;script/ITA/message/sp/etc/sequence1_.bmg;67;What would you like to\nchange?{2:2:4447481f}\nSkin tone.\nShoes.\nSocks.\nThat's all.
+eu;script/ITA/message/sp/etc/sequence1_.bmg;68;What kind of skin tone\nwould you like?{2:1:454643}\nLighter.\nDarker.\nThis is fine.
+eu;script/ITA/message/sp/etc/sequence1_.bmg;69;There we go!{1:0:0500}\nHow does that look?
+eu;script/ITA/message/sp/etc/sequence1_.bmg;70;There we go!{1:0:0500}\nHow does that look?
+eu;script/ITA/message/sp/etc/sequence1_.bmg;71;How about these shoes?
+eu;script/ITA/message/sp/etc/sequence1_.bmg;72;How about these socks?
+eu;script/ITA/message/sp/etc/sequence1_.bmg;73;What would you like to\nchange in the attic?
+eu;script/ITA/message/sp/etc/sequence1_.bmg;74;The original wallpaper\nis back up.
+eu;script/ITA/message/sp/etc/sequence1_.bmg;75;The original flooring\nis back down.
+eu;script/ITA/message/sp/etc/sequence1_.bmg;76;You need an empty\npocket slot.
+eu;script/ITA/message/sp/etc/sequence1_.bmg;77;The original covering\nis already in place.
+eu;script/ITA/message/sp/etc/sequence1_.bmg;78;I can't change that\ncovering right now.
+eu;script/ITA/message/sp/etc/sequence2_.bmg;160;Like the bridge here?\nOur goal is 40,000 Bells.{2:4:ffff}\nYes, here\nKeep looking
+eu;script/ITA/message/sp/etc/sequence2_.bmg;161;Like the campsite here?\nOur goal is 40,000 Bells.{2:4:ffff}\nYes, here\nKeep looking
+eu;script/ITA/message/sp/etc/sequence2_.bmg;162;Remove this bridge?\nDemolition is free.{2:4:ffff}\nYes, here\nKeep looking
+eu;script/ITA/message/sp/etc/sequence2_.bmg;163;Remove this campsite?\nDemolition is free.{2:4:ffff}\nYes, here\nKeep looking
+eu;script/ITA/message/sp/etc/sequence2_.bmg;164;The project won't fit here.\nTry another riverbank.
+eu;script/ITA/message/sp/etc/sequence2_.bmg;165;It's settled. We'll take it\ndown tomorrow.
+eu;script/ITA/message/sp/etc/sequence2_.bmg;166;You don't have enough Bells.
+eu;script/ITA/message/sp/etc/sequence2_.bmg;167;The town needs two bridges.
+eu;script/ITA/message/sp/etc/sequence2_.bmg;168;Nobody is camping today.
+eu;script/ITA/message/sp/etc/sequence2_.bmg;169;Hi! I'm {4:f}.\nThis place is lovely.
+eu;script/ITA/message/sp/etc/sequence2_.bmg;170;I like it here.\nI could stay for good!
+eu;script/ITA/message/sp/etc/sequence2_.bmg;171;Want me to move here?{2:4:ffff}\nInvite\nCancel
+eu;script/ITA/message/sp/etc/sequence2_.bmg;172;Your town is full.\nWho should move out?{2:5:ffffff}\nYou choose randomly\nI'll choose\nCancel
+eu;script/ITA/message/sp/etc/sequence2_.bmg;173;Choose a resident.{2:7:ffffffffff}\n-\n-\n-\nSee others\nCancel
+eu;script/ITA/message/sp/etc/sequence2_.bmg;174;OK for {4:f}\nto move out?{2:4:ffff}\nInvite\nCancel
+eu;script/ITA/message/sp/etc/sequence2_.bmg;175;See you tomorrow!\nI am packing up.
+eu;script/ITA/message/sp/etc/sequence2_.bmg;176;That move isn't possible now.
+eu;script/ITA/message/sp/etc/sequence2_.bmg;177;Thanks! I'll move in tomorrow.
+eu;script/ITA/message/sp/etc/sequence2_.bmg;178;Choose a resident.{2:6:ffffffff}\n-\n-\nSee others\nCancel
+eu;script/ITA/message/sp/etc/sequence2_.bmg;179;Shall we try here? I've got\nthe plans right here!{2:5:ffffff}\nPreview here\nCancel project\nKeep looking
+eu;script/ITA/message/sp/etc/sequence2_.bmg;180;{4:f} Bells to go!\nHow much can you give?{2:5:ffffff}\nMake a donation\nCancel project\nNot now
+eu;script/ITA/message/sp/etc/sequence2_.bmg;181;Site reserved! Talk to the\ngyroid to make a donation.
+eu;script/ITA/message/sp/etc/sequence2_.bmg;182;Thanks! Only {4:f} Bells\nleft to go!
+eu;script/ITA/message/sp/etc/sequence2_.bmg;183;Project canceled.\nI'll put the plans away!
+eu;script/ITA/message/sp/etc/sequence2_.bmg;184;Something is in the way.\nI didn't charge you!
+eu;script/ITA/message/sp/etc/sequence2_.bmg;185;Goal reached! The project\nwill be ready tomorrow.
+eu;script/ITA/message/sp/etc/sequence2_.bmg;186;Portami nel posto che vuoi.\nQuando arriviamo, parlami\ne tirerò fuori i progetti.
+eu;script/ITA/message/sp/etc/sequence2_.bmg;187;Cancel the project? I'll\nreturn your donations.{2:4:ffff}\nCancel project\nKeep it
+eu;script/ITA/message/sp/etc/sequence2_.bmg;188;Project canceled. Here's\nyour donation back.
+eu;script/ITA/message/sp/etc/sequence2_.bmg;189;Your wallet is too full.\nMake room and come back.
+eu;script/ITA/message/sp/etc/sequence2_.bmg;190;If you want to start\nanother project, come talk\nto me. I will keep the plans\nhere!
+eu;script/ITA/message/sp/etc/sequence3_.bmg;52;{7:30}Arrr! Con tutta questa pioggia,\nil mio taxi finirà per\ngalleggiare in mare...\n{7:30}Se finiamo su un'isola\ndeserta, che frutto mangeresti\nogni giorno, mozzo?{2:7:ffffffffff}\nMi piacciono tutti\nMela\nArancia\nPera\nAltra frutta
+eu;script/ITA/message/sp/etc/sequence3_.bmg;53;{7:30}Arrr! Con tutta questa pioggia,\nil mio taxi finirà per\ngalleggiare in mare...\n{7:30}Se finiamo su un'isola\ndeserta, che frutto mangeresti\nogni giorno, mozzo?{2:7:ffffff}\nPesca\nCiliegia\nIndietro
+eu;script/ITA/message/sp/npc/opelican_.bmg;4;{7:0}Allora, non vuoi più\ntraslocare?\n{ff:0:04}(Deciditi!){ff:0:00}\nDimmi,{1:0:0500} che c'è?{1:0:0500} {7:b}Cosa\nvuoi sapere?\n{ff:0:04}(Mi sto scocciando!){ff:0:00}{2:7:3d49a1a001}\nL'ambiente.\nL'inno cittadino.\nAltri servizi\nOpere pubbliche\nNiente! Niente!
+eu;script/ITA/message/sp/npc/opelican_.bmg;8;{7:0}Sì, che c'è?\n{ff:0:04}(Uff, che noia.){1:0:0f00}{ff:0:00}\n\nBenvenut{b:4:6f0061} {ff:0:04}(eccome){ff:0:00} al\n{ff:0:08}centro civico{ff:0:00}.\n\n{7:b}Che informazioni vuoi?{2:6:3d49a001}\nL'ambiente.\nL'inno cittadino!\nOpere pubbliche\nOh, niente.
+eu;script/ITA/message/sp/npc/opelican_.bmg;28;{7:4}Cosa?{1:0:0500} Basta?{1:0:0a00}\n{7:15}{ff:0:04}(Mi prendi in giro?!)\n\n{7:0}{ff:0:00}Bene! {1:0:0500}Desideri\nqualcos'altro?{1:0:0f00}{ff:0:04}\n(Sbrigati!){ff:0:00}{2:7:3d49a1a001}\nL'ambiente.\nL'inno cittadino!\nAltri servizi\nOpere pubbliche\nNiente.
+eu;script/ITA/message/sp/npc/opelican_.bmg;52;{7:0}Bene, bene{1:0:0500}.{1:0:0500}.{1:0:0500}.{1:0:0f00}\n{ff:0:04}(Eh, smetti di rompere.){1:0:0f00}{ff:0:00}\n\nQuesto è il{ff:0:08} centro civico{ff:0:00}.{7:b}\nSu quale argomento vuoi\navere informazioni?{2:7:3d49a1a001}\nL'ambiente!\nL'inno cittadino!\nAltri servizi\nOpere pubbliche\nNiente.
+eu;script/ITA/message/sp/npc/opelican_.bmg;93;"{7:0}OK, {1:0:0500}ho registrato il tuo\ninno cittadino. {0:1}{1:1}\n{ff:0:04}(Perché sei ancora qui?){ff:0:00}\n{7:b}Ora cosa vuoi sentire?{1:0:0f00}\n{ff:0:04}(Sbrigati, sta per iniziare\n""Il nido dei famosi""!){ff:0:00}{2:7:3d49a1a001}\nL'ambiente?\nL'inno cittadino!\nAltri servizi\nOpere pubbliche\nNiente."
+eu;script/ITA/message/sp/npc/opelican_.bmg;94;{7:0}Come, non vuoi più cambiare\nl'inno cittadino?{1:0:0f00}\n{ff:0:04}(Deciditi, una buona volta!)\n{ff:0:00}Beh, {1:0:0500}{7:b}allora di cosa vuoi\nche ti parli?!{1:0:0f00}{ff:0:04}\n(Vorrei che te ne andassi!){ff:0:00}{2:7:3d49a1a001}\nL'ambiente.\nL'inno cittadino.\nAltri servizi\nOpere pubbliche\nNiente.
+eu;script/ITA/message/sp/npc/opelican_.bmg;99;{7:0}Bene, bene,{1:0:0500} ho registrato\nil tuo inno cittadino! {0:1}{1:0:0500}\n{ff:0:04}(Mi meriterei un aumento!)\n{ff:0:00}{7:b}E ora dimmi, cosa ti\nserve ancora?{1:0:0f00}{ff:0:04}\n(Non leggo nel pensiero!){ff:0:00}{2:6:3d49a001}\nL'ambiente.\nL'inno cittadino.\nOpere pubbliche\nNiente, OK?!
+eu;script/ITA/message/sp/npc/opelican_.bmg;100;{7:0}Allora non vuoi modificare\nl'inno cittadino?{1:0:0f00}\n{ff:0:04}(Allora smetti di rompere!){ff:0:00}\nEhm,{1:0:0500} prego.{1:0:0500}.{1:0:0500}.{1:0:0500}?\n{7:b}Sei ancora qui! CHE C'È?!{1:0:0f00}\n{ff:0:04}(Non ho tempo da perdere!){ff:0:00}{2:6:3d49a001}\nL'ambiente...\nL'inno cittadino?\nOpere pubbliche\nOh, niente.
+eu;script/ITA/message/sp/npc/opelican_.bmg;160;"A project can change our\ntown! You pick the site; the\ngyroid collects the\ndonations.{2:5:a2a334}\nCostruisci un ponte\nDemolisci un'opera\nIndietro"
+eu;script/ITA/message/sp/npc/opelican_.bmg;161;Altri servizi{2:5:193534}\nDonazioni.\nVoglio traslocare.\nIndietro
+eu;script/ITA/message/sp/npc/opelican_.bmg;162;Fine, I'll come along. Tell\nme when you find the spot.\nI hope it's close.
+eu;script/ITA/message/sp/npc/opelican_.bmg;163;A project is already\nunderway. Even gyroids need\na break!
+eu;script/ITA/message/sp/npc/opelican_.bmg;164;We need at least two\nbridges. Think of the\nneighbors!
+eu;script/ITA/message/sp/npc/opelican_.bmg;165;We have a campsite.\nOne campfire is enough!
+eu;script/ITA/message/sp/npc/opelican_.bmg;168;We haven't picked a spot.\nWhat shall we do?{2:5:020134}\nResume\nCancel project\nIndietro
+eu;script/ITA/message/sp/npc/opelican_.bmg;169;Project canceled.\nI'll put the plans away!
+eu;script/ITA/message/sp/npc/owl_.bmg;235;{7:4}Hoo! That's quite a lot\nof fossils! I've identified\nevery one of them.\nI'd be delighted to exhibit\nany we don't have. For now,\nI'll return them to you!
+eu;script/ITA/message/sp/npc/owl_.bmg;236;{7:14}Hoo! Thank you for your\ngenerous donation. I'll put\nthese on display!
+eu;script/ITA/message/sp/npc/owl_.bmg;237;{7:0}I've accepted the pieces\nwe can display. The rest\nare yours to keep, hoo!
+eu;script/ITA/message/sp/npc/owl_.bmg;238;{7:0}I'm afraid we can't exhibit\nany of these. Here they\nare, safe and sound!
+eu;script/ITA/message/sp/npc/owl_.bmg;239;{7:0}There aren't any fossils\nfor me to identify here.\nI'll return these to you!
+eu;script/ITA/message/sp/npc/ypelican_.bmg;4;{7:14}Alla fine hai deciso di non\ntraslocare? {1:0:0500}Beh, è pur\nsempre una sfacchinata.\n{7:0}Posso esserti utile\n{7:b}in qualche altro modo?{2:7:3d49a1a001}\nL'ambiente.\nL'inno cittadino.\nAltri servizi\nOpere pubbliche\nNient'affatto!
+eu;script/ITA/message/sp/npc/ypelican_.bmg;8;{7:14}Ciao, e benvenut{b:4:6f0061} al\n{ff:0:08}centro civico{ff:0:00}.{1:0:1400}\n{7:b}Come posso aiutarti?{2:6:3d49a001}\nL'ambiente.\nL'inno cittadino!\nOpere pubbliche\nNiente, grazie.
+eu;script/ITA/message/sp/npc/ypelican_.bmg;28;{7:4}Oh.{1:0:0500}.{1:0:0500}.{1:0:0500} Preferisci di no?\n{1:0:1400}{7:14}Oh, no, {1:0:0500}non c'è nessun\nproblema.\n{7:0}Posso aiutarti in{7:b} qualche\naltro modo?{2:7:3d49a1a001}\nL'ambiente.\nL'inno cittadino.\nAltri servizi\nOpere pubbliche\nOh, niente.
+eu;script/ITA/message/sp/npc/ypelican_.bmg;52;{7:14}Questo è il {ff:0:08}centro civico{ff:0:00} di\n{4:3}.{1:0:1400} {7:b}Come posso\naiutarti?{2:7:3d49a1a001}\nL'ambiente!\nL'inno cittadino!\nAltri servizi\nOpere pubbliche\nNiente!
+eu;script/ITA/message/sp/npc/ypelican_.bmg;93;{7:0}Il tuo nuovo inno\ncittadino è stato salvato\ncorrettamente. {0:1}\nÈ favoloso!\nPosso aiutarti {7:b}in qualche\naltro modo?{2:7:3d49a1a001}\nL'ambiente!\nL'inno cittadino!\nAltri servizi\nOpere pubbliche\nNo, niente.
+eu;script/ITA/message/sp/npc/ypelican_.bmg;94;{7:0}Ah, allora non vuoi\ncambiare l'inno cittadino?{1:0:0a00}\nMolto bene.\nPosso esserti utile {7:b}in\nqualche altro modo?{2:7:3d49a1a001}\nL'ambiente.\nL'inno cittadino!\nAltri servizi\nOpere pubbliche\nOh, niente.
+eu;script/ITA/message/sp/npc/ypelican_.bmg;99;{7:0}Sì,{1:0:0500} ho sostituito\nl'inno cittadino per te.{0:1}\n\nPosso aiutarti {7:b}in qualche\naltro modo?{2:6:3d49a001}\nL'ambiente.\nL'inno cittadino!\nOpere pubbliche\nNo, grazie!
+eu;script/ITA/message/sp/npc/ypelican_.bmg;100;{7:0}Non vuoi più cambiare\nl'inno cittadino, vero?\n\nPosso esserti utile{7:b} in\nqualche altro modo?{2:6:3d49a001}\nL'ambiente.\nL'inno cittadino.\nOpere pubbliche\nNo, grazie.
+eu;script/ITA/message/sp/npc/ypelican_.bmg;160;"A project can change our\ntown! You pick the site; the\ngyroid collects the\ndonations.{2:5:a2a334}\nCostruisci un ponte\nDemolisci un'opera\nIndietro"
+eu;script/ITA/message/sp/npc/ypelican_.bmg;161;Altri servizi{2:5:193534}\nDonazioni!\nVoglio traslocare!\nIndietro
+eu;script/ITA/message/sp/npc/ypelican_.bmg;162;Lead the way! When you find\na good spot, talk to me and\nwe'll take a look.
+eu;script/ITA/message/sp/npc/ypelican_.bmg;163;A project is already\nunderway. Even gyroids need\na break!
+eu;script/ITA/message/sp/npc/ypelican_.bmg;164;We need at least two\nbridges. Think of the\nneighbors!
+eu;script/ITA/message/sp/npc/ypelican_.bmg;165;We have a campsite.\nOne campfire is enough!
+eu;script/ITA/message/sp/npc/ypelican_.bmg;168;We haven't picked a spot.\nWhat shall we do?{2:5:020134}\nResume\nCancel project\nIndietro
+eu;script/ITA/message/sp/npc/ypelican_.bmg;169;Project canceled.\nI'll put the plans away!
+eu;script/ITA/select/select2.bmg;22;Change my look.
+eu;script/ITA/select/select2.bmg;25;Attic settings
+eu;script/ITA/select/select2.bmg;26;Remove wallpaper
+eu;script/ITA/select/select2.bmg;27;Remove flooring
+eu;script/ITA/select/select2.bmg;28;Back
+eu;script/SPN/2d/2d_menu.bmg;245;Comer una
+eu;script/SPN/2d/2d_menu.bmg;246;Separar una
+eu;script/SPN/message/obj/etc/error_.bmg;32;Al sustituir este diseño\ncambiará donde lo hayas usado.\nVuelve a pegar para confirmar.
+eu;script/SPN/message/obj/etc/error_.bmg;33;No se pudo guardar el diseño.
+eu;script/SPN/message/sp/etc/sequence1_.bmg;67;What would you like to\nchange?{2:2:4447481f}\nSkin tone.\nShoes.\nSocks.\nThat's all.
+eu;script/SPN/message/sp/etc/sequence1_.bmg;68;What kind of skin tone\nwould you like?{2:1:454643}\nLighter.\nDarker.\nThis is fine.
+eu;script/SPN/message/sp/etc/sequence1_.bmg;69;There we go!{1:0:0500}\nHow does that look?
+eu;script/SPN/message/sp/etc/sequence1_.bmg;70;There we go!{1:0:0500}\nHow does that look?
+eu;script/SPN/message/sp/etc/sequence1_.bmg;71;How about these shoes?
+eu;script/SPN/message/sp/etc/sequence1_.bmg;72;How about these socks?
+eu;script/SPN/message/sp/etc/sequence1_.bmg;73;¿Qué quieres cambiar\nen el ático?
+eu;script/SPN/message/sp/etc/sequence1_.bmg;74;He restaurado la pared\noriginal del ático.
+eu;script/SPN/message/sp/etc/sequence1_.bmg;75;He restaurado el suelo\noriginal del ático.
+eu;script/SPN/message/sp/etc/sequence1_.bmg;76;Necesitas un hueco libre\nen los bolsillos.
+eu;script/SPN/message/sp/etc/sequence1_.bmg;77;Ahí ya está puesto el\nrevestimiento original.
+eu;script/SPN/message/sp/etc/sequence1_.bmg;78;No puedo cambiar el\nrevestimiento ahora.
+eu;script/SPN/message/sp/etc/sequence2_.bmg;160;¿Te gusta aquí el puente?\nLa meta son 40.000 bayas.{2:4:ffff}\nSí, aquí\nSeguir buscando
+eu;script/SPN/message/sp/etc/sequence2_.bmg;161;¿Te gusta aquí el camping?\nLa meta son 40.000 bayas.{2:4:ffff}\nSí, aquí\nSeguir buscando
+eu;script/SPN/message/sp/etc/sequence2_.bmg;162;Aquí se retiraría el puente.\nNo cuesta bayas.{2:4:ffff}\nSí, aquí\nSeguir buscando
+eu;script/SPN/message/sp/etc/sequence2_.bmg;163;Aquí se retiraría el\ncamping. No cuesta bayas.{2:4:ffff}\nSí, aquí\nSeguir buscando
+eu;script/SPN/message/sp/etc/sequence2_.bmg;164;Aquí no cabe la obra. Para\nel puente, busca otra\norilla.
+eu;script/SPN/message/sp/etc/sequence2_.bmg;165;¡Hecho! Mañana retiramos\nla obra.
+eu;script/SPN/message/sp/etc/sequence2_.bmg;166;No llevas tantas bayas.
+eu;script/SPN/message/sp/etc/sequence2_.bmg;167;Deben quedar dos puentes.
+eu;script/SPN/message/sp/etc/sequence2_.bmg;168;Hoy no hay nadie acampando.
+eu;script/SPN/message/sp/etc/sequence2_.bmg;169;¡Hola! Soy {4:f}.\nQué a gusto se está aquí.
+eu;script/SPN/message/sp/etc/sequence2_.bmg;170;Me encanta este pueblo.\n¡Me quedaría a vivir!
+eu;script/SPN/message/sp/etc/sequence2_.bmg;171;¿Quieres que me mude aquí?{2:4:ffff}\nInvitar\nCancelar
+eu;script/SPN/message/sp/etc/sequence2_.bmg;172;El pueblo está lleno.\n¿Quién se mudaría?{2:5:ffffff}\nQue elija el visitante\nQuiero elegir\nCancelar
+eu;script/SPN/message/sp/etc/sequence2_.bmg;173;Elige un vecino.{2:7:ffffffffff}\n-\n-\n-\nVer otros\nCancelar
+eu;script/SPN/message/sp/etc/sequence2_.bmg;174;¿Confirmas que\n{4:f} se marche?{2:4:ffff}\nInvitar\nCancelar
+eu;script/SPN/message/sp/etc/sequence2_.bmg;175;¡Hasta mañana! Ya preparo\nlas maletas.
+eu;script/SPN/message/sp/etc/sequence2_.bmg;176;Ya no es posible ese cambio.
+eu;script/SPN/message/sp/etc/sequence2_.bmg;177;¡Gracias! Me instalaré\nmañana.
+eu;script/SPN/message/sp/etc/sequence2_.bmg;178;Elige un vecino.{2:6:ffffffff}\n-\n-\nVer otros\nCancelar
+eu;script/SPN/message/sp/etc/sequence2_.bmg;179;¿Probamos aquí? ¡Tengo\nlos planos a mano!{2:5:ffffff}\nVer cómo queda\nCancelar encargo\nSeguir buscando
+eu;script/SPN/message/sp/etc/sequence2_.bmg;180;Faltan {4:f} bayas.\n¿Qué quieres aportar?{2:5:ffffff}\nAportar bayas\nCancelar obra\nAhora no
+eu;script/SPN/message/sp/etc/sequence2_.bmg;181;¡Sitio reservado! Habla con\nel giroide para aportar\nbayas.
+eu;script/SPN/message/sp/etc/sequence2_.bmg;182;¡Gracias! Ya solo faltan\n{4:f} bayas.
+eu;script/SPN/message/sp/etc/sequence2_.bmg;183;Encargo cancelado.\n¡Guardo los planos!
+eu;script/SPN/message/sp/etc/sequence2_.bmg;184;Algo estorba en la zona.\n¡No he cobrado nada!
+eu;script/SPN/message/sp/etc/sequence2_.bmg;185;¡Meta alcanzada! La obra\nestará lista mañana.
+eu;script/SPN/message/sp/etc/sequence2_.bmg;186;Guíame hasta el sitio que\nquieras. Cuando lleguemos,\nhabla conmigo y saco el\nplano.
+eu;script/SPN/message/sp/etc/sequence2_.bmg;187;¿Cancelar la obra? Te\ndevuelvo las bayas\naportadas.{2:4:ffff}\nCancelar obra\nContinuar
+eu;script/SPN/message/sp/etc/sequence2_.bmg;188;Obra cancelada. Aquí tienes\nlas bayas que aportaste.
+eu;script/SPN/message/sp/etc/sequence2_.bmg;189;No te caben las bayas. Haz\nsitio en el monedero y\nvuelve.
+eu;script/SPN/message/sp/etc/sequence2_.bmg;190;Si quieres hacer otra obra,\nven a hablar conmigo.\n¡Aquí guardo los planos!
+eu;script/SPN/message/sp/etc/sequence3_.bmg;52;{7:30}¡Arrr! Con tanta lluvia,\neste taxi acabará flotando\nmar adentro...\n{7:30}Si acabamos en una isla\ndesierta, ¿qué fruta comerías\ntodos los días, grumete?{2:7:ffffffffff}\nCualquiera me gusta\nManzana\nNaranja\nPera\nMás frutas
+eu;script/SPN/message/sp/etc/sequence3_.bmg;53;{7:30}¡Arrr! Con tanta lluvia,\neste taxi acabará flotando\nmar adentro...\n{7:30}Si acabamos en una isla\ndesierta, ¿qué fruta comerías\ntodos los días, grumete?{2:7:ffffff}\nMelocotón\nCereza\nVolver
+eu;script/SPN/message/sp/npc/opelican_.bmg;4;{7:0}Bueno, ¿te vas o no?\n{ff:0:04}(¡Si quieres, decido yo por\nti! ¡No es tan difícil!){ff:0:00}\n¿Y bien?{1:0:0500}{1:0:0500} {7:b}¿Quieres saber\nalgo de algo? {ff:0:04}(¡Qué lata\neres, oye!){ff:0:00}{2:7:3d49a1a001}\nAtención ciudadano\nMelodía del pueblo\nOtros trámites\nObras urbanas\n¡Nada de nada!
+eu;script/SPN/message/sp/npc/opelican_.bmg;8;{7:0}¿Y bien? ¿Quieres algo?\n{ff:0:04}(¡SIEMPRE tiene que haber\nalguien que quiere algo!){1:0:0f00}{ff:0:00}\nBienvenid{b:4:6f0061} al {ff:0:08}centro cívico{ff:0:00}.\n{ff:0:04}(¡Qué amable puedo ser\ncuando me lo propongo!){ff:0:00}\n{7:b}¿Qué necesitas saber y de\nqué?{2:6:3d49a001}\nAtención ciudadano\nMelodía del pueblo\nObras urbanas\n¡Nada de nada!
+eu;script/SPN/message/sp/npc/opelican_.bmg;28;{7:4}¿Perdona?{1:0:0500} ¿Te rajas?{1:0:0a00}\n{7:15}{ff:0:04}(¡Será broma, espero!)\n\n{7:0}{ff:0:00}¡Bien! {1:0:0500}¿Quieres algo más?{1:0:0f00}{ff:0:04}\n(Que no quiera nada, que no\nrespondo de mí...){ff:0:00}{2:7:3d49a1a001}\nAtención ciudadano\nCanción del pueblo\nOtros trámites\nObras urbanas\nNo
+eu;script/SPN/message/sp/npc/opelican_.bmg;52;{7:0}Vaya, hola{1:0:0500}.{1:0:0500}.{1:0:0500}.{1:0:0f00}\n{ff:0:04}(Hola y adiós, a ver si no\nte quedas mucho.){1:0:0f00}{ff:0:00}\nEste es el {ff:0:08}centro cívico{ff:0:00}.{7:b}\n¿De qué quieres que te\nhable?{2:7:3d49a1a001}\nAtención ciudadano\nMelodía del pueblo\nOtros trámites\nObras urbanas\nDe nada
+eu;script/SPN/message/sp/npc/opelican_.bmg;93;{7:0}Vale, {1:0:0500}ya he guardado tu\nmelodía. {0:1}{1:1}\n{ff:0:04}(¿Por qué sigues aquí?){ff:0:00}\n{7:b}¿Quieres que te cuente algo\nmás o qué?{1:0:0f00} {ff:0:04}(¡Que sea rápido\nque me pierdo el culebrón!){ff:0:00}{2:7:3d49a1a001}\nAtención ciudadano\nMelodía del pueblo\nOtros trámites\nObras urbanas\nNo, nada más
+eu;script/SPN/message/sp/npc/opelican_.bmg;94;{7:0}O sea, que en realidad no\nquerías cambiar la melodía.{1:0:0f00}\n{ff:0:04}(Has venido a molestar.)\n{ff:0:00}¿Quieres {1:0:0500}{7:b}algo más?{1:0:0f00}{ff:0:04}\n(A ver si esta vez quieres\nalgo de verdad.){ff:0:00}{2:7:3d49a1a001}\nAtención ciudadano\nMelodía del pueblo\nOtros trámites\nObras urbanas\nNo, nada más
+eu;script/SPN/message/sp/npc/opelican_.bmg;99;{7:0}Ya está. {1:0:0500}Ya tenemos tu\nmelodía para el pueblo. {0:1}{1:0:0500}\n{ff:0:04}(¡Me merezco un aumento!)\n{ff:0:00}{7:b}¿Quieres saber algo de\nalgo?{1:0:0f00} {ff:0:04}(Y se queda callad{b:4:6f0061}.\nPensará que soy adivina...){ff:0:00}{2:6:3d49a001}\nAtención ciudadano\nMelodía del pueblo\nObras urbanas\n¡Nada de nada!
+eu;script/SPN/message/sp/npc/opelican_.bmg;100;{7:0}Vale. Deduzco que ya no vas\na cambiar la melodía.{1:0:0f00}\n{ff:0:04}(¡Haberlo pensado antes!){ff:0:00}\n¿Y{1:0:0500} qué.{1:0:0500}.{1:0:0500}.{1:0:0500}? {7:b}¡Sigues aquí!\n¡¿QUÉ QUIERES?!{1:0:0f00} {ff:0:04}(¡Que tengo\nmejores cosas que hacer!){ff:0:00}{2:6:3d49a001}\nAtención ciudadano\nMelodía del pueblo\nObras urbanas\n¡Nada de nada!
+eu;script/SPN/message/sp/npc/opelican_.bmg;160;{7:0}¿Una {ff:0:08}obra urbana{ff:0:00}?{1:0:0f00} Vale.\nPuedes elegir el sitio y\npagar a plazos en el\ngiroide.{1:1}{ff:0:04}(Menos mal que no me toca\ncargar con los ladrillos.){ff:0:00}{1:1}{7:b}Bueno, ¿qué vamos a hacer?{2:5:a2a334}\nConstruir puente\nDemoler una obra\nVolver
+eu;script/SPN/message/sp/npc/opelican_.bmg;161;{7:0}Sí, hay más trámites.{1:0:0a00}\n{ff:0:04}(Y yo que esperaba acabar.){ff:0:00}\n{7:b}¿Qué necesitas?{2:5:193534}\nDonaciones\nQuiero mudarme\nVolver
+eu;script/SPN/message/sp/npc/opelican_.bmg;162;Vale, voy contigo. Avísame\ncuando encuentres el sitio.\nEspero que quede cerca.
+eu;script/SPN/message/sp/npc/opelican_.bmg;163;Ya hay una obra en marcha.\n¡Hasta los giroides\ndescansan!
+eu;script/SPN/message/sp/npc/opelican_.bmg;164;Deben quedar al menos dos\npuentes. ¡Piensa en los\nvecinos!
+eu;script/SPN/message/sp/npc/opelican_.bmg;165;Ya tenemos camping.\n¡Una fogata nos basta!
+eu;script/SPN/message/sp/npc/opelican_.bmg;168;Todavía no elegimos sitio.\n¿Qué hacemos?{2:5:020134}\nRetomar\nCancelar encargo\nVolver
+eu;script/SPN/message/sp/npc/opelican_.bmg;169;Encargo cancelado.\n¡Guardo los planos!
+eu;script/SPN/message/sp/npc/owl_.bmg;235;{7:4}¡Menuda colección de\nfósiles! Ya he identificado\ntodos los que me has dado.\nMe encantaría exponer los\nque nos falten. De momento,\n¡te los devuelvo, uhú!
+eu;script/SPN/message/sp/npc/owl_.bmg;236;{7:14}¡Muchas gracias por la\ndonación! Pondré estas\npiezas en exposición, ¡uhú!
+eu;script/SPN/message/sp/npc/owl_.bmg;237;{7:0}Me quedo con las piezas\nque podemos exponer.\nEl resto te lo devuelvo.
+eu;script/SPN/message/sp/npc/owl_.bmg;238;{7:0}Lo siento, no podemos\nexponer ninguna de estas\npiezas. Aquí las tienes.
+eu;script/SPN/message/sp/npc/owl_.bmg;239;{7:0}Aquí no hay ningún fósil\nque pueda identificar.\nTe devuelvo lo que me diste.
+eu;script/SPN/message/sp/npc/ypelican_.bmg;4;{7:14}Así que, después de todo,\nno te mudas... {1:0:0500}Bien, porque\nmudarse es muy complicado.\n{7:0}¿Hay algo más{7:b} en lo que\npueda ayudarte?{2:7:3d49a1a001}\nAtención ciudadano\nMelodías\nOtros trámites\nObras urbanas\nNo, gracias
+eu;script/SPN/message/sp/npc/ypelican_.bmg;8;{7:14}Hola y bienvenid{b:4:6f0061} al\n{ff:0:08}centro cívico{ff:0:00}.{1:0:1400}\n{7:b}¿En qué puedo ayudarte?{2:6:3d49a001}\nAtención ciudadano\nMelodía del pueblo\nObras urbanas\nEn nada, gracias
+eu;script/SPN/message/sp/npc/ypelican_.bmg;28;{7:4}Oh.{1:0:0500}.{1:0:0500}.{1:0:0500} ¿No quieres ayudar?{1:0:1400}\n{7:14}Bueno,{1:0:0500} no pasa nada.\n\n{7:0}¿Hay algo más{7:b} que pueda\nhacer por ti?{2:7:3d49a1a001}\nAtención ciudadano\nMelodía del pueblo\nOtros trámites\nObras urbanas\nNada, gracias
+eu;script/SPN/message/sp/npc/ypelican_.bmg;52;{7:14}Este es el {ff:0:08}centro cívico{ff:0:00} de\n{4:3}.{1:0:1400} {7:b}¿En qué puedo\nayudarte?{2:7:3d49a1a001}\nAtención ciudadano\nMelodía del pueblo\nOtros trámites\nObras urbanas\nNada, gracias
+eu;script/SPN/message/sp/npc/ypelican_.bmg;93;{7:0}Ya hemos guardado tu\nnueva melodía. {0:1}\n¡Es preciosa!\n¿Deseas {7:b}alguna cosa más?{2:7:3d49a1a001}\nAtención ciudadano\nMelodía del pueblo\nOtros trámites\nObras urbanas\nNo, nada
+eu;script/SPN/message/sp/npc/ypelican_.bmg;94;{7:0}¿Entonces no quieres\ncambiar la melodía?{1:0:0a00} Bien.\n¿Necesitas{7:b} algo más?{2:7:3d49a1a001}\nAtención ciudadano\nMelodía del pueblo\nOtros trámites\nObras urbanas\nOh, nada
+eu;script/SPN/message/sp/npc/ypelican_.bmg;99;{7:0}Bien,{1:0:0500} ya he cambiado la\nmelodía del pueblo. {0:1}\n\n¿Te puedo ayudar{7:b} en alguna\notra cosa?{2:6:3d49a001}\nAtención ciudadano\nMelodía del pueblo\nObras urbanas\nNo, gracias
+eu;script/SPN/message/sp/npc/ypelican_.bmg;100;{7:0}¿Te vas a pensar mejor eso\nde cambiar la melodía del\npueblo? Bien.\n¿Te puedo ayudar{7:b} en\nalguna otra cosa?{2:6:3d49a001}\nAtención ciudadano\nMelodía del pueblo\nObras urbanas\nNo, gracias
+eu;script/SPN/message/sp/npc/ypelican_.bmg;160;{7:14}¡Qué buena idea!{1:0:0a00} Las\n{ff:0:08}obras urbanas{ff:0:00} nos ayudan a\nmejorar nuestro pueblo.{1:1}{7:0}Tú eliges el lugar y todos\npodemos aportar bayas al\ngiroide. ¡Poquito a poco!{1:1}{7:b}¿Qué te gustaría construir?{2:5:a2a334}\nConstruir puente\nDemoler una obra\nVolver
+eu;script/SPN/message/sp/npc/ypelican_.bmg;161;{7:14}¡Por supuesto!{1:0:0a00} ¿Qué otro\ntrámite deseas realizar?{7:b}{2:5:193534}\nDonaciones\nQuiero mudarme\nVolver
+eu;script/SPN/message/sp/npc/ypelican_.bmg;162;¡Vamos! Guíame hasta el\nsitio. Habla conmigo cuando\nlo veas y echaremos un\nvistazo.
+eu;script/SPN/message/sp/npc/ypelican_.bmg;163;Ya hay una obra en marcha.\n¡Hasta los giroides\ndescansan!
+eu;script/SPN/message/sp/npc/ypelican_.bmg;164;Deben quedar al menos dos\npuentes. ¡Piensa en los\nvecinos!
+eu;script/SPN/message/sp/npc/ypelican_.bmg;165;Ya tenemos camping.\n¡Una fogata nos basta!
+eu;script/SPN/message/sp/npc/ypelican_.bmg;168;Todavía no elegimos sitio.\n¿Qué hacemos?{2:5:020134}\nRetomar\nCancelar encargo\nVolver
+eu;script/SPN/message/sp/npc/ypelican_.bmg;169;Encargo cancelado.\n¡Guardo los planos!
+eu;script/SPN/select/select2.bmg;22;Change my look.
+eu;script/SPN/select/select2.bmg;25;Ajustes del ático
+eu;script/SPN/select/select2.bmg;26;Quitar pared
+eu;script/SPN/select/select2.bmg;27;Quitar suelo
+eu;script/SPN/select/select2.bmg;28;Volver
+eu;script/ENG/message/obj/etc/error_.bmg;34;Choose a slot and press Y to\npaste this design. Then you\ncan use it.
+eu;script/ENG/message/sp/npc/opelican_.bmg;176;Mayor Tortimer is looking for\nresidents with roots here.\nSettle into a roomier home,\nand ask us again!
+eu;script/ENG/message/sp/npc/opelican_.bmg;177;The mayor wants an ambassador.\nSomeone to visit other towns\nand make a good impression.\nPreferably while he's napping.\nInterested?{2:4:b2b3}\nI'd love to!\nMaybe later.
+eu;script/ENG/message/sp/npc/opelican_.bmg;178;Welcome aboard! I've put your\nname on the mayor's list.\nKeep an eye on your mailbox\nfor news from the program!
+eu;script/ENG/message/sp/npc/opelican_.bmg;179;Of course! No rush. Come back\nif the travel bug bites.\nWe'll keep the forms handy!
+eu;script/ENG/message/sp/npc/opelican_.bmg;180;You're on our ambassador list!\nTake your invitation to the\ntown gate when you are ready.\nLost the letter? Ask us here!{2:4:baa1}\nCheck invitation\nBack
+eu;script/ENG/message/sp/npc/ypelican_.bmg;176;Mayor Tortimer is looking for\nresidents with roots here.\nSettle into a roomier home,\nand ask us again!
+eu;script/ENG/message/sp/npc/ypelican_.bmg;177;Mayor Tortimer has a little\nidea with a rather grand name:\nthe Municipal Visits Program!\nMeet our neighboring towns,\nmake friends and bring back\na story or two! Would you\nlike to be our ambassador?{2:4:b2b3}\nI'd love to!\nMaybe later.
+eu;script/ENG/message/sp/npc/ypelican_.bmg;178;Welcome aboard! I've put your\nname on the mayor's list.\nKeep an eye on your mailbox\nfor news from the program!
+eu;script/ENG/message/sp/npc/ypelican_.bmg;179;Of course! No rush. Come back\nif the travel bug bites.\nWe'll keep the forms handy!
+eu;script/ENG/message/sp/npc/ypelican_.bmg;180;You're on our ambassador list!\nTake your invitation to the\ntown gate when you are ready.\nLost the letter? Ask us here!{2:4:baa1}\nCheck invitation\nBack
+eu;script/FRN/message/obj/etc/error_.bmg;34;Choisis une case et appuie\nsur Y pour coller le motif.\nTu pourras ensuite l'utiliser.
+eu;script/FRN/message/sp/npc/opelican_.bmg;176;Mayor Tortimer is looking for\nresidents with roots here.\nSettle into a roomier home,\nand ask us again!
+eu;script/FRN/message/sp/npc/opelican_.bmg;177;The mayor wants an ambassador.\nSomeone to visit other towns\nand make a good impression.\nPreferably while he's napping.\nInterested?{2:4:b2b3}\nI'd love to!\nMaybe later.
+eu;script/FRN/message/sp/npc/opelican_.bmg;178;Welcome aboard! I've put your\nname on the mayor's list.\nKeep an eye on your mailbox\nfor news from the program!
+eu;script/FRN/message/sp/npc/opelican_.bmg;179;Of course! No rush. Come back\nif the travel bug bites.\nWe'll keep the forms handy!
+eu;script/FRN/message/sp/npc/opelican_.bmg;180;You're on our ambassador list!\nTake your invitation to the\ntown gate when you are ready.\nLost the letter? Ask us here!{2:4:baa1}\nCheck invitation\nBack
+eu;script/FRN/message/sp/npc/ypelican_.bmg;176;Mayor Tortimer is looking for\nresidents with roots here.\nSettle into a roomier home,\nand ask us again!
+eu;script/FRN/message/sp/npc/ypelican_.bmg;177;Mayor Tortimer has a little\nidea with a rather grand name:\nthe Municipal Visits Program!\nMeet our neighboring towns,\nmake friends and bring back\na story or two! Would you\nlike to be our ambassador?{2:4:b2b3}\nI'd love to!\nMaybe later.
+eu;script/FRN/message/sp/npc/ypelican_.bmg;178;Welcome aboard! I've put your\nname on the mayor's list.\nKeep an eye on your mailbox\nfor news from the program!
+eu;script/FRN/message/sp/npc/ypelican_.bmg;179;Of course! No rush. Come back\nif the travel bug bites.\nWe'll keep the forms handy!
+eu;script/FRN/message/sp/npc/ypelican_.bmg;180;You're on our ambassador list!\nTake your invitation to the\ntown gate when you are ready.\nLost the letter? Ask us here!{2:4:baa1}\nCheck invitation\nBack
+eu;script/GER/message/obj/etc/error_.bmg;34;Wähle ein Feld und drücke Y.\nDanach kannst du das Motiv\nverwenden.
+eu;script/GER/message/sp/npc/opelican_.bmg;176;Mayor Tortimer is looking for\nresidents with roots here.\nSettle into a roomier home,\nand ask us again!
+eu;script/GER/message/sp/npc/opelican_.bmg;177;The mayor wants an ambassador.\nSomeone to visit other towns\nand make a good impression.\nPreferably while he's napping.\nInterested?{2:4:b2b3}\nI'd love to!\nMaybe later.
+eu;script/GER/message/sp/npc/opelican_.bmg;178;Welcome aboard! I've put your\nname on the mayor's list.\nKeep an eye on your mailbox\nfor news from the program!
+eu;script/GER/message/sp/npc/opelican_.bmg;179;Of course! No rush. Come back\nif the travel bug bites.\nWe'll keep the forms handy!
+eu;script/GER/message/sp/npc/opelican_.bmg;180;You're on our ambassador list!\nTake your invitation to the\ntown gate when you are ready.\nLost the letter? Ask us here!{2:4:baa1}\nCheck invitation\nBack
+eu;script/GER/message/sp/npc/ypelican_.bmg;176;Mayor Tortimer is looking for\nresidents with roots here.\nSettle into a roomier home,\nand ask us again!
+eu;script/GER/message/sp/npc/ypelican_.bmg;177;Mayor Tortimer has a little\nidea with a rather grand name:\nthe Municipal Visits Program!\nMeet our neighboring towns,\nmake friends and bring back\na story or two! Would you\nlike to be our ambassador?{2:4:b2b3}\nI'd love to!\nMaybe later.
+eu;script/GER/message/sp/npc/ypelican_.bmg;178;Welcome aboard! I've put your\nname on the mayor's list.\nKeep an eye on your mailbox\nfor news from the program!
+eu;script/GER/message/sp/npc/ypelican_.bmg;179;Of course! No rush. Come back\nif the travel bug bites.\nWe'll keep the forms handy!
+eu;script/GER/message/sp/npc/ypelican_.bmg;180;You're on our ambassador list!\nTake your invitation to the\ntown gate when you are ready.\nLost the letter? Ask us here!{2:4:baa1}\nCheck invitation\nBack
+eu;script/ITA/message/obj/etc/error_.bmg;34;Scegli uno spazio e premi Y.\nPoi puoi usare il modello.
+eu;script/ITA/message/sp/npc/opelican_.bmg;176;Mayor Tortimer is looking for\nresidents with roots here.\nSettle into a roomier home,\nand ask us again!
+eu;script/ITA/message/sp/npc/opelican_.bmg;177;The mayor wants an ambassador.\nSomeone to visit other towns\nand make a good impression.\nPreferably while he's napping.\nInterested?{2:4:b2b3}\nI'd love to!\nMaybe later.
+eu;script/ITA/message/sp/npc/opelican_.bmg;178;Welcome aboard! I've put your\nname on the mayor's list.\nKeep an eye on your mailbox\nfor news from the program!
+eu;script/ITA/message/sp/npc/opelican_.bmg;179;Of course! No rush. Come back\nif the travel bug bites.\nWe'll keep the forms handy!
+eu;script/ITA/message/sp/npc/opelican_.bmg;180;You're on our ambassador list!\nTake your invitation to the\ntown gate when you are ready.\nLost the letter? Ask us here!{2:4:baa1}\nCheck invitation\nBack
+eu;script/ITA/message/sp/npc/ypelican_.bmg;176;Mayor Tortimer is looking for\nresidents with roots here.\nSettle into a roomier home,\nand ask us again!
+eu;script/ITA/message/sp/npc/ypelican_.bmg;177;Mayor Tortimer has a little\nidea with a rather grand name:\nthe Municipal Visits Program!\nMeet our neighboring towns,\nmake friends and bring back\na story or two! Would you\nlike to be our ambassador?{2:4:b2b3}\nI'd love to!\nMaybe later.
+eu;script/ITA/message/sp/npc/ypelican_.bmg;178;Welcome aboard! I've put your\nname on the mayor's list.\nKeep an eye on your mailbox\nfor news from the program!
+eu;script/ITA/message/sp/npc/ypelican_.bmg;179;Of course! No rush. Come back\nif the travel bug bites.\nWe'll keep the forms handy!
+eu;script/ITA/message/sp/npc/ypelican_.bmg;180;You're on our ambassador list!\nTake your invitation to the\ntown gate when you are ready.\nLost the letter? Ask us here!{2:4:baa1}\nCheck invitation\nBack
+eu;script/SPN/message/obj/etc/error_.bmg;34;Elige una casilla y pulsa Y\npara pegar el diseño.\nLuego podrás usarlo.
+eu;script/SPN/message/sp/npc/opelican_.bmg;176;Mayor Tortimer is looking for\nresidents with roots here.\nSettle into a roomier home,\nand ask us again!
+eu;script/SPN/message/sp/npc/opelican_.bmg;177;The mayor wants an ambassador.\nSomeone to visit other towns\nand make a good impression.\nPreferably while he's napping.\nInterested?{2:4:b2b3}\nI'd love to!\nMaybe later.
+eu;script/SPN/message/sp/npc/opelican_.bmg;178;Welcome aboard! I've put your\nname on the mayor's list.\nKeep an eye on your mailbox\nfor news from the program!
+eu;script/SPN/message/sp/npc/opelican_.bmg;179;Of course! No rush. Come back\nif the travel bug bites.\nWe'll keep the forms handy!
+eu;script/SPN/message/sp/npc/opelican_.bmg;180;You're on our ambassador list!\nTake your invitation to the\ntown gate when you are ready.\nLost the letter? Ask us here!{2:4:baa1}\nCheck invitation\nBack
+eu;script/SPN/message/sp/npc/ypelican_.bmg;176;Mayor Tortimer is looking for\nresidents with roots here.\nSettle into a roomier home,\nand ask us again!
+eu;script/SPN/message/sp/npc/ypelican_.bmg;177;Mayor Tortimer has a little\nidea with a rather grand name:\nthe Municipal Visits Program!\nMeet our neighboring towns,\nmake friends and bring back\na story or two! Would you\nlike to be our ambassador?{2:4:b2b3}\nI'd love to!\nMaybe later.
+eu;script/SPN/message/sp/npc/ypelican_.bmg;178;Welcome aboard! I've put your\nname on the mayor's list.\nKeep an eye on your mailbox\nfor news from the program!
+eu;script/SPN/message/sp/npc/ypelican_.bmg;179;Of course! No rush. Come back\nif the travel bug bites.\nWe'll keep the forms handy!
+eu;script/SPN/message/sp/npc/ypelican_.bmg;180;You're on our ambassador list!\nTake your invitation to the\ntown gate when you are ready.\nLost the letter? Ask us here!{2:4:baa1}\nCheck invitation\nBack
+eu;script/ENG/message/sp/npc/opelican_.bmg;181;Choose a destination for a\nprogram test visit.
+eu;script/ENG/message/sp/npc/opelican_.bmg;182;Ready to go? Return through\nthe gate or press L+R+SELECT\noutdoors. Save after returning\nhome.{2:4:b7a1}\nLet's go!\nNot yet.
+eu;script/ENG/message/sp/npc/opelican_.bmg;183;Have a lovely visit!\nBring back a good story!
+eu;script/ENG/message/sp/npc/opelican_.bmg;184;Ready to head home?{2:4:b9a1}\nYes, please!\nI'll stay a bit.
+eu;script/ENG/message/sp/npc/opelican_.bmg;185;Time to head home.\nSafe travels!
+eu;script/ENG/message/sp/npc/opelican_.bmg;186;We have checked your post.\nIf an invitation is waiting,\nyou can find it in your mailbox.\nMake room if your box is full!
+eu;script/ENG/message/sp/npc/opelican_.bmg;192;Where shall we send you?\nChoose a test destination.{2:7:b6b6c0c0a1}\nOakridge\nPinevale\nNext towns\nPrevious towns\nBack
+eu;script/ENG/message/sp/npc/opelican_.bmg;193;Where shall we send you?\nChoose a test destination.{2:7:b6b6c0c0a1}\nMapleton\nRosewood\nNext towns\nPrevious towns\nBack
+eu;script/ENG/message/sp/npc/opelican_.bmg;194;Where shall we send you?\nChoose a test destination.{2:7:b6b6c0c0a1}\nFernhill\nWillow\nNext towns\nPrevious towns\nBack
+eu;script/ENG/message/sp/npc/opelican_.bmg;195;Where shall we send you?\nChoose a test destination.{2:7:b6b6c0c0a1}\nMossbank\nBrookton\nNext towns\nPrevious towns\nBack
+eu;script/ENG/message/sp/npc/opelican_.bmg;196;Where shall we send you?\nChoose a test destination.{2:7:b6b6c0c0a1}\nSunhaven\nMoonvale\nNext towns\nPrevious towns\nBack
+eu;script/ENG/message/sp/npc/opelican_.bmg;197;Where shall we send you?\nChoose a test destination.{2:7:b6b6c0c0a1}\nStarfall\nWindmere\nNext towns\nPrevious towns\nBack
+eu;script/ENG/message/sp/npc/opelican_.bmg;198;Where shall we send you?\nChoose a test destination.{2:7:b6b6c0c0a1}\nDewdrop\nClover\nNext towns\nPrevious towns\nBack
+eu;script/ENG/message/sp/npc/opelican_.bmg;199;Where shall we send you?\nChoose a test destination.{2:7:b6b6c0c0a1}\nHazelton\nRedbrook\nNext towns\nPrevious towns\nBack
+eu;script/ENG/message/sp/npc/opelican_.bmg;200;Where shall we send you?\nChoose a test destination.{2:7:b6b6c0c0a1}\nBluebell\nElmwood\nNext towns\nPrevious towns\nBack
+eu;script/ENG/message/sp/npc/opelican_.bmg;201;Where shall we send you?\nChoose a test destination.{2:7:b6b6c0c0a1}\nGreenbay\nHilltop\nNext towns\nPrevious towns\nBack
+eu;script/ENG/message/sp/npc/opelican_.bmg;202;Where shall we send you?\nChoose a test destination.{2:7:b6b6c0c0a1}\nLakeside\nMistvale\nNext towns\nPrevious towns\nBack
+eu;script/ENG/message/sp/npc/opelican_.bmg;203;Where shall we send you?\nChoose a test destination.{2:7:b6b6c0c0a1}\nNewhaven\nOldgrove\nNext towns\nPrevious towns\nBack
+eu;script/ENG/message/sp/npc/opelican_.bmg;204;Where shall we send you?\nChoose a test destination.{2:7:b6b6c0c0a1}\nPebble\nPrimrose\nNext towns\nPrevious towns\nBack
+eu;script/ENG/message/sp/npc/opelican_.bmg;205;Where shall we send you?\nChoose a test destination.{2:7:b6b6c0c0a1}\nRainford\nRiverton\nNext towns\nPrevious towns\nBack
+eu;script/ENG/message/sp/npc/opelican_.bmg;206;Where shall we send you?\nChoose a test destination.{2:7:b6b6c0c0a1}\nSeabrook\nSnowbell\nNext towns\nPrevious towns\nBack
+eu;script/ENG/message/sp/npc/opelican_.bmg;207;Where shall we send you?\nChoose a test destination.{2:7:b6b6c0c0a1}\nSprucely\nStonebay\nNext towns\nPrevious towns\nBack
+eu;script/ENG/message/sp/npc/opelican_.bmg;208;Where shall we send you?\nChoose a test destination.{2:7:b6b6c0c0a1}\nSummerby\nThistle\nNext towns\nPrevious towns\nBack
+eu;script/ENG/message/sp/npc/opelican_.bmg;209;Where shall we send you?\nChoose a test destination.{2:7:b6b6c0c0a1}\nThornbay\nWestwood\nNext towns\nPrevious towns\nBack
+eu;script/ENG/message/sp/npc/opelican_.bmg;210;Where shall we send you?\nChoose a test destination.{2:7:b6b6c0c0a1}\nWoodmere\nAppleton\nNext towns\nPrevious towns\nBack
+eu;script/ENG/message/sp/npc/opelican_.bmg;211;Where shall we send you?\nChoose a test destination.{2:7:b6b6c0c0a1}\nBlossom\nCherryby\nNext towns\nPrevious towns\nBack
+eu;script/ENG/message/sp/npc/opelican_.bmg;212;Where shall we send you?\nChoose a test destination.{2:7:b6b6c0c0a1}\nFoxglove\nGoldleaf\nNext towns\nPrevious towns\nBack
+eu;script/ENG/message/sp/npc/opelican_.bmg;213;Where shall we send you?\nChoose a test destination.{2:7:b6b6c0c0a1}\nLilacbay\nMeadow\nNext towns\nPrevious towns\nBack
+eu;script/ENG/message/sp/npc/opelican_.bmg;214;Where shall we send you?\nChoose a test destination.{2:7:b6b6c0c0a1}\nNutgrove\nPearwood\nNext towns\nPrevious towns\nBack
+eu;script/ENG/message/sp/npc/opelican_.bmg;215;Where shall we send you?\nChoose a test destination.{2:7:b6b6c0c0a1}\nPlumford\nSandbank\nNext towns\nPrevious towns\nBack
+eu;script/ENG/message/sp/npc/opelican_.bmg;216;Where shall we send you?\nChoose a test destination.{2:7:b6b6c0c0a1}\nSilverby\nWrenvale\nNext towns\nPrevious towns\nBack
+eu;script/ENG/message/sp/npc/ypelican_.bmg;181;Choose a destination for a\nprogram test visit.
+eu;script/ENG/message/sp/npc/ypelican_.bmg;182;Ready to go? Return through\nthe gate or press L+R+SELECT\noutdoors. Save after returning\nhome.{2:4:b7a1}\nLet's go!\nNot yet.
+eu;script/ENG/message/sp/npc/ypelican_.bmg;183;Have a lovely visit!\nBring back a good story!
+eu;script/ENG/message/sp/npc/ypelican_.bmg;184;Ready to head home?{2:4:b9a1}\nYes, please!\nI'll stay a bit.
+eu;script/ENG/message/sp/npc/ypelican_.bmg;185;Time to head home.\nSafe travels!
+eu;script/ENG/message/sp/npc/ypelican_.bmg;186;We have checked your post.\nIf an invitation is waiting,\nyou can find it in your mailbox.\nMake room if your box is full!
+eu;script/ENG/message/sp/npc/ypelican_.bmg;192;Where shall we send you?\nChoose a test destination.{2:7:b6b6c0c0a1}\nOakridge\nPinevale\nNext towns\nPrevious towns\nBack
+eu;script/ENG/message/sp/npc/ypelican_.bmg;193;Where shall we send you?\nChoose a test destination.{2:7:b6b6c0c0a1}\nMapleton\nRosewood\nNext towns\nPrevious towns\nBack
+eu;script/ENG/message/sp/npc/ypelican_.bmg;194;Where shall we send you?\nChoose a test destination.{2:7:b6b6c0c0a1}\nFernhill\nWillow\nNext towns\nPrevious towns\nBack
+eu;script/ENG/message/sp/npc/ypelican_.bmg;195;Where shall we send you?\nChoose a test destination.{2:7:b6b6c0c0a1}\nMossbank\nBrookton\nNext towns\nPrevious towns\nBack
+eu;script/ENG/message/sp/npc/ypelican_.bmg;196;Where shall we send you?\nChoose a test destination.{2:7:b6b6c0c0a1}\nSunhaven\nMoonvale\nNext towns\nPrevious towns\nBack
+eu;script/ENG/message/sp/npc/ypelican_.bmg;197;Where shall we send you?\nChoose a test destination.{2:7:b6b6c0c0a1}\nStarfall\nWindmere\nNext towns\nPrevious towns\nBack
+eu;script/ENG/message/sp/npc/ypelican_.bmg;198;Where shall we send you?\nChoose a test destination.{2:7:b6b6c0c0a1}\nDewdrop\nClover\nNext towns\nPrevious towns\nBack
+eu;script/ENG/message/sp/npc/ypelican_.bmg;199;Where shall we send you?\nChoose a test destination.{2:7:b6b6c0c0a1}\nHazelton\nRedbrook\nNext towns\nPrevious towns\nBack
+eu;script/ENG/message/sp/npc/ypelican_.bmg;200;Where shall we send you?\nChoose a test destination.{2:7:b6b6c0c0a1}\nBluebell\nElmwood\nNext towns\nPrevious towns\nBack
+eu;script/ENG/message/sp/npc/ypelican_.bmg;201;Where shall we send you?\nChoose a test destination.{2:7:b6b6c0c0a1}\nGreenbay\nHilltop\nNext towns\nPrevious towns\nBack
+eu;script/ENG/message/sp/npc/ypelican_.bmg;202;Where shall we send you?\nChoose a test destination.{2:7:b6b6c0c0a1}\nLakeside\nMistvale\nNext towns\nPrevious towns\nBack
+eu;script/ENG/message/sp/npc/ypelican_.bmg;203;Where shall we send you?\nChoose a test destination.{2:7:b6b6c0c0a1}\nNewhaven\nOldgrove\nNext towns\nPrevious towns\nBack
+eu;script/ENG/message/sp/npc/ypelican_.bmg;204;Where shall we send you?\nChoose a test destination.{2:7:b6b6c0c0a1}\nPebble\nPrimrose\nNext towns\nPrevious towns\nBack
+eu;script/ENG/message/sp/npc/ypelican_.bmg;205;Where shall we send you?\nChoose a test destination.{2:7:b6b6c0c0a1}\nRainford\nRiverton\nNext towns\nPrevious towns\nBack
+eu;script/ENG/message/sp/npc/ypelican_.bmg;206;Where shall we send you?\nChoose a test destination.{2:7:b6b6c0c0a1}\nSeabrook\nSnowbell\nNext towns\nPrevious towns\nBack
+eu;script/ENG/message/sp/npc/ypelican_.bmg;207;Where shall we send you?\nChoose a test destination.{2:7:b6b6c0c0a1}\nSprucely\nStonebay\nNext towns\nPrevious towns\nBack
+eu;script/ENG/message/sp/npc/ypelican_.bmg;208;Where shall we send you?\nChoose a test destination.{2:7:b6b6c0c0a1}\nSummerby\nThistle\nNext towns\nPrevious towns\nBack
+eu;script/ENG/message/sp/npc/ypelican_.bmg;209;Where shall we send you?\nChoose a test destination.{2:7:b6b6c0c0a1}\nThornbay\nWestwood\nNext towns\nPrevious towns\nBack
+eu;script/ENG/message/sp/npc/ypelican_.bmg;210;Where shall we send you?\nChoose a test destination.{2:7:b6b6c0c0a1}\nWoodmere\nAppleton\nNext towns\nPrevious towns\nBack
+eu;script/ENG/message/sp/npc/ypelican_.bmg;211;Where shall we send you?\nChoose a test destination.{2:7:b6b6c0c0a1}\nBlossom\nCherryby\nNext towns\nPrevious towns\nBack
+eu;script/ENG/message/sp/npc/ypelican_.bmg;212;Where shall we send you?\nChoose a test destination.{2:7:b6b6c0c0a1}\nFoxglove\nGoldleaf\nNext towns\nPrevious towns\nBack
+eu;script/ENG/message/sp/npc/ypelican_.bmg;213;Where shall we send you?\nChoose a test destination.{2:7:b6b6c0c0a1}\nLilacbay\nMeadow\nNext towns\nPrevious towns\nBack
+eu;script/ENG/message/sp/npc/ypelican_.bmg;214;Where shall we send you?\nChoose a test destination.{2:7:b6b6c0c0a1}\nNutgrove\nPearwood\nNext towns\nPrevious towns\nBack
+eu;script/ENG/message/sp/npc/ypelican_.bmg;215;Where shall we send you?\nChoose a test destination.{2:7:b6b6c0c0a1}\nPlumford\nSandbank\nNext towns\nPrevious towns\nBack
+eu;script/ENG/message/sp/npc/ypelican_.bmg;216;Where shall we send you?\nChoose a test destination.{2:7:b6b6c0c0a1}\nSilverby\nWrenvale\nNext towns\nPrevious towns\nBack
+eu;script/FRN/message/sp/npc/opelican_.bmg;181;Choose a destination for a\nprogram test visit.
+eu;script/FRN/message/sp/npc/opelican_.bmg;182;Ready to go? Return through\nthe gate or press L+R+SELECT\noutdoors. Save after returning\nhome.{2:4:b7a1}\nLet's go!\nNot yet.
+eu;script/FRN/message/sp/npc/opelican_.bmg;183;Have a lovely visit!\nBring back a good story!
+eu;script/FRN/message/sp/npc/opelican_.bmg;184;Ready to head home?{2:4:b9a1}\nYes, please!\nI'll stay a bit.
+eu;script/FRN/message/sp/npc/opelican_.bmg;185;Time to head home.\nSafe travels!
+eu;script/FRN/message/sp/npc/opelican_.bmg;186;We have checked your post.\nIf an invitation is waiting,\nyou can find it in your mailbox.\nMake room if your box is full!
+eu;script/FRN/message/sp/npc/opelican_.bmg;192;Where shall we send you?\nChoose a test destination.{2:7:b6b6c0c0a1}\nOakridge\nPinevale\nNext towns\nPrevious towns\nBack
+eu;script/FRN/message/sp/npc/opelican_.bmg;193;Where shall we send you?\nChoose a test destination.{2:7:b6b6c0c0a1}\nMapleton\nRosewood\nNext towns\nPrevious towns\nBack
+eu;script/FRN/message/sp/npc/opelican_.bmg;194;Where shall we send you?\nChoose a test destination.{2:7:b6b6c0c0a1}\nFernhill\nWillow\nNext towns\nPrevious towns\nBack
+eu;script/FRN/message/sp/npc/opelican_.bmg;195;Where shall we send you?\nChoose a test destination.{2:7:b6b6c0c0a1}\nMossbank\nBrookton\nNext towns\nPrevious towns\nBack
+eu;script/FRN/message/sp/npc/opelican_.bmg;196;Where shall we send you?\nChoose a test destination.{2:7:b6b6c0c0a1}\nSunhaven\nMoonvale\nNext towns\nPrevious towns\nBack
+eu;script/FRN/message/sp/npc/opelican_.bmg;197;Where shall we send you?\nChoose a test destination.{2:7:b6b6c0c0a1}\nStarfall\nWindmere\nNext towns\nPrevious towns\nBack
+eu;script/FRN/message/sp/npc/opelican_.bmg;198;Where shall we send you?\nChoose a test destination.{2:7:b6b6c0c0a1}\nDewdrop\nClover\nNext towns\nPrevious towns\nBack
+eu;script/FRN/message/sp/npc/opelican_.bmg;199;Where shall we send you?\nChoose a test destination.{2:7:b6b6c0c0a1}\nHazelton\nRedbrook\nNext towns\nPrevious towns\nBack
+eu;script/FRN/message/sp/npc/opelican_.bmg;200;Where shall we send you?\nChoose a test destination.{2:7:b6b6c0c0a1}\nBluebell\nElmwood\nNext towns\nPrevious towns\nBack
+eu;script/FRN/message/sp/npc/opelican_.bmg;201;Where shall we send you?\nChoose a test destination.{2:7:b6b6c0c0a1}\nGreenbay\nHilltop\nNext towns\nPrevious towns\nBack
+eu;script/FRN/message/sp/npc/opelican_.bmg;202;Where shall we send you?\nChoose a test destination.{2:7:b6b6c0c0a1}\nLakeside\nMistvale\nNext towns\nPrevious towns\nBack
+eu;script/FRN/message/sp/npc/opelican_.bmg;203;Where shall we send you?\nChoose a test destination.{2:7:b6b6c0c0a1}\nNewhaven\nOldgrove\nNext towns\nPrevious towns\nBack
+eu;script/FRN/message/sp/npc/opelican_.bmg;204;Where shall we send you?\nChoose a test destination.{2:7:b6b6c0c0a1}\nPebble\nPrimrose\nNext towns\nPrevious towns\nBack
+eu;script/FRN/message/sp/npc/opelican_.bmg;205;Where shall we send you?\nChoose a test destination.{2:7:b6b6c0c0a1}\nRainford\nRiverton\nNext towns\nPrevious towns\nBack
+eu;script/FRN/message/sp/npc/opelican_.bmg;206;Where shall we send you?\nChoose a test destination.{2:7:b6b6c0c0a1}\nSeabrook\nSnowbell\nNext towns\nPrevious towns\nBack
+eu;script/FRN/message/sp/npc/opelican_.bmg;207;Where shall we send you?\nChoose a test destination.{2:7:b6b6c0c0a1}\nSprucely\nStonebay\nNext towns\nPrevious towns\nBack
+eu;script/FRN/message/sp/npc/opelican_.bmg;208;Where shall we send you?\nChoose a test destination.{2:7:b6b6c0c0a1}\nSummerby\nThistle\nNext towns\nPrevious towns\nBack
+eu;script/FRN/message/sp/npc/opelican_.bmg;209;Where shall we send you?\nChoose a test destination.{2:7:b6b6c0c0a1}\nThornbay\nWestwood\nNext towns\nPrevious towns\nBack
+eu;script/FRN/message/sp/npc/opelican_.bmg;210;Where shall we send you?\nChoose a test destination.{2:7:b6b6c0c0a1}\nWoodmere\nAppleton\nNext towns\nPrevious towns\nBack
+eu;script/FRN/message/sp/npc/opelican_.bmg;211;Where shall we send you?\nChoose a test destination.{2:7:b6b6c0c0a1}\nBlossom\nCherryby\nNext towns\nPrevious towns\nBack
+eu;script/FRN/message/sp/npc/opelican_.bmg;212;Where shall we send you?\nChoose a test destination.{2:7:b6b6c0c0a1}\nFoxglove\nGoldleaf\nNext towns\nPrevious towns\nBack
+eu;script/FRN/message/sp/npc/opelican_.bmg;213;Where shall we send you?\nChoose a test destination.{2:7:b6b6c0c0a1}\nLilacbay\nMeadow\nNext towns\nPrevious towns\nBack
+eu;script/FRN/message/sp/npc/opelican_.bmg;214;Where shall we send you?\nChoose a test destination.{2:7:b6b6c0c0a1}\nNutgrove\nPearwood\nNext towns\nPrevious towns\nBack
+eu;script/FRN/message/sp/npc/opelican_.bmg;215;Where shall we send you?\nChoose a test destination.{2:7:b6b6c0c0a1}\nPlumford\nSandbank\nNext towns\nPrevious towns\nBack
+eu;script/FRN/message/sp/npc/opelican_.bmg;216;Where shall we send you?\nChoose a test destination.{2:7:b6b6c0c0a1}\nSilverby\nWrenvale\nNext towns\nPrevious towns\nBack
+eu;script/FRN/message/sp/npc/ypelican_.bmg;181;Choose a destination for a\nprogram test visit.
+eu;script/FRN/message/sp/npc/ypelican_.bmg;182;Ready to go? Return through\nthe gate or press L+R+SELECT\noutdoors. Save after returning\nhome.{2:4:b7a1}\nLet's go!\nNot yet.
+eu;script/FRN/message/sp/npc/ypelican_.bmg;183;Have a lovely visit!\nBring back a good story!
+eu;script/FRN/message/sp/npc/ypelican_.bmg;184;Ready to head home?{2:4:b9a1}\nYes, please!\nI'll stay a bit.
+eu;script/FRN/message/sp/npc/ypelican_.bmg;185;Time to head home.\nSafe travels!
+eu;script/FRN/message/sp/npc/ypelican_.bmg;186;We have checked your post.\nIf an invitation is waiting,\nyou can find it in your mailbox.\nMake room if your box is full!
+eu;script/FRN/message/sp/npc/ypelican_.bmg;192;Where shall we send you?\nChoose a test destination.{2:7:b6b6c0c0a1}\nOakridge\nPinevale\nNext towns\nPrevious towns\nBack
+eu;script/FRN/message/sp/npc/ypelican_.bmg;193;Where shall we send you?\nChoose a test destination.{2:7:b6b6c0c0a1}\nMapleton\nRosewood\nNext towns\nPrevious towns\nBack
+eu;script/FRN/message/sp/npc/ypelican_.bmg;194;Where shall we send you?\nChoose a test destination.{2:7:b6b6c0c0a1}\nFernhill\nWillow\nNext towns\nPrevious towns\nBack
+eu;script/FRN/message/sp/npc/ypelican_.bmg;195;Where shall we send you?\nChoose a test destination.{2:7:b6b6c0c0a1}\nMossbank\nBrookton\nNext towns\nPrevious towns\nBack
+eu;script/FRN/message/sp/npc/ypelican_.bmg;196;Where shall we send you?\nChoose a test destination.{2:7:b6b6c0c0a1}\nSunhaven\nMoonvale\nNext towns\nPrevious towns\nBack
+eu;script/FRN/message/sp/npc/ypelican_.bmg;197;Where shall we send you?\nChoose a test destination.{2:7:b6b6c0c0a1}\nStarfall\nWindmere\nNext towns\nPrevious towns\nBack
+eu;script/FRN/message/sp/npc/ypelican_.bmg;198;Where shall we send you?\nChoose a test destination.{2:7:b6b6c0c0a1}\nDewdrop\nClover\nNext towns\nPrevious towns\nBack
+eu;script/FRN/message/sp/npc/ypelican_.bmg;199;Where shall we send you?\nChoose a test destination.{2:7:b6b6c0c0a1}\nHazelton\nRedbrook\nNext towns\nPrevious towns\nBack
+eu;script/FRN/message/sp/npc/ypelican_.bmg;200;Where shall we send you?\nChoose a test destination.{2:7:b6b6c0c0a1}\nBluebell\nElmwood\nNext towns\nPrevious towns\nBack
+eu;script/FRN/message/sp/npc/ypelican_.bmg;201;Where shall we send you?\nChoose a test destination.{2:7:b6b6c0c0a1}\nGreenbay\nHilltop\nNext towns\nPrevious towns\nBack
+eu;script/FRN/message/sp/npc/ypelican_.bmg;202;Where shall we send you?\nChoose a test destination.{2:7:b6b6c0c0a1}\nLakeside\nMistvale\nNext towns\nPrevious towns\nBack
+eu;script/FRN/message/sp/npc/ypelican_.bmg;203;Where shall we send you?\nChoose a test destination.{2:7:b6b6c0c0a1}\nNewhaven\nOldgrove\nNext towns\nPrevious towns\nBack
+eu;script/FRN/message/sp/npc/ypelican_.bmg;204;Where shall we send you?\nChoose a test destination.{2:7:b6b6c0c0a1}\nPebble\nPrimrose\nNext towns\nPrevious towns\nBack
+eu;script/FRN/message/sp/npc/ypelican_.bmg;205;Where shall we send you?\nChoose a test destination.{2:7:b6b6c0c0a1}\nRainford\nRiverton\nNext towns\nPrevious towns\nBack
+eu;script/FRN/message/sp/npc/ypelican_.bmg;206;Where shall we send you?\nChoose a test destination.{2:7:b6b6c0c0a1}\nSeabrook\nSnowbell\nNext towns\nPrevious towns\nBack
+eu;script/FRN/message/sp/npc/ypelican_.bmg;207;Where shall we send you?\nChoose a test destination.{2:7:b6b6c0c0a1}\nSprucely\nStonebay\nNext towns\nPrevious towns\nBack
+eu;script/FRN/message/sp/npc/ypelican_.bmg;208;Where shall we send you?\nChoose a test destination.{2:7:b6b6c0c0a1}\nSummerby\nThistle\nNext towns\nPrevious towns\nBack
+eu;script/FRN/message/sp/npc/ypelican_.bmg;209;Where shall we send you?\nChoose a test destination.{2:7:b6b6c0c0a1}\nThornbay\nWestwood\nNext towns\nPrevious towns\nBack
+eu;script/FRN/message/sp/npc/ypelican_.bmg;210;Where shall we send you?\nChoose a test destination.{2:7:b6b6c0c0a1}\nWoodmere\nAppleton\nNext towns\nPrevious towns\nBack
+eu;script/FRN/message/sp/npc/ypelican_.bmg;211;Where shall we send you?\nChoose a test destination.{2:7:b6b6c0c0a1}\nBlossom\nCherryby\nNext towns\nPrevious towns\nBack
+eu;script/FRN/message/sp/npc/ypelican_.bmg;212;Where shall we send you?\nChoose a test destination.{2:7:b6b6c0c0a1}\nFoxglove\nGoldleaf\nNext towns\nPrevious towns\nBack
+eu;script/FRN/message/sp/npc/ypelican_.bmg;213;Where shall we send you?\nChoose a test destination.{2:7:b6b6c0c0a1}\nLilacbay\nMeadow\nNext towns\nPrevious towns\nBack
+eu;script/FRN/message/sp/npc/ypelican_.bmg;214;Where shall we send you?\nChoose a test destination.{2:7:b6b6c0c0a1}\nNutgrove\nPearwood\nNext towns\nPrevious towns\nBack
+eu;script/FRN/message/sp/npc/ypelican_.bmg;215;Where shall we send you?\nChoose a test destination.{2:7:b6b6c0c0a1}\nPlumford\nSandbank\nNext towns\nPrevious towns\nBack
+eu;script/FRN/message/sp/npc/ypelican_.bmg;216;Where shall we send you?\nChoose a test destination.{2:7:b6b6c0c0a1}\nSilverby\nWrenvale\nNext towns\nPrevious towns\nBack
+eu;script/GER/message/sp/npc/opelican_.bmg;181;Choose a destination for a\nprogram test visit.
+eu;script/GER/message/sp/npc/opelican_.bmg;182;Ready to go? Return through\nthe gate or press L+R+SELECT\noutdoors. Save after returning\nhome.{2:4:b7a1}\nLet's go!\nNot yet.
+eu;script/GER/message/sp/npc/opelican_.bmg;183;Have a lovely visit!\nBring back a good story!
+eu;script/GER/message/sp/npc/opelican_.bmg;184;Ready to head home?{2:4:b9a1}\nYes, please!\nI'll stay a bit.
+eu;script/GER/message/sp/npc/opelican_.bmg;185;Time to head home.\nSafe travels!
+eu;script/GER/message/sp/npc/opelican_.bmg;186;We have checked your post.\nIf an invitation is waiting,\nyou can find it in your mailbox.\nMake room if your box is full!
+eu;script/GER/message/sp/npc/opelican_.bmg;192;Where shall we send you?\nChoose a test destination.{2:7:b6b6c0c0a1}\nOakridge\nPinevale\nNext towns\nPrevious towns\nBack
+eu;script/GER/message/sp/npc/opelican_.bmg;193;Where shall we send you?\nChoose a test destination.{2:7:b6b6c0c0a1}\nMapleton\nRosewood\nNext towns\nPrevious towns\nBack
+eu;script/GER/message/sp/npc/opelican_.bmg;194;Where shall we send you?\nChoose a test destination.{2:7:b6b6c0c0a1}\nFernhill\nWillow\nNext towns\nPrevious towns\nBack
+eu;script/GER/message/sp/npc/opelican_.bmg;195;Where shall we send you?\nChoose a test destination.{2:7:b6b6c0c0a1}\nMossbank\nBrookton\nNext towns\nPrevious towns\nBack
+eu;script/GER/message/sp/npc/opelican_.bmg;196;Where shall we send you?\nChoose a test destination.{2:7:b6b6c0c0a1}\nSunhaven\nMoonvale\nNext towns\nPrevious towns\nBack
+eu;script/GER/message/sp/npc/opelican_.bmg;197;Where shall we send you?\nChoose a test destination.{2:7:b6b6c0c0a1}\nStarfall\nWindmere\nNext towns\nPrevious towns\nBack
+eu;script/GER/message/sp/npc/opelican_.bmg;198;Where shall we send you?\nChoose a test destination.{2:7:b6b6c0c0a1}\nDewdrop\nClover\nNext towns\nPrevious towns\nBack
+eu;script/GER/message/sp/npc/opelican_.bmg;199;Where shall we send you?\nChoose a test destination.{2:7:b6b6c0c0a1}\nHazelton\nRedbrook\nNext towns\nPrevious towns\nBack
+eu;script/GER/message/sp/npc/opelican_.bmg;200;Where shall we send you?\nChoose a test destination.{2:7:b6b6c0c0a1}\nBluebell\nElmwood\nNext towns\nPrevious towns\nBack
+eu;script/GER/message/sp/npc/opelican_.bmg;201;Where shall we send you?\nChoose a test destination.{2:7:b6b6c0c0a1}\nGreenbay\nHilltop\nNext towns\nPrevious towns\nBack
+eu;script/GER/message/sp/npc/opelican_.bmg;202;Where shall we send you?\nChoose a test destination.{2:7:b6b6c0c0a1}\nLakeside\nMistvale\nNext towns\nPrevious towns\nBack
+eu;script/GER/message/sp/npc/opelican_.bmg;203;Where shall we send you?\nChoose a test destination.{2:7:b6b6c0c0a1}\nNewhaven\nOldgrove\nNext towns\nPrevious towns\nBack
+eu;script/GER/message/sp/npc/opelican_.bmg;204;Where shall we send you?\nChoose a test destination.{2:7:b6b6c0c0a1}\nPebble\nPrimrose\nNext towns\nPrevious towns\nBack
+eu;script/GER/message/sp/npc/opelican_.bmg;205;Where shall we send you?\nChoose a test destination.{2:7:b6b6c0c0a1}\nRainford\nRiverton\nNext towns\nPrevious towns\nBack
+eu;script/GER/message/sp/npc/opelican_.bmg;206;Where shall we send you?\nChoose a test destination.{2:7:b6b6c0c0a1}\nSeabrook\nSnowbell\nNext towns\nPrevious towns\nBack
+eu;script/GER/message/sp/npc/opelican_.bmg;207;Where shall we send you?\nChoose a test destination.{2:7:b6b6c0c0a1}\nSprucely\nStonebay\nNext towns\nPrevious towns\nBack
+eu;script/GER/message/sp/npc/opelican_.bmg;208;Where shall we send you?\nChoose a test destination.{2:7:b6b6c0c0a1}\nSummerby\nThistle\nNext towns\nPrevious towns\nBack
+eu;script/GER/message/sp/npc/opelican_.bmg;209;Where shall we send you?\nChoose a test destination.{2:7:b6b6c0c0a1}\nThornbay\nWestwood\nNext towns\nPrevious towns\nBack
+eu;script/GER/message/sp/npc/opelican_.bmg;210;Where shall we send you?\nChoose a test destination.{2:7:b6b6c0c0a1}\nWoodmere\nAppleton\nNext towns\nPrevious towns\nBack
+eu;script/GER/message/sp/npc/opelican_.bmg;211;Where shall we send you?\nChoose a test destination.{2:7:b6b6c0c0a1}\nBlossom\nCherryby\nNext towns\nPrevious towns\nBack
+eu;script/GER/message/sp/npc/opelican_.bmg;212;Where shall we send you?\nChoose a test destination.{2:7:b6b6c0c0a1}\nFoxglove\nGoldleaf\nNext towns\nPrevious towns\nBack
+eu;script/GER/message/sp/npc/opelican_.bmg;213;Where shall we send you?\nChoose a test destination.{2:7:b6b6c0c0a1}\nLilacbay\nMeadow\nNext towns\nPrevious towns\nBack
+eu;script/GER/message/sp/npc/opelican_.bmg;214;Where shall we send you?\nChoose a test destination.{2:7:b6b6c0c0a1}\nNutgrove\nPearwood\nNext towns\nPrevious towns\nBack
+eu;script/GER/message/sp/npc/opelican_.bmg;215;Where shall we send you?\nChoose a test destination.{2:7:b6b6c0c0a1}\nPlumford\nSandbank\nNext towns\nPrevious towns\nBack
+eu;script/GER/message/sp/npc/opelican_.bmg;216;Where shall we send you?\nChoose a test destination.{2:7:b6b6c0c0a1}\nSilverby\nWrenvale\nNext towns\nPrevious towns\nBack
+eu;script/GER/message/sp/npc/ypelican_.bmg;181;Choose a destination for a\nprogram test visit.
+eu;script/GER/message/sp/npc/ypelican_.bmg;182;Ready to go? Return through\nthe gate or press L+R+SELECT\noutdoors. Save after returning\nhome.{2:4:b7a1}\nLet's go!\nNot yet.
+eu;script/GER/message/sp/npc/ypelican_.bmg;183;Have a lovely visit!\nBring back a good story!
+eu;script/GER/message/sp/npc/ypelican_.bmg;184;Ready to head home?{2:4:b9a1}\nYes, please!\nI'll stay a bit.
+eu;script/GER/message/sp/npc/ypelican_.bmg;185;Time to head home.\nSafe travels!
+eu;script/GER/message/sp/npc/ypelican_.bmg;186;We have checked your post.\nIf an invitation is waiting,\nyou can find it in your mailbox.\nMake room if your box is full!
+eu;script/GER/message/sp/npc/ypelican_.bmg;192;Where shall we send you?\nChoose a test destination.{2:7:b6b6c0c0a1}\nOakridge\nPinevale\nNext towns\nPrevious towns\nBack
+eu;script/GER/message/sp/npc/ypelican_.bmg;193;Where shall we send you?\nChoose a test destination.{2:7:b6b6c0c0a1}\nMapleton\nRosewood\nNext towns\nPrevious towns\nBack
+eu;script/GER/message/sp/npc/ypelican_.bmg;194;Where shall we send you?\nChoose a test destination.{2:7:b6b6c0c0a1}\nFernhill\nWillow\nNext towns\nPrevious towns\nBack
+eu;script/GER/message/sp/npc/ypelican_.bmg;195;Where shall we send you?\nChoose a test destination.{2:7:b6b6c0c0a1}\nMossbank\nBrookton\nNext towns\nPrevious towns\nBack
+eu;script/GER/message/sp/npc/ypelican_.bmg;196;Where shall we send you?\nChoose a test destination.{2:7:b6b6c0c0a1}\nSunhaven\nMoonvale\nNext towns\nPrevious towns\nBack
+eu;script/GER/message/sp/npc/ypelican_.bmg;197;Where shall we send you?\nChoose a test destination.{2:7:b6b6c0c0a1}\nStarfall\nWindmere\nNext towns\nPrevious towns\nBack
+eu;script/GER/message/sp/npc/ypelican_.bmg;198;Where shall we send you?\nChoose a test destination.{2:7:b6b6c0c0a1}\nDewdrop\nClover\nNext towns\nPrevious towns\nBack
+eu;script/GER/message/sp/npc/ypelican_.bmg;199;Where shall we send you?\nChoose a test destination.{2:7:b6b6c0c0a1}\nHazelton\nRedbrook\nNext towns\nPrevious towns\nBack
+eu;script/GER/message/sp/npc/ypelican_.bmg;200;Where shall we send you?\nChoose a test destination.{2:7:b6b6c0c0a1}\nBluebell\nElmwood\nNext towns\nPrevious towns\nBack
+eu;script/GER/message/sp/npc/ypelican_.bmg;201;Where shall we send you?\nChoose a test destination.{2:7:b6b6c0c0a1}\nGreenbay\nHilltop\nNext towns\nPrevious towns\nBack
+eu;script/GER/message/sp/npc/ypelican_.bmg;202;Where shall we send you?\nChoose a test destination.{2:7:b6b6c0c0a1}\nLakeside\nMistvale\nNext towns\nPrevious towns\nBack
+eu;script/GER/message/sp/npc/ypelican_.bmg;203;Where shall we send you?\nChoose a test destination.{2:7:b6b6c0c0a1}\nNewhaven\nOldgrove\nNext towns\nPrevious towns\nBack
+eu;script/GER/message/sp/npc/ypelican_.bmg;204;Where shall we send you?\nChoose a test destination.{2:7:b6b6c0c0a1}\nPebble\nPrimrose\nNext towns\nPrevious towns\nBack
+eu;script/GER/message/sp/npc/ypelican_.bmg;205;Where shall we send you?\nChoose a test destination.{2:7:b6b6c0c0a1}\nRainford\nRiverton\nNext towns\nPrevious towns\nBack
+eu;script/GER/message/sp/npc/ypelican_.bmg;206;Where shall we send you?\nChoose a test destination.{2:7:b6b6c0c0a1}\nSeabrook\nSnowbell\nNext towns\nPrevious towns\nBack
+eu;script/GER/message/sp/npc/ypelican_.bmg;207;Where shall we send you?\nChoose a test destination.{2:7:b6b6c0c0a1}\nSprucely\nStonebay\nNext towns\nPrevious towns\nBack
+eu;script/GER/message/sp/npc/ypelican_.bmg;208;Where shall we send you?\nChoose a test destination.{2:7:b6b6c0c0a1}\nSummerby\nThistle\nNext towns\nPrevious towns\nBack
+eu;script/GER/message/sp/npc/ypelican_.bmg;209;Where shall we send you?\nChoose a test destination.{2:7:b6b6c0c0a1}\nThornbay\nWestwood\nNext towns\nPrevious towns\nBack
+eu;script/GER/message/sp/npc/ypelican_.bmg;210;Where shall we send you?\nChoose a test destination.{2:7:b6b6c0c0a1}\nWoodmere\nAppleton\nNext towns\nPrevious towns\nBack
+eu;script/GER/message/sp/npc/ypelican_.bmg;211;Where shall we send you?\nChoose a test destination.{2:7:b6b6c0c0a1}\nBlossom\nCherryby\nNext towns\nPrevious towns\nBack
+eu;script/GER/message/sp/npc/ypelican_.bmg;212;Where shall we send you?\nChoose a test destination.{2:7:b6b6c0c0a1}\nFoxglove\nGoldleaf\nNext towns\nPrevious towns\nBack
+eu;script/GER/message/sp/npc/ypelican_.bmg;213;Where shall we send you?\nChoose a test destination.{2:7:b6b6c0c0a1}\nLilacbay\nMeadow\nNext towns\nPrevious towns\nBack
+eu;script/GER/message/sp/npc/ypelican_.bmg;214;Where shall we send you?\nChoose a test destination.{2:7:b6b6c0c0a1}\nNutgrove\nPearwood\nNext towns\nPrevious towns\nBack
+eu;script/GER/message/sp/npc/ypelican_.bmg;215;Where shall we send you?\nChoose a test destination.{2:7:b6b6c0c0a1}\nPlumford\nSandbank\nNext towns\nPrevious towns\nBack
+eu;script/GER/message/sp/npc/ypelican_.bmg;216;Where shall we send you?\nChoose a test destination.{2:7:b6b6c0c0a1}\nSilverby\nWrenvale\nNext towns\nPrevious towns\nBack
+eu;script/ITA/message/sp/npc/opelican_.bmg;181;Choose a destination for a\nprogram test visit.
+eu;script/ITA/message/sp/npc/opelican_.bmg;182;Ready to go? Return through\nthe gate or press L+R+SELECT\noutdoors. Save after returning\nhome.{2:4:b7a1}\nLet's go!\nNot yet.
+eu;script/ITA/message/sp/npc/opelican_.bmg;183;Have a lovely visit!\nBring back a good story!
+eu;script/ITA/message/sp/npc/opelican_.bmg;184;Ready to head home?{2:4:b9a1}\nYes, please!\nI'll stay a bit.
+eu;script/ITA/message/sp/npc/opelican_.bmg;185;Time to head home.\nSafe travels!
+eu;script/ITA/message/sp/npc/opelican_.bmg;186;We have checked your post.\nIf an invitation is waiting,\nyou can find it in your mailbox.\nMake room if your box is full!
+eu;script/ITA/message/sp/npc/opelican_.bmg;192;Where shall we send you?\nChoose a test destination.{2:7:b6b6c0c0a1}\nOakridge\nPinevale\nNext towns\nPrevious towns\nBack
+eu;script/ITA/message/sp/npc/opelican_.bmg;193;Where shall we send you?\nChoose a test destination.{2:7:b6b6c0c0a1}\nMapleton\nRosewood\nNext towns\nPrevious towns\nBack
+eu;script/ITA/message/sp/npc/opelican_.bmg;194;Where shall we send you?\nChoose a test destination.{2:7:b6b6c0c0a1}\nFernhill\nWillow\nNext towns\nPrevious towns\nBack
+eu;script/ITA/message/sp/npc/opelican_.bmg;195;Where shall we send you?\nChoose a test destination.{2:7:b6b6c0c0a1}\nMossbank\nBrookton\nNext towns\nPrevious towns\nBack
+eu;script/ITA/message/sp/npc/opelican_.bmg;196;Where shall we send you?\nChoose a test destination.{2:7:b6b6c0c0a1}\nSunhaven\nMoonvale\nNext towns\nPrevious towns\nBack
+eu;script/ITA/message/sp/npc/opelican_.bmg;197;Where shall we send you?\nChoose a test destination.{2:7:b6b6c0c0a1}\nStarfall\nWindmere\nNext towns\nPrevious towns\nBack
+eu;script/ITA/message/sp/npc/opelican_.bmg;198;Where shall we send you?\nChoose a test destination.{2:7:b6b6c0c0a1}\nDewdrop\nClover\nNext towns\nPrevious towns\nBack
+eu;script/ITA/message/sp/npc/opelican_.bmg;199;Where shall we send you?\nChoose a test destination.{2:7:b6b6c0c0a1}\nHazelton\nRedbrook\nNext towns\nPrevious towns\nBack
+eu;script/ITA/message/sp/npc/opelican_.bmg;200;Where shall we send you?\nChoose a test destination.{2:7:b6b6c0c0a1}\nBluebell\nElmwood\nNext towns\nPrevious towns\nBack
+eu;script/ITA/message/sp/npc/opelican_.bmg;201;Where shall we send you?\nChoose a test destination.{2:7:b6b6c0c0a1}\nGreenbay\nHilltop\nNext towns\nPrevious towns\nBack
+eu;script/ITA/message/sp/npc/opelican_.bmg;202;Where shall we send you?\nChoose a test destination.{2:7:b6b6c0c0a1}\nLakeside\nMistvale\nNext towns\nPrevious towns\nBack
+eu;script/ITA/message/sp/npc/opelican_.bmg;203;Where shall we send you?\nChoose a test destination.{2:7:b6b6c0c0a1}\nNewhaven\nOldgrove\nNext towns\nPrevious towns\nBack
+eu;script/ITA/message/sp/npc/opelican_.bmg;204;Where shall we send you?\nChoose a test destination.{2:7:b6b6c0c0a1}\nPebble\nPrimrose\nNext towns\nPrevious towns\nBack
+eu;script/ITA/message/sp/npc/opelican_.bmg;205;Where shall we send you?\nChoose a test destination.{2:7:b6b6c0c0a1}\nRainford\nRiverton\nNext towns\nPrevious towns\nBack
+eu;script/ITA/message/sp/npc/opelican_.bmg;206;Where shall we send you?\nChoose a test destination.{2:7:b6b6c0c0a1}\nSeabrook\nSnowbell\nNext towns\nPrevious towns\nBack
+eu;script/ITA/message/sp/npc/opelican_.bmg;207;Where shall we send you?\nChoose a test destination.{2:7:b6b6c0c0a1}\nSprucely\nStonebay\nNext towns\nPrevious towns\nBack
+eu;script/ITA/message/sp/npc/opelican_.bmg;208;Where shall we send you?\nChoose a test destination.{2:7:b6b6c0c0a1}\nSummerby\nThistle\nNext towns\nPrevious towns\nBack
+eu;script/ITA/message/sp/npc/opelican_.bmg;209;Where shall we send you?\nChoose a test destination.{2:7:b6b6c0c0a1}\nThornbay\nWestwood\nNext towns\nPrevious towns\nBack
+eu;script/ITA/message/sp/npc/opelican_.bmg;210;Where shall we send you?\nChoose a test destination.{2:7:b6b6c0c0a1}\nWoodmere\nAppleton\nNext towns\nPrevious towns\nBack
+eu;script/ITA/message/sp/npc/opelican_.bmg;211;Where shall we send you?\nChoose a test destination.{2:7:b6b6c0c0a1}\nBlossom\nCherryby\nNext towns\nPrevious towns\nBack
+eu;script/ITA/message/sp/npc/opelican_.bmg;212;Where shall we send you?\nChoose a test destination.{2:7:b6b6c0c0a1}\nFoxglove\nGoldleaf\nNext towns\nPrevious towns\nBack
+eu;script/ITA/message/sp/npc/opelican_.bmg;213;Where shall we send you?\nChoose a test destination.{2:7:b6b6c0c0a1}\nLilacbay\nMeadow\nNext towns\nPrevious towns\nBack
+eu;script/ITA/message/sp/npc/opelican_.bmg;214;Where shall we send you?\nChoose a test destination.{2:7:b6b6c0c0a1}\nNutgrove\nPearwood\nNext towns\nPrevious towns\nBack
+eu;script/ITA/message/sp/npc/opelican_.bmg;215;Where shall we send you?\nChoose a test destination.{2:7:b6b6c0c0a1}\nPlumford\nSandbank\nNext towns\nPrevious towns\nBack
+eu;script/ITA/message/sp/npc/opelican_.bmg;216;Where shall we send you?\nChoose a test destination.{2:7:b6b6c0c0a1}\nSilverby\nWrenvale\nNext towns\nPrevious towns\nBack
+eu;script/ITA/message/sp/npc/ypelican_.bmg;181;Choose a destination for a\nprogram test visit.
+eu;script/ITA/message/sp/npc/ypelican_.bmg;182;Ready to go? Return through\nthe gate or press L+R+SELECT\noutdoors. Save after returning\nhome.{2:4:b7a1}\nLet's go!\nNot yet.
+eu;script/ITA/message/sp/npc/ypelican_.bmg;183;Have a lovely visit!\nBring back a good story!
+eu;script/ITA/message/sp/npc/ypelican_.bmg;184;Ready to head home?{2:4:b9a1}\nYes, please!\nI'll stay a bit.
+eu;script/ITA/message/sp/npc/ypelican_.bmg;185;Time to head home.\nSafe travels!
+eu;script/ITA/message/sp/npc/ypelican_.bmg;186;We have checked your post.\nIf an invitation is waiting,\nyou can find it in your mailbox.\nMake room if your box is full!
+eu;script/ITA/message/sp/npc/ypelican_.bmg;192;Where shall we send you?\nChoose a test destination.{2:7:b6b6c0c0a1}\nOakridge\nPinevale\nNext towns\nPrevious towns\nBack
+eu;script/ITA/message/sp/npc/ypelican_.bmg;193;Where shall we send you?\nChoose a test destination.{2:7:b6b6c0c0a1}\nMapleton\nRosewood\nNext towns\nPrevious towns\nBack
+eu;script/ITA/message/sp/npc/ypelican_.bmg;194;Where shall we send you?\nChoose a test destination.{2:7:b6b6c0c0a1}\nFernhill\nWillow\nNext towns\nPrevious towns\nBack
+eu;script/ITA/message/sp/npc/ypelican_.bmg;195;Where shall we send you?\nChoose a test destination.{2:7:b6b6c0c0a1}\nMossbank\nBrookton\nNext towns\nPrevious towns\nBack
+eu;script/ITA/message/sp/npc/ypelican_.bmg;196;Where shall we send you?\nChoose a test destination.{2:7:b6b6c0c0a1}\nSunhaven\nMoonvale\nNext towns\nPrevious towns\nBack
+eu;script/ITA/message/sp/npc/ypelican_.bmg;197;Where shall we send you?\nChoose a test destination.{2:7:b6b6c0c0a1}\nStarfall\nWindmere\nNext towns\nPrevious towns\nBack
+eu;script/ITA/message/sp/npc/ypelican_.bmg;198;Where shall we send you?\nChoose a test destination.{2:7:b6b6c0c0a1}\nDewdrop\nClover\nNext towns\nPrevious towns\nBack
+eu;script/ITA/message/sp/npc/ypelican_.bmg;199;Where shall we send you?\nChoose a test destination.{2:7:b6b6c0c0a1}\nHazelton\nRedbrook\nNext towns\nPrevious towns\nBack
+eu;script/ITA/message/sp/npc/ypelican_.bmg;200;Where shall we send you?\nChoose a test destination.{2:7:b6b6c0c0a1}\nBluebell\nElmwood\nNext towns\nPrevious towns\nBack
+eu;script/ITA/message/sp/npc/ypelican_.bmg;201;Where shall we send you?\nChoose a test destination.{2:7:b6b6c0c0a1}\nGreenbay\nHilltop\nNext towns\nPrevious towns\nBack
+eu;script/ITA/message/sp/npc/ypelican_.bmg;202;Where shall we send you?\nChoose a test destination.{2:7:b6b6c0c0a1}\nLakeside\nMistvale\nNext towns\nPrevious towns\nBack
+eu;script/ITA/message/sp/npc/ypelican_.bmg;203;Where shall we send you?\nChoose a test destination.{2:7:b6b6c0c0a1}\nNewhaven\nOldgrove\nNext towns\nPrevious towns\nBack
+eu;script/ITA/message/sp/npc/ypelican_.bmg;204;Where shall we send you?\nChoose a test destination.{2:7:b6b6c0c0a1}\nPebble\nPrimrose\nNext towns\nPrevious towns\nBack
+eu;script/ITA/message/sp/npc/ypelican_.bmg;205;Where shall we send you?\nChoose a test destination.{2:7:b6b6c0c0a1}\nRainford\nRiverton\nNext towns\nPrevious towns\nBack
+eu;script/ITA/message/sp/npc/ypelican_.bmg;206;Where shall we send you?\nChoose a test destination.{2:7:b6b6c0c0a1}\nSeabrook\nSnowbell\nNext towns\nPrevious towns\nBack
+eu;script/ITA/message/sp/npc/ypelican_.bmg;207;Where shall we send you?\nChoose a test destination.{2:7:b6b6c0c0a1}\nSprucely\nStonebay\nNext towns\nPrevious towns\nBack
+eu;script/ITA/message/sp/npc/ypelican_.bmg;208;Where shall we send you?\nChoose a test destination.{2:7:b6b6c0c0a1}\nSummerby\nThistle\nNext towns\nPrevious towns\nBack
+eu;script/ITA/message/sp/npc/ypelican_.bmg;209;Where shall we send you?\nChoose a test destination.{2:7:b6b6c0c0a1}\nThornbay\nWestwood\nNext towns\nPrevious towns\nBack
+eu;script/ITA/message/sp/npc/ypelican_.bmg;210;Where shall we send you?\nChoose a test destination.{2:7:b6b6c0c0a1}\nWoodmere\nAppleton\nNext towns\nPrevious towns\nBack
+eu;script/ITA/message/sp/npc/ypelican_.bmg;211;Where shall we send you?\nChoose a test destination.{2:7:b6b6c0c0a1}\nBlossom\nCherryby\nNext towns\nPrevious towns\nBack
+eu;script/ITA/message/sp/npc/ypelican_.bmg;212;Where shall we send you?\nChoose a test destination.{2:7:b6b6c0c0a1}\nFoxglove\nGoldleaf\nNext towns\nPrevious towns\nBack
+eu;script/ITA/message/sp/npc/ypelican_.bmg;213;Where shall we send you?\nChoose a test destination.{2:7:b6b6c0c0a1}\nLilacbay\nMeadow\nNext towns\nPrevious towns\nBack
+eu;script/ITA/message/sp/npc/ypelican_.bmg;214;Where shall we send you?\nChoose a test destination.{2:7:b6b6c0c0a1}\nNutgrove\nPearwood\nNext towns\nPrevious towns\nBack
+eu;script/ITA/message/sp/npc/ypelican_.bmg;215;Where shall we send you?\nChoose a test destination.{2:7:b6b6c0c0a1}\nPlumford\nSandbank\nNext towns\nPrevious towns\nBack
+eu;script/ITA/message/sp/npc/ypelican_.bmg;216;Where shall we send you?\nChoose a test destination.{2:7:b6b6c0c0a1}\nSilverby\nWrenvale\nNext towns\nPrevious towns\nBack
+eu;script/SPN/message/sp/npc/opelican_.bmg;181;Choose a destination for a\nprogram test visit.
+eu;script/SPN/message/sp/npc/opelican_.bmg;182;Ready to go? Return through\nthe gate or press L+R+SELECT\noutdoors. Save after returning\nhome.{2:4:b7a1}\nLet's go!\nNot yet.
+eu;script/SPN/message/sp/npc/opelican_.bmg;183;Have a lovely visit!\nBring back a good story!
+eu;script/SPN/message/sp/npc/opelican_.bmg;184;Ready to head home?{2:4:b9a1}\nYes, please!\nI'll stay a bit.
+eu;script/SPN/message/sp/npc/opelican_.bmg;185;Time to head home.\nSafe travels!
+eu;script/SPN/message/sp/npc/opelican_.bmg;186;We have checked your post.\nIf an invitation is waiting,\nyou can find it in your mailbox.\nMake room if your box is full!
+eu;script/SPN/message/sp/npc/opelican_.bmg;192;Where shall we send you?\nChoose a test destination.{2:7:b6b6c0c0a1}\nOakridge\nPinevale\nNext towns\nPrevious towns\nBack
+eu;script/SPN/message/sp/npc/opelican_.bmg;193;Where shall we send you?\nChoose a test destination.{2:7:b6b6c0c0a1}\nMapleton\nRosewood\nNext towns\nPrevious towns\nBack
+eu;script/SPN/message/sp/npc/opelican_.bmg;194;Where shall we send you?\nChoose a test destination.{2:7:b6b6c0c0a1}\nFernhill\nWillow\nNext towns\nPrevious towns\nBack
+eu;script/SPN/message/sp/npc/opelican_.bmg;195;Where shall we send you?\nChoose a test destination.{2:7:b6b6c0c0a1}\nMossbank\nBrookton\nNext towns\nPrevious towns\nBack
+eu;script/SPN/message/sp/npc/opelican_.bmg;196;Where shall we send you?\nChoose a test destination.{2:7:b6b6c0c0a1}\nSunhaven\nMoonvale\nNext towns\nPrevious towns\nBack
+eu;script/SPN/message/sp/npc/opelican_.bmg;197;Where shall we send you?\nChoose a test destination.{2:7:b6b6c0c0a1}\nStarfall\nWindmere\nNext towns\nPrevious towns\nBack
+eu;script/SPN/message/sp/npc/opelican_.bmg;198;Where shall we send you?\nChoose a test destination.{2:7:b6b6c0c0a1}\nDewdrop\nClover\nNext towns\nPrevious towns\nBack
+eu;script/SPN/message/sp/npc/opelican_.bmg;199;Where shall we send you?\nChoose a test destination.{2:7:b6b6c0c0a1}\nHazelton\nRedbrook\nNext towns\nPrevious towns\nBack
+eu;script/SPN/message/sp/npc/opelican_.bmg;200;Where shall we send you?\nChoose a test destination.{2:7:b6b6c0c0a1}\nBluebell\nElmwood\nNext towns\nPrevious towns\nBack
+eu;script/SPN/message/sp/npc/opelican_.bmg;201;Where shall we send you?\nChoose a test destination.{2:7:b6b6c0c0a1}\nGreenbay\nHilltop\nNext towns\nPrevious towns\nBack
+eu;script/SPN/message/sp/npc/opelican_.bmg;202;Where shall we send you?\nChoose a test destination.{2:7:b6b6c0c0a1}\nLakeside\nMistvale\nNext towns\nPrevious towns\nBack
+eu;script/SPN/message/sp/npc/opelican_.bmg;203;Where shall we send you?\nChoose a test destination.{2:7:b6b6c0c0a1}\nNewhaven\nOldgrove\nNext towns\nPrevious towns\nBack
+eu;script/SPN/message/sp/npc/opelican_.bmg;204;Where shall we send you?\nChoose a test destination.{2:7:b6b6c0c0a1}\nPebble\nPrimrose\nNext towns\nPrevious towns\nBack
+eu;script/SPN/message/sp/npc/opelican_.bmg;205;Where shall we send you?\nChoose a test destination.{2:7:b6b6c0c0a1}\nRainford\nRiverton\nNext towns\nPrevious towns\nBack
+eu;script/SPN/message/sp/npc/opelican_.bmg;206;Where shall we send you?\nChoose a test destination.{2:7:b6b6c0c0a1}\nSeabrook\nSnowbell\nNext towns\nPrevious towns\nBack
+eu;script/SPN/message/sp/npc/opelican_.bmg;207;Where shall we send you?\nChoose a test destination.{2:7:b6b6c0c0a1}\nSprucely\nStonebay\nNext towns\nPrevious towns\nBack
+eu;script/SPN/message/sp/npc/opelican_.bmg;208;Where shall we send you?\nChoose a test destination.{2:7:b6b6c0c0a1}\nSummerby\nThistle\nNext towns\nPrevious towns\nBack
+eu;script/SPN/message/sp/npc/opelican_.bmg;209;Where shall we send you?\nChoose a test destination.{2:7:b6b6c0c0a1}\nThornbay\nWestwood\nNext towns\nPrevious towns\nBack
+eu;script/SPN/message/sp/npc/opelican_.bmg;210;Where shall we send you?\nChoose a test destination.{2:7:b6b6c0c0a1}\nWoodmere\nAppleton\nNext towns\nPrevious towns\nBack
+eu;script/SPN/message/sp/npc/opelican_.bmg;211;Where shall we send you?\nChoose a test destination.{2:7:b6b6c0c0a1}\nBlossom\nCherryby\nNext towns\nPrevious towns\nBack
+eu;script/SPN/message/sp/npc/opelican_.bmg;212;Where shall we send you?\nChoose a test destination.{2:7:b6b6c0c0a1}\nFoxglove\nGoldleaf\nNext towns\nPrevious towns\nBack
+eu;script/SPN/message/sp/npc/opelican_.bmg;213;Where shall we send you?\nChoose a test destination.{2:7:b6b6c0c0a1}\nLilacbay\nMeadow\nNext towns\nPrevious towns\nBack
+eu;script/SPN/message/sp/npc/opelican_.bmg;214;Where shall we send you?\nChoose a test destination.{2:7:b6b6c0c0a1}\nNutgrove\nPearwood\nNext towns\nPrevious towns\nBack
+eu;script/SPN/message/sp/npc/opelican_.bmg;215;Where shall we send you?\nChoose a test destination.{2:7:b6b6c0c0a1}\nPlumford\nSandbank\nNext towns\nPrevious towns\nBack
+eu;script/SPN/message/sp/npc/opelican_.bmg;216;Where shall we send you?\nChoose a test destination.{2:7:b6b6c0c0a1}\nSilverby\nWrenvale\nNext towns\nPrevious towns\nBack
+eu;script/SPN/message/sp/npc/ypelican_.bmg;181;Choose a destination for a\nprogram test visit.
+eu;script/SPN/message/sp/npc/ypelican_.bmg;182;Ready to go? Return through\nthe gate or press L+R+SELECT\noutdoors. Save after returning\nhome.{2:4:b7a1}\nLet's go!\nNot yet.
+eu;script/SPN/message/sp/npc/ypelican_.bmg;183;Have a lovely visit!\nBring back a good story!
+eu;script/SPN/message/sp/npc/ypelican_.bmg;184;Ready to head home?{2:4:b9a1}\nYes, please!\nI'll stay a bit.
+eu;script/SPN/message/sp/npc/ypelican_.bmg;185;Time to head home.\nSafe travels!
+eu;script/SPN/message/sp/npc/ypelican_.bmg;186;We have checked your post.\nIf an invitation is waiting,\nyou can find it in your mailbox.\nMake room if your box is full!
+eu;script/SPN/message/sp/npc/ypelican_.bmg;192;Where shall we send you?\nChoose a test destination.{2:7:b6b6c0c0a1}\nOakridge\nPinevale\nNext towns\nPrevious towns\nBack
+eu;script/SPN/message/sp/npc/ypelican_.bmg;193;Where shall we send you?\nChoose a test destination.{2:7:b6b6c0c0a1}\nMapleton\nRosewood\nNext towns\nPrevious towns\nBack
+eu;script/SPN/message/sp/npc/ypelican_.bmg;194;Where shall we send you?\nChoose a test destination.{2:7:b6b6c0c0a1}\nFernhill\nWillow\nNext towns\nPrevious towns\nBack
+eu;script/SPN/message/sp/npc/ypelican_.bmg;195;Where shall we send you?\nChoose a test destination.{2:7:b6b6c0c0a1}\nMossbank\nBrookton\nNext towns\nPrevious towns\nBack
+eu;script/SPN/message/sp/npc/ypelican_.bmg;196;Where shall we send you?\nChoose a test destination.{2:7:b6b6c0c0a1}\nSunhaven\nMoonvale\nNext towns\nPrevious towns\nBack
+eu;script/SPN/message/sp/npc/ypelican_.bmg;197;Where shall we send you?\nChoose a test destination.{2:7:b6b6c0c0a1}\nStarfall\nWindmere\nNext towns\nPrevious towns\nBack
+eu;script/SPN/message/sp/npc/ypelican_.bmg;198;Where shall we send you?\nChoose a test destination.{2:7:b6b6c0c0a1}\nDewdrop\nClover\nNext towns\nPrevious towns\nBack
+eu;script/SPN/message/sp/npc/ypelican_.bmg;199;Where shall we send you?\nChoose a test destination.{2:7:b6b6c0c0a1}\nHazelton\nRedbrook\nNext towns\nPrevious towns\nBack
+eu;script/SPN/message/sp/npc/ypelican_.bmg;200;Where shall we send you?\nChoose a test destination.{2:7:b6b6c0c0a1}\nBluebell\nElmwood\nNext towns\nPrevious towns\nBack
+eu;script/SPN/message/sp/npc/ypelican_.bmg;201;Where shall we send you?\nChoose a test destination.{2:7:b6b6c0c0a1}\nGreenbay\nHilltop\nNext towns\nPrevious towns\nBack
+eu;script/SPN/message/sp/npc/ypelican_.bmg;202;Where shall we send you?\nChoose a test destination.{2:7:b6b6c0c0a1}\nLakeside\nMistvale\nNext towns\nPrevious towns\nBack
+eu;script/SPN/message/sp/npc/ypelican_.bmg;203;Where shall we send you?\nChoose a test destination.{2:7:b6b6c0c0a1}\nNewhaven\nOldgrove\nNext towns\nPrevious towns\nBack
+eu;script/SPN/message/sp/npc/ypelican_.bmg;204;Where shall we send you?\nChoose a test destination.{2:7:b6b6c0c0a1}\nPebble\nPrimrose\nNext towns\nPrevious towns\nBack
+eu;script/SPN/message/sp/npc/ypelican_.bmg;205;Where shall we send you?\nChoose a test destination.{2:7:b6b6c0c0a1}\nRainford\nRiverton\nNext towns\nPrevious towns\nBack
+eu;script/SPN/message/sp/npc/ypelican_.bmg;206;Where shall we send you?\nChoose a test destination.{2:7:b6b6c0c0a1}\nSeabrook\nSnowbell\nNext towns\nPrevious towns\nBack
+eu;script/SPN/message/sp/npc/ypelican_.bmg;207;Where shall we send you?\nChoose a test destination.{2:7:b6b6c0c0a1}\nSprucely\nStonebay\nNext towns\nPrevious towns\nBack
+eu;script/SPN/message/sp/npc/ypelican_.bmg;208;Where shall we send you?\nChoose a test destination.{2:7:b6b6c0c0a1}\nSummerby\nThistle\nNext towns\nPrevious towns\nBack
+eu;script/SPN/message/sp/npc/ypelican_.bmg;209;Where shall we send you?\nChoose a test destination.{2:7:b6b6c0c0a1}\nThornbay\nWestwood\nNext towns\nPrevious towns\nBack
+eu;script/SPN/message/sp/npc/ypelican_.bmg;210;Where shall we send you?\nChoose a test destination.{2:7:b6b6c0c0a1}\nWoodmere\nAppleton\nNext towns\nPrevious towns\nBack
+eu;script/SPN/message/sp/npc/ypelican_.bmg;211;Where shall we send you?\nChoose a test destination.{2:7:b6b6c0c0a1}\nBlossom\nCherryby\nNext towns\nPrevious towns\nBack
+eu;script/SPN/message/sp/npc/ypelican_.bmg;212;Where shall we send you?\nChoose a test destination.{2:7:b6b6c0c0a1}\nFoxglove\nGoldleaf\nNext towns\nPrevious towns\nBack
+eu;script/SPN/message/sp/npc/ypelican_.bmg;213;Where shall we send you?\nChoose a test destination.{2:7:b6b6c0c0a1}\nLilacbay\nMeadow\nNext towns\nPrevious towns\nBack
+eu;script/SPN/message/sp/npc/ypelican_.bmg;214;Where shall we send you?\nChoose a test destination.{2:7:b6b6c0c0a1}\nNutgrove\nPearwood\nNext towns\nPrevious towns\nBack
+eu;script/SPN/message/sp/npc/ypelican_.bmg;215;Where shall we send you?\nChoose a test destination.{2:7:b6b6c0c0a1}\nPlumford\nSandbank\nNext towns\nPrevious towns\nBack
+eu;script/SPN/message/sp/npc/ypelican_.bmg;216;Where shall we send you?\nChoose a test destination.{2:7:b6b6c0c0a1}\nSilverby\nWrenvale\nNext towns\nPrevious towns\nBack

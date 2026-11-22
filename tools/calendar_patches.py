@@ -1,0 +1,42 @@
+"""ADMP bulletin board: preserve the post scene, add a read-only calendar tab."""
+CALENDAR_PATCHES = [
+    ('ov113',0x02297200,'ptr','b1702902','hook_calendar_start','Open the inventory paper on the touch screen'),
+    ('ov090',0x022958EC,'bytes','10b5041c','004b1847','Return child scenes to every inventory tab'),
+    ('ov090',0x022958F0,'ptr','93300078','hook_inventory_closed','Return child scenes to every inventory tab'),
+    ('ov090',0x02295D80,'ptr','ed572902','hook_inventory_request','Load extra inventory paper pages'),
+    ('ov090',0x02295DC4,'ptr','095c2902','hook_inventory_draw','Draw calendar and towns tabs in unused bar space'),
+    ('ov113',0x0229709C,'bl','fef7befb','hook_inventory_child_closed','Return the paper to its inventory or bulletin parent'),
+    ('ov090',0x02295660,'bytes','00b581b0','004b1847','Inventory touch dispatcher'),
+    ('ov090',0x02295664,'ptr','16480078','hook_inventory_touch','Inventory touch dispatcher'),
+    ('ov090',0x022955F8,'bytes','0a220649','004b1847','Cycle all inventory pages'),
+    ('ov090',0x022955FC,'ptr','0a700628','hook_inventory_next','Cycle all inventory pages'),
+    ('ov090',0x02295618,'bytes','062809d8','004b1847','Cycle all inventory pages'),
+    ('ov090',0x0229561C,'ptr','0a220549','hook_inventory_previous','Cycle all inventory pages'),
+    ('ov113', 0x02297250, 'ptr', 'b56d2902', 'hook_calendar_input', 'Monthly calendar alongside bulletin posts'),
+    ('ov113', 0x02297224, 'ptr', '616f2902', 'hook_calendar_draw', 'Keep native arrows and hide post tabs in the calendar'),
+    ('ov113', 0x0229720C, 'ptr', '95702902', 'hook_calendar_close', 'Release the transient bulletin calendar'),
+]
+
+# Native button navigation, touch hitboxes, highlight and hand cursor.
+CALENDAR_PATCHES += [
+    ('ov113', 0x02295EA6, 'bl', '00f03df8', 'hook_calendar_cursor_y', 'Native calendar button interaction'),
+    ('ov113', 0x02295ECA, 'bl', '00f02bf8', 'hook_calendar_cursor_y', 'Native calendar button interaction'),
+    ('ov113', 0x02295F4A, 'bl', '00f01df8', 'hook_calendar_cursor_x', 'Native calendar button interaction'),
+    ('ov113', 0x02295FD2, 'bl', 'fff7a7ff', 'hook_calendar_cursor_y', 'Native calendar button interaction'),
+    ('ov113', 0x0229605E, 'bl', '00f0b1f8', 'hook_calendar_light', 'Native calendar button interaction'),
+    ('ov113', 0x022960C0, 'bl', '00f080f8', 'hook_calendar_light', 'Native calendar button interaction'),
+    ('ov113', 0x022960F4, 'bl', '00f066f8', 'hook_calendar_light', 'Native calendar button interaction'),
+    ('ov113', 0x02296128, 'bl', '00f04cf8', 'hook_calendar_light', 'Native calendar button interaction'),
+    ('ov113', 0x02296156, 'bl', '00f035f8', 'hook_calendar_light', 'Native calendar button interaction'),
+    ('ov113', 0x02296762, 'bl', 'fff75ffc', 'hook_calendar_action', 'Native calendar button interaction'),
+    ('ov113', 0x022967DE, 'bl', 'fff7f1f9', 'hook_calendar_move', 'Native calendar button interaction'),
+    ('ov113', 0x0229681E, 'bl', 'fff701fc', 'hook_calendar_action', 'Native calendar button interaction'),
+    ('ov113', 0x02296838, 'bl', 'fff7f4fb', 'hook_calendar_action', 'Native calendar button interaction'),
+    ('ov113', 0x0229685A, 'bl', 'fff7e3fb', 'hook_calendar_action', 'Native calendar button interaction'),
+    ('ov113', 0x022968AE, 'bl', 'fff7cffc', 'hook_calendar_touch', 'Native calendar button interaction'),
+    ('ov113', 0x022968B8, 'bl', 'fff7b4fb', 'hook_calendar_action', 'Native calendar button interaction'),
+    ('ov113', 0x02296AC6, 'bl', 'fff77dfb', 'hook_calendar_light', 'Native calendar button interaction'),
+    ('ov113', 0x02296B38, 'bl', 'fff744fb', 'hook_calendar_light', 'Native calendar button interaction'),
+    ('ov113', 0x02296B42, 'bl', 'fff73ffb', 'hook_calendar_light', 'Native calendar button interaction'),
+    ('ov113', 0x02296DE2, 'bl', 'fff71ff9', 'hook_calendar_action', 'Native calendar button interaction'),
+]

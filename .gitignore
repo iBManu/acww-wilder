@@ -3,3 +3,57 @@ tools/__pycache__/
 *.pyc
 tools/acww_config.local.json
 vanilla/
+
+# Local game/save inputs and proprietary build tools
+*.nds
+*.sav
+*.dsv
+license.dat
+mwccarm.exe
+
+# Additional local output, game inputs and emulator data
+/builds/
+/dist/
+/extracted/
+/roms/
+/saves/
+/backups/
+*.NDS
+*.SAV
+*.srl
+*.SRL
+*.gba
+*.3ds
+*.cia
+*.rom
+*.bin
+*.dst
+*.dss
+*.state
+*.state.*
+*.ram
+*.dmp
+
+# Patches belong in Releases; tools and compiled objects stay local
+*.bps
+*.ips
+*.xdelta
+*.exe
+*.dll
+*.o
+*.obj
+*.elf
+*.map
+
+# Credentials and caches
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+__pycache__/
+*.py[cod]
+.pytest_cache/
+*.log
+.DS_Store
+Thumbs.db

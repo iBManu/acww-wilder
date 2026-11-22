@@ -193,6 +193,8 @@ def main():
         hashes(f"Patched ROM (AC:WW+ {version}{SUFFIX})", tgt) + "\n" + hashes(f"Patch file {out.name}", patch),
         encoding="utf-8")
     (OUT_DIR / README).write_bytes((ROOT / "docs" / "release" / README).read_bytes())
+    for notice in ("LICENSE", "NOTICE.md"):
+        (OUT_DIR / notice).write_bytes((ROOT / notice).read_bytes())
     print(f"{out} ({len(patch):,} bytes), self-check passed; {README} copied")
     print(hashes_txt.read_text(encoding="utf-8"))
 

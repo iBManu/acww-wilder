@@ -79,7 +79,7 @@
 #define VRAM_PLTT_RESERVE           0x400
 #define MIN_ARENA_SIZE              0x1000
 #define MAX_ARENA_SIZE              0x8000
-#define HEAP_MIN_FREE               0xC000   /* largest free block needed before loading a model */
+#define HEAP_MIN_FREE               0x5000   /* largest free block needed before loading a model */
 #define ARENA_DELAY_FRAMES          30       /* frames after the first draw before VRAM is claimed */
 #define RETRY_DELAY_FRAMES          20       /* frames to wait after a load was refused */
 #define CACHE_MAGIC                 0x46545243 /* 'FTRC' */

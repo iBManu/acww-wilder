@@ -87,7 +87,7 @@ static u32 phone_player(u8 **rec_out) {
 }
 
 /* what: 0 lighter, 1 darker, 2 next shoe colour, 3 next sock colour */
-static void look_change(int what) {
+void look_change(int what) {
     u8 *rec;
     u32 actor = phone_player(&rec);
     int i = record_index(rec);
@@ -96,8 +96,8 @@ static void look_change(int what) {
         return;
     }
     tone = (rec[PREC_HAIR_TAN] >> 3) & 7;
-    if (what <= 1) {
-        tone += what == 0 ? -1 : 1;
+    if (what <= 1 || what == 4) {
+        tone = what == 4 ? 0 : tone + (what == 0 ? -1 : 1);
         if (tone < 0) {
             tone = 0;
         }
@@ -112,7 +112,7 @@ static void look_change(int what) {
     if (actor != 0) {
         /* Head: rebuild with its current parts (copies the skin palette); body: palettes + VBlank upload */
         u16 hat = *(u16 *)(actor + ACTOR_HEAD_HAT);
-        if (what <= 1) {
+        if (what <= 1 || what == 4) {
             FN_PLAYER_HEAD_REQUEST(actor, &hat, *(u8 *)(actor + ACTOR_HEAD_HAT + 2),
                                    *(u8 *)(actor + ACTOR_HEAD_HAT + 3), *(u8 *)(actor + ACTOR_HEAD_HAT + 4));
         }

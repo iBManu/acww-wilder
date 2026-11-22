@@ -1,3 +1,5 @@
+> **Wilder World releases:** follow [Local builds and manual releases](CI_RELEASES.md). The notes below describe the upstream AC:WW+ process and regional base builds; they do not establish USA support or test coverage for Wilder World.
+
 # Making a release
 
 Releases are BPS patches against the clean EU ROM. The ROM itself is never distributed.

@@ -1,0 +1,27 @@
+key,ENG,FRN,GER,ITA,SPN
+all,All,Tout,Alle,Tutto,Todo
+furniture,Furniture,Meubles,Moebel,Mobili,Muebles
+clothes,Clothes,Vetements,Kleidung,Vestiti,Ropa
+headwear,Hats,Chapeaux,Huete,Cappelli,Sombreros
+accessories,Accessories,Accessoires,Accessoires,Accessori,Accesorios
+floors,Floors,Sols,Boeden,Pavimenti,Suelos
+walls,Walls,Murs,Waende,Pareti,Paredes
+tools,Tools,Outils,Werkzeuge,Attrezzi,Herramientas
+plants,Fruit and plants,Fruits et plantes,Obst und Pflanzen,Frutta e piante,Frutas y plantas
+fish,Fish,Poissons,Fische,Pesci,Peces
+bugs,Bugs,Insectes,Insekten,Insetti,Insectos
+fossils,Fossils,Fossiles,Fossilien,Fossili,Fosiles
+other,Other,Divers,Sonstiges,Altro,Otros
+storage_help,X Filter  SELECT+L/R Pages,X Filtre SELECT+L/R Pages,X Filter SELECT+L/R Seiten,X Filtro SELECT+L/R Pagine,X Filtro SELECT+L/R Paginas
+wardrobe_help,A Try on  START Save  B Cancel,A Essayer START OK B Annuler,A Anprobe START OK B Abbruch,A Prova START Salva B Annulla,A Probar START Guardar B Cancelar
+wardrobe,Wardrobe,Garde-robe,Kleiderschrank,Guardaroba,Vestidor
+save,Save look,Enregistrer,Anziehen,Salva look,Guardar look
+look_help,SELECT Skin L/R Shoes Y Socks,SELECT Peau L/R Souliers Y Bas,SELECT Haut L/R Schuhe Y Socken,SELECT Pelle L/R Scarpe Y Calze,SELECT Piel L/R Zapatos Y Calcetines
+full,Storage full,Stockage plein,Lager voll,Deposito pieno,Trastero lleno
+remove_hat,Take off hat,Retirer chapeau,Hut absetzen,Togli cappello,Quitar sombrero
+remove_accessory,Take off accessory,Retirer accessoire,Accessoire ablegen,Togli accessorio,Quitar accesorio
+withdraw,Send to pockets,Vers les poches,In die Taschen,Metti in tasca,Mandar al inventario
+cancel,B Cancel,B Annuler,B Abbrechen,B Annulla,B Cancelar
+skin,Skin,Peau,Haut,Pelle,Piel
+shoes,Shoes,Souliers,Schuhe,Scarpe,Zapatos
+socks,Socks,Chaussettes,Socken,Calze,Calcetines

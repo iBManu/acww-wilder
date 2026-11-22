@@ -1,3 +1,5 @@
+> **EU update:** the expanded European build uses the multiple-item Blathers tray (Y/drag, Confirm/Start), replacing the older X-marking flow described below. USA retains the original regional implementation. See [the current guide](../GUIA_SISTEMAS.md).
+
 # QOL pack: Bell bags, fruit stacks, Blathers, Nook's one-player sales
 
 Status: **done on EU, US rev 0 and US rev 1** (headless tests pass on all three; not hardware-tested). Code: `src/heap/bells_pickup.c`,

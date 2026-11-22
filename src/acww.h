@@ -14,6 +14,8 @@ typedef signed short       s16;
 typedef signed int         s32;
 
 /* Items */
+#define ITEM_BRUSH                  0x1596
+#define ITEM_WORKS_GYROID           0x1597
 #define ITEM_EMPTY                  0xFFF1
 
 /* Player */

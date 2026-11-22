@@ -66,7 +66,12 @@ static u32 vram_largest_free(void) {
  * palette block shared by all slots. Done once per scene, after the scene finished loading. */
 void hx_claim_vram(OutdoorFtrCache *c) {
     u32 keys[5];
+    u32 reserve = VRAM_TEX_RESERVE;
     int i;
+#ifdef ACWW_EU_FEATURES
+    extern int public_camp_needs_vram(void);
+    reserve += 0x1800 * public_camp_needs_vram();
+#endif
     c->vram_claimed = 1;
     if (*VRAM_PAL_END_ADDR - *VRAM_PAL_CUR_ADDR < MAX_FTR_SLOTS * PLTT_SLOT_SIZE + VRAM_PLTT_RESERVE) {
         return;
@@ -80,10 +85,10 @@ void hx_claim_vram(OutdoorFtrCache *c) {
     for (i = 0; i < NUM_ARENAS; i++) {
         u32 f = vram_largest_free();
         u32 sz;
-        if (f < MIN_ARENA_SIZE + VRAM_TEX_RESERVE) {
+        if (f < MIN_ARENA_SIZE + reserve) {
             break;
         }
-        sz = (f - VRAM_TEX_RESERVE) & ~(TEX_ALIGN - 1);
+        sz = (f - reserve) & ~(TEX_ALIGN - 1);
         if (sz > MAX_ARENA_SIZE) {
             sz = MAX_ARENA_SIZE;
         }
@@ -426,4 +431,3 @@ int hx_load_model(OutdoorFtrCache *c, u16 model_id, u32 root_heap, u32 dist) {
     slot->last_frame_seq = 0;
     return idx;
 }
-

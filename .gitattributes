@@ -1,0 +1,2 @@
+# Permit existing Windows line endings when checking whitespace.
+* whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol

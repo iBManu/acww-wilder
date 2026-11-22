@@ -335,7 +335,7 @@ static void lamp_set_shade(u8 *mdl, int off) {
 
 static int draw_outdoor_furniture(u32 ctx, const u16 *item_ptr, const u32 *mtx_src) {
     u32 root_heap = *ROOT_HEAP_PTR_ADDR;
-    u16 item = *item_ptr;
+    u16 item = *item_ptr == ITEM_WORKS_GYROID ? 0x4688 : *item_ptr;
     OutdoorFtrCache *cache;
     u16 model_id;
     u32 facing;
@@ -420,7 +420,7 @@ static int draw_outdoor_furniture(u32 ctx, const u16 *item_ptr, const u32 *mtx_s
         mtx_dst[i] = mtx_src[i];
     }
     /* 2x2 pieces sit on the corner shared by their four squares (+half a square in x and z) */
-    footprint_init(fp, item_ptr);
+    footprint_init(fp, &item);
     if (fp[0] == 2) {
         for (i = 0; i < 3; i++) {
             mtx_dst[9 + i] += mtx_dst[0 + i] + mtx_dst[6 + i]; /* 0x1000 * basis (fx32 1.0) */
@@ -456,7 +456,7 @@ void hook_ov003_draw_item(u8 *r7_frame) {
     u32 *mdl_obj;
     int i;
 
-    if (is_furniture_item(*item_ptr)) {
+    if (*item_ptr == ITEM_WORKS_GYROID || is_furniture_item(*item_ptr)) {
         /* The square's grid cell, looked up from the loop's position (r7 + 0x9C) like the loop itself does:
          * the pointer at r7 + 0x90 reads the right item but is not reliably that cell's address (seen +1 and
          * +10 bytes off), and the leaf, lamp and coverage lists are keyed by cell. */
@@ -468,10 +468,11 @@ void hook_ov003_draw_item(u8 *r7_frame) {
             goto icon;
         }
         cover_frame(ctx);
-        if (leaf_has(cell)) {
+        if (*cell != ITEM_WORKS_GYROID && leaf_has(cell)) {
             goto icon;
         }
-        cover_add(cell);
+        if (*cell != ITEM_WORKS_GYROID)
+            cover_add(cell);
         if (draw_outdoor_furniture(ctx, cell, mtx_src)) {
             return;
         }
@@ -533,7 +534,9 @@ int hook_ov003_item_shape(u32 unused, int *radius, int *height, u32 *kind, int u
     }
     item = *item_ptr;
     g_ftr_dbg[0]++;
-    if (is_furniture_item(item) && !leaf_has(item_ptr)) {
+    if (item == ITEM_WORKS_GYROID) {
+        shape = s_furniture_shape;
+    } else if (is_furniture_item(item) && !leaf_has(item_ptr)) {
         g_ftr_dbg[1]++;
         ensure_markers(item_ptr, ux, uz);
         shape = s_furniture_shape;

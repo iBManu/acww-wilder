@@ -1,3 +1,5 @@
+> **Regional scope:** this package contains the USA base QoL implementation. New EU storage, wardrobe, 32-design, brush/barrier, attic, calendar and public-works systems are not ported here. Older test claims below refer to the original base version.
+
 # AC:WW+ (alpha, US version, rev 1)
 
 A quality-of-life hack for **Animal Crossing: Wild World (USA), revision 1** that keeps the game's feel. This is an

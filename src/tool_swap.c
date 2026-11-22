@@ -77,7 +77,7 @@ static int equip_from_slot(u8 *rec, int k) {
         return 0;
     }
     s_field_equip = 1;
-    pockets[k] = old;
+    pockets[k] = old == ITEM_BRUSH ? ITEM_EMPTY : old;
     slot_flags_clear(rec, k);
     return 1;
 }
@@ -116,6 +116,14 @@ static void do_swap(u16 key) {
     }
 
     /* L: put away */
+    if (*hand == ITEM_BRUSH) {
+        u16 none = ITEM_EMPTY;
+        if (FN_PLAYER_EQUIP_ITEM(&none)) {
+            s_field_equip = 1;
+            s_put_slot = -1;
+        }
+        return;
+    }
     if (*hand != ITEM_EMPTY) {
         for (i = 0; i < POCKET_SLOTS; i++) {
             if (pockets[i] == ITEM_EMPTY) {
