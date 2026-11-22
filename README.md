@@ -186,7 +186,6 @@ See the [complete gallery](docs/SHOWCASE.md) for all screenshots and both gamepl
 This is an experimental build, not a stable release. Keep save backups.
 
 - Mixed walls, fences and railings in the same area can cause frame-rate drops.
-- An intermittent crash when entering the house from outdoors has been reported and remains under investigation. Its cause has not been established.
 - The Able Sisters design-page correction passes code-level tests; a complete in-game retest of that selector is still pending.
 - Compatibility with every console and loader has not been established. Wilder World uses an expanded save format; follow the conversion instructions below.
 
@@ -206,13 +205,15 @@ These are planned experiences, not features available in the current release:
 
 ## Playing and saves
 
+Download the latest patch from **[GitHub Releases](https://github.com/iBManu/acww-wilder/releases)**.
+
 Releases contain **BPS patches, not ROMs**. Apply the matching patch to your own clean dump with a BPS-compatible patcher. Do not apply it to an already patched ROM.
 
 Use your own clean **European ADMP** dump, CRC32 **`C677970C`**. USA dumps are not supported by Wilder World.
 
 ### Apply the BPS in your browser
 
-1. Download the **`.bps` patch** from this repository's Releases page. Extract it first if it is inside a ZIP archive.
+1. Download the **`.bps` patch** from this repository's [Releases page](https://github.com/iBManu/acww-wilder/releases). Extract it first if it is inside a ZIP archive.
 2. Open **[Rom Patcher JS](https://www.marcrobledo.com/RomPatcher.js/)** in your browser. You do not need to compile the mod or install a patching program.
 3. Under **ROM file**, select your own clean European **Animal Crossing: Wild World `.nds`** dump (ADMP). Check that the displayed **CRC32 is `C677970C`**.
 4. Under **Patch file**, select the Wilder World **`.bps`** you downloaded.
