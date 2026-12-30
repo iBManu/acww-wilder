@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Wilder World · Patcher</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+<header>
+<div class="brand">
+<svg width="26" height="28" viewBox="0 0 13 14" fill="currentColor" aria-hidden="true"><path d="M5 0h3v2h2v2h1v2h1v4H9v1H7v2h2v1H4v-1h2v-2H3v-1H1V6h1V4h1V2h2Z"/></svg>
+Wilder World <small>v1.1.0</small></div>
+<div class="lang"><button lang="en" id="en">EN</button><button lang="es" id="es">ES</button></div></header>
+<nav>
+<button id="rom" data-i="rom"></button>
+<button id="save" data-i="save"></button>
+</nav>
+<section>
+<h1 id="title"></h1>
+<p id="intro"></p>
+<div id="zone">
+<input type="file" id="file" hidden>
+<svg class="upload" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21V4m-6 6 6-6 6 6M4 20v6q0 2 2 2h20q2 0 2-2v-6"/></svg>
+<div role="status" aria-live="polite"><strong id="status"></strong><small id="detail"></small></div>
+<progress aria-labelledby="status" max="1" hidden></progress>
+<button id="choose"></button>
+<button id="patch" data-i="patch" hidden></button>
+<a id="download" hidden></a>
+<button id="reset" hidden data-i="reset"></button>
+</div>
+<p class="hint" id="hint"></p>
+</section>
+<footer><span><svg viewBox="0 0 24 24"><path d="M5 10h14v11H5zM8 10V7a4 4 0 0 1 8 0v3M12 14v3"/></svg><span data-i="local"></span></span></footer>
+</main>
+<script src="engine.js"></script>
+<script src="eu.js"></script>
+<script src="us1.js"></script>
+<script src="app.js"></script>
+</body></html>

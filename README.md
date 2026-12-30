@@ -20,7 +20,7 @@ Alongside the original mod's **outdoor 3D furniture, transparent designs, L/R to
 
 > **Status: alpha.** Back up your save. Emulator testing does not establish full compatibility with every console and loader.
 
-[Features](#features) Â· [How to play](#playing-and-saves) Â· [Known limitations](#known-limitations) Â· [Work in progress](#work-in-progress) Â· [Building](#building-and-releases) Â· [Licence](#legal-and-licence)
+**[Open the web patcher](https://ibmanu.github.io/acww-wilder/patcher/)** · [Features](#features) Â· [How to play](#playing-and-saves) Â· [Known limitations](#known-limitations) Â· [Work in progress](#work-in-progress) Â· [Building](#building-and-releases) Â· [Licence](#legal-and-licence)
 
 ---
 
@@ -249,26 +249,25 @@ These are planned experiences, not features available in the current release:
 
 ## Playing and saves
 
-Download the latest patch from **[GitHub Releases](https://github.com/iBManu/acww-wilder/releases)**.
+### Patch your game
 
-Releases contain **BPS patches, not ROMs**. Apply the matching patch to your own clean dump with a BPS-compatible patcher. Do not apply it to an already patched ROM.
+**[Open the Wilder World patcher](https://ibmanu.github.io/acww-wilder/patcher/)** · [Releases and offline downloads](https://github.com/iBManu/acww-wilder/releases)
 
-Use your own clean **European ADMP** dump, CRC32 **`C677970C`**, or **USA Rev 1 ADME** dump, CRC32 **`7E62F586`**. Select the patch for that exact version. The original USA revision (`F24508AA`) cannot use the Rev 1 patch.
+The patcher runs in your browser. Your ROM and save stay on your device. **Back up your save before updating.**
 
-### Apply the BPS in your browser
+1. On the **Game** tab, click **Choose ROM** or drop in your own clean Animal Crossing: Wild World `.nds`. Always start from the original game, even when updating Wilder World.
+2. Check the detected region and filename, then click **Patch ROM**.
+3. When verification finishes, click **Download patched ROM**. Keep the original file for future updates.
 
-1. Download the **`.bps` patch** from this repository's [Releases page](https://github.com/iBManu/acww-wilder/releases). Extract it first if it is inside a ZIP archive.
-2. Open **[Rom Patcher JS](https://www.marcrobledo.com/RomPatcher.js/)** in your browser. You do not need to compile the mod or install a patching program.
-3. Under **ROM file**, select your own clean **Animal Crossing: Wild World `.nds`** dump. Check its **CRC32**: `C677970C` for EUR, or `7E62F586` for USA Rev 1.
-4. Under **Patch file**, select the Wilder World **`.bps`** you downloaded.
-5. Click **Apply patch** and save the resulting patched **`.nds`** file. Keep your original dump unchanged.
-6. Open the patched `.nds` in your emulator, or copy it to your compatible flashcart / TWiLight Menu++ / NDS Forwarder setup. Follow the save instructions below before reusing an existing town.
+Supported games are Europe (ADMP, CRC32 `C677970C`) and USA Rev 1 (ADME, `7E62F586`, alpha). The original USA revision (`F24508AA`) is unsupported.
 
-If the patcher reports that the ROM does not match, check its region, revision and CRC32. A patch for another region/revision, a trimmed or modified dump, or an already patched ROM will not match. To update Wilder World, apply the new BPS to your **clean original dump**, not to the previous patched `.nds`.
+For offline use, download the **Wilder-World-Patcher** ZIP from the release you want, extract it and open the HTML file in a current browser. The online patcher follows the latest deployment.
 
 ### Set up your save
 
-Both versions use a **512 KiB save**. Back up your save before updating. If you already have a 512 KiB Wilder World raw save, keep it with the same region. For an original 256 KiB raw save, make an expanded copy first.
+Both regions use **512 KiB** saves. If you already have an expanded save for the same region, keep using it. To expand a 256 KiB save, open **Save file → Choose save**, select your Wild World `.sav` or standard DeSmuME `.dsv`, then click **Download save copy**. This works without loading a ROM. Expansion cannot restore missing data.
+
+For a command-line alternative, run the following from the project root.
 
 ```sh
 python tools/expand_home_save.py original.sav expanded.sav
@@ -286,10 +285,9 @@ Windows, Python 3.12, `dsd`, a licensed Metrowerks DS compiler and your own clea
 
 ```sh
 python tools/build_rom.py --release --region eu
-python tools/make_patch.py v1.1.0 --region eu
 ```
 
-Build the ROM and generate the BPS locally. See the [local build and manual release instructions](docs/CI_RELEASES.md) for packaging and publishing a release.
+See the [local build and manual release instructions](docs/CI_RELEASES.md) to build both regions and package the offline patcher.
 
 ---
 
@@ -305,7 +303,7 @@ Original AC:WW+ code and research: [Miguel Iranzo and upstream contributors](htt
 
 ## Legal and licence
 
-Animal Crossing: Wilder World is an unofficial fan project, not affiliated with or endorsed by Nintendo. You need your own legally obtained copy of the supported game. Releases provide **BPS patches, not ROMs**.
+Animal Crossing: Wilder World is an unofficial fan project, not affiliated with or endorsed by Nintendo. You need your own legally obtained copy of the supported game. The patcher builds the game locally from your own copy.
 
 The project's original code, tools and documentation contributions are available under the **[MIT License](LICENSE)**, retaining the upstream AC:WW+ copyright notice. Nintendo's game content, trademarks and other third-party material are not covered by that licence. Gameplay screenshots and GIFs contain game content and do not relicense it.
 

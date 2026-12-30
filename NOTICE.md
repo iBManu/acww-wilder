@@ -14,7 +14,7 @@ The MIT licence grants rights only to material that its copyright holders are en
 
 ## Patches and local game files
 
-Public releases distribute BPS patches, player instructions and supporting metadata, not complete ROM images. You must supply your own legally obtained copy of the European game or USA Rev 1. ROM dumps, extracted game data and proprietary compiler binaries or licence files are local build inputs and must not be included in repository commits or release uploads.
+The v1.1.0 browser patcher distributes code and regional build data. It creates the game locally from the player's copy. You must supply your own legally obtained copy of the European game or USA Rev 1. ROM dumps, extracted game data and proprietary compiler binaries or licence files are local build inputs and must not be included in repository commits or release uploads.
 
 A patch is not a licence to the underlying game. Its format, free availability and requirement for an original copy do not by themselves establish permission from Nintendo or guarantee legality in every jurisdiction.
 

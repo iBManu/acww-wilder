@@ -1,6 +1,6 @@
 # Animal Crossing: Wilder World — Local builds and manual releases
 
-Build the ROM and BPS on your own computer, then upload the patch manually to GitHub Releases. There are no GitHub Actions workflows and no runner is required. Tags do not trigger builds or publication.
+Build the games and the standalone HTML on your own computer. There are no GitHub Actions workflows and no runner is required. Tags do not trigger builds or publication.
 
 ## Local prerequisites
 
@@ -15,28 +15,11 @@ Use Windows, Python 3.12 with Pillow, `dsd.exe`, a licensed Metrowerks DS compil
 
 Alternatively, configure the untracked `tools/acww_config.local.json`. The compiler expects `Path(mwccarm).parents[2] / 'license.dat'`. Do not set `ACWW_NO_FILES=1` for a release build.
 
-## Build and generate the patch
-
-Run from the repository root, replacing the example version with your release version:
+## European build
 
 ```sh
 python tools/build_rom.py --release --region eu
-python tools/make_patch.py v0.2.0 --region eu
 ```
-
-The local ROM is `build/acww_plus_release.nds`. The patch is `build/release/acww_plus_v0.2.0.bps`; that directory also contains `hashes.txt` and player instructions. Internal filenames retain the inherited build naming.
-
-Patch generation reapplies the BPS and checks that it reconstructs the built ROM byte-for-byte. This does not replace gameplay and save/reload checks.
-
-## Publish manually
-
-1. Test the build and preserve a backup of your save.
-2. Open the repository's **Releases**, choose **Draft a new release**, and select or create the intended version tag.
-3. Title the release **Animal Crossing: Wilder World v0.2.0**, or your chosen version.
-4. Attach the BPS for this version, its `hashes.txt`, player instructions, `LICENSE` and `NOTICE.md`. Include `tools/expand_home_save.py` when distributing the expanded-save build.
-5. Review the compatibility and save instructions, then publish the release.
-
-Attach only the files for the intended version: `build/release/` can also contain older patches. Do not upload the ROM, extracted game resources, compiler or licence.
 
 ## USA Rev 1 alpha
 
@@ -53,16 +36,26 @@ Pillow, Unicorn and Capstone. Then run:
 python tools/port_runtime_map.py us1 --output build/runtime-map-us1.json
 python tools/build_region_port.py --region us1 --map build/runtime-map-us1.json --experimental
 python tools/validate_usa_port.py
-python tools/package_usa_port.py --version alpha-2026-11-26 --output ../release-usa-rev1
 ```
 
-The local ROM stays in `build/us1-port/wilder-world-us1-experimental.nds`.
-The packager requires all automated regressions to pass for that exact ROM,
-verifies that the BPS reconstructs it byte for byte, and creates a ZIP beside
-the chosen output folder. The folder/ZIP contain the BPS, hashes, validation
-report, instructions, save converter, MIT licence and legal notice; no ROM or
-save is included. Upload the ZIP manually after reviewing the alpha testing
-limitations in its instructions. The original USA revision is not covered.
+## Generate the offline patcher
 
-Both expanded regions require 512 KiB saves. Expansion does not convert saves
-between regions. See the main README for player setup.
+Use Node.js 24 and Python 3.12 from the repository root. Replace the two clean input paths below with your own paths. Check the version in `docs/patcher/index.html` before bundling.
+
+```sh
+node tools/web_recipe.cjs "path/to/clean-eu.nds" build/acww_plus_release.nds eu
+node tools/web_recipe.cjs "path/to/clean-us1.nds" build/us1-port/wilder-world-us1-experimental.nds us1
+node tools/test_web_patcher.cjs "path/to/clean-eu.nds" "path/to/clean-us1.nds"
+python tools/bundle_patcher.py ../Wilder-World-Patcher-v1.1.0.html
+```
+
+The developer tool compares each local build against its matching input. It decodes compressed resources before looking for reusable bytes, records references to the player's data and rebuilds the compression layout in the browser. The generated eu.js and us1.js contain a compressed list of instructions and changes for each region. They are required by the static site. The builder checks the two town hall models, scans literal runs for 16-byte matches to the input and decoded resources, then reconstructs and compares the complete output before writing each recipe. This scan does not establish licensing rights or detect all possible transformed content.
+
+## Publish manually
+
+1. Test the standalone HTML offline with both games, check the downloaded hashes and test a backup save. Confirm the ROMs also work in game.
+2. Review and commit the source and both generated recipes together. Keep local ROMs, saves, extracted resources, compilers and old BPS files out of Git and Releases.
+3. Zip only the generated HTML and attach the ZIP to the intended release tag after review. The file embeds the licence and notice. No service, database, dependency installation or network connection is needed by players.
+4. In **Settings → Pages**, choose **Deploy from a branch**, select **main** and **/docs**, then click **Save**. With GitHub Pages configured to serve `main /docs`, the patcher lives at `/acww-wilder/patcher/`. The rest of docs would also be public. The hosted page downloads its static files before selection. No ROM or save data is sent to a server.
+
+Legacy BPS generation and package scripts are for local testing only. Do not attach their builds to this release.
