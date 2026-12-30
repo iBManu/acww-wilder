@@ -54,15 +54,37 @@ static int dp_card_read(void *unused, void *data, u32 offset, u32 size) {
 }
 
 static int dp_card_write(void *unused, const void *data, u32 offset, u32 size) {
+    /* A driver can acknowledge a write without persisting it. Verify the
+     * payload before publishing its index, then verify the index itself. */
+    u32 check[DP_DESIGN_BYTES/4];
+    unsigned i;
     (void)unused;
-    return DP_WRITE(DP_CARD,DP_FIRST+offset,data,size);
+    if (size>sizeof(check) || DP_WRITE(DP_CARD,DP_FIRST+offset,data,size) ||
+        DP_READ(DP_CARD,check,size,DP_FIRST+offset)) return 1;
+    for (i=0;i<size;i++) if (((u8 *)check)[i]!=((const u8 *)data)[i]) return 1;
+    return 0;
 }
 
 static int dp_open_local(DpArchive *archive) {
     DpStorage io = {0, DP_LAST-DP_FIRST, dp_card_read, dp_card_write};
     void *session = *(void **)0x020CC0C8;
-    return session && !DP_LINKED(session) && *(const u32 *)DP_CARD >= 0x40000 &&
-           dp_open(archive,&io,dp_hash(DP_TOWN+2,14,2166136261u)) == DP_OK;
+    u32 town=dp_hash(DP_TOWN+2,10,2166136261u);
+    int i, newest=-1;
+    if (!session || DP_LINKED(session) || *(const u32 *)DP_CARD < 0x40000 ||
+        dp_open(archive,&io,town)!=DP_OK) return 0;
+    if (archive->active>=0) return 1;
+    /* Retain the old record checksum seed until the next town save. */
+    for (i=0;i<2;i++) if (archive->valid[i] && (newest<0 ||
+        dp_newer(archive->copy[i].serial,archive->copy[newest].serial))) newest=i;
+    if (newest>=0) {
+        u32 seed=archive->copy[newest].town;
+        if (seed==dp_hash(DP_TOWN+12,4,town) || seed==af_stock_seed(town) ||
+            (s_af_loaded && s_af_identity==town && seed==s_af_legacy)) {
+            archive->town=seed;
+            archive->active=newest;
+        }
+    }
+    return 1;
 }
 
 static void dp_menu_dispose(void) {
@@ -117,6 +139,11 @@ void hook_dp_menu_start(u8 *menu) {
 
 static int dp_archived_read(unsigned index, void *out) {
     return dp_read(&s_dp_menu->archive,DP_BANK_OWNER,s_dp_menu->page,index,out);
+}
+
+int dp_can_equip(unsigned design) {
+    return s_dp_menu && s_dp_menu->page == design/8 &&
+           dp_archived_read(design&7,s_dp_menu->scratch)==DP_OK;
 }
 
 /* This item ID lives only in the player's backdrop field. The archive
@@ -387,6 +414,37 @@ int hook_dp_shop_screen(const char *path, void *heap, unsigned layer) {
     return result;
 }
 
+/* Migrate just the inactive index. A dropped write leaves the old index
+ * and every drawing intact. Never re-sign a drawing that failed validation.
+ * The selector is closed during native town saves, so reuse its workspace. */
+static int dp_before_save(void) {
+    DpArchive *a=&s_shop_archive;
+    DpIndex *next;
+    unsigned i, owner, local;
+    int dest;
+    if (!s_af_loaded || s_af_identity!=af_identity() ||
+        !*(void **)0x020CC0C8 ||
+        *(const u32 *)DP_CARD<0x40000 || DP_LINKED(*(void **)0x020CC0C8)) return 1;
+    s_shop_cache=0xff;
+    if (!dp_open_local(a))
+        return s_af_legacy==dp_hash(DP_TOWN+12,4,s_af_identity);
+    if (a->active<0 || a->town==s_af_identity) return 1;
+    dest=a->active^1;
+    next=&a->copy[dest];
+    *next=a->copy[a->active];
+    for (i=0;i<DP_EXTRA;i++) if (next->record[i]) {
+        local=i;
+        for (owner=0;local>=24;owner++) local-=24;
+        if (dp_read(a,owner,1+(local>>3),local&7,s_shop_image)!=DP_OK)
+            return s_af_legacy==dp_hash(DP_TOWN+12,4,s_af_identity);
+        next->fingerprint[i]=dp_hash(s_shop_image,DP_DESIGN_BYTES,s_af_identity^i);
+    }
+    next->town=s_af_identity;
+    next->serial++;
+    next->checksum=dp_checksum(next);
+    return !dp_card_write(0,next,dest*DP_HEADER_BYTES,DP_HEADER_BYTES);
+}
+
 static u8 *dp_shop_image(unsigned page, unsigned slot) {
     unsigned i;
     if (s_shop_cache != page*8+slot) {
@@ -483,6 +541,38 @@ void hook_dp_shop_select(unsigned slot) {
 void hook_dp_shop_select_native(unsigned slot) {
     s_shop_slot = s_shop_name_slot = 0;
     DP_FN(0x0206F054, void (*)(unsigned))(slot);
+}
+
+/* The gate uses the same selector as the tailor, but resolves only a
+ * three-bit native index. Never write the archived drawing into that index. */
+static int dp_flag(unsigned index, int swap) {
+    unsigned slot = s_shop_slot;
+    u8 *flag;
+    s_shop_slot = 0;
+    if (!slot)
+        return DP_FN(swap ? 0x02070E90 : 0x02071174,
+                     int (*)(int,unsigned,int,int,int))(9,index,5,0,1);
+    s_shop_cache = 0xff;
+    flag = DP_FN(0x020709EC,u8 *(*)(int,int))(5,0);
+    if (!flag || !dp_open_local(&s_shop_archive) ||
+        dp_read(&s_shop_archive,DP_BANK_OWNER,slot>>3,slot&7,s_shop_image)!=DP_OK ||
+        (swap && dp_write(&s_shop_archive,DP_BANK_OWNER,slot>>3,slot&7,flag)!=DP_OK)) {
+        DP_SOUND(0x73);
+        return 0;
+    }
+    if (swap) dp_refresh_extra(slot-8,flag);
+    DP_NATIVE_COPY(flag,s_shop_image);
+    return 1;
+}
+
+int hook_dp_flag_copy(int kind, unsigned index) {
+    (void)kind;
+    return dp_flag(index,0);
+}
+
+int hook_dp_flag_swap(int kind, unsigned index) {
+    (void)kind;
+    return dp_flag(index,1);
 }
 
 u8 *hook_dp_editor_pattern(u8 *live, unsigned slot) {

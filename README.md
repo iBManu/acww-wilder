@@ -11,17 +11,32 @@ Alongside the original mod's **outdoor 3D furniture, transparent designs, L/R to
 - **Home storage that grows from 100 to 2,000 entries per resident**, plus a wardrobe for previewing and applying complete outfits.
 - **Attic decoration** with furniture, flooring and wallpaper, and phone options to restore its original surfaces.
 - **Public-works bridges**, with site selection, previews, gradual funding and demolition.
-- A **monthly calendar** for resident birthdays and seasonal dates, and a native-fruit choice during the taxi introduction.
+- **Outdoor furniture interactions** and an **eight-slot tool wheel** for quick tool changes.
+- A **daily glowing spot** where you can dig up 1,000 Bells and plant a money tree.
+- **Four town ordinances** to protect flowers, extend shop hours, keep neighbours from moving away or close the Reset Center.
+- A **monthly calendar** for birthdays and seasonal dates, plus a choice of native fruit during the taxi ride.
 
-> **European version only — ADMP.** The USA version is not supported.
+> **European ADMP and USA Rev 1 ADME builds.** USA Rev 1 is an alpha port with the expanded feature set. The original USA revision is not supported.
 
 > **Status: alpha.** Back up your save. Emulator testing does not establish full compatibility with every console and loader.
 
-[Features](#features) · [How to play](#playing-and-saves) · [Known limitations](#known-limitations) · [Work in progress](#work-in-progress) · [Building](#building-and-releases) · [Licence](#legal-and-licence)
+[Features](#features) Â· [How to play](#playing-and-saves) Â· [Known limitations](#known-limitations) Â· [Work in progress](#work-in-progress) Â· [Building](#building-and-releases) Â· [Licence](#legal-and-licence)
 
 ---
 
 ## Features
+
+### Place and use outdoor furniture
+
+Choose **Place** on a piece of furniture in your pockets. Leave enough clear ground for the whole piece. These controls also work with furniture already placed in your own town.
+
+With empty hands, face the furniture and hold **A**. Press towards it to push, away to pull or sideways to rotate. Make sure the new position is clear.
+
+Tap **A** to sit on a chair, bench, sofa or **tree stump**, or to switch a supported lamp on or off. Outdoor interactions are for offline play in your own town. Beds and wardrobes still need to be indoors.
+
+### Tool wheel
+
+Tap **R** to cycle tools, or hold **R** while standing still to open the eight-slot wheel. Keep holding **R**, move the cursor with the **D-pad** and press **A**, or tap a slot. Use **L** for the next page. Select an empty slot to put your tool away. Release **R** without confirming or press **B** to cancel.
 
 ### Paint custom paths
 
@@ -44,6 +59,22 @@ The town supports **512 segments in total**. At the limit, new placements are re
 | Build with your own designs |
 |:---:|
 | ![Placing custom-design barriers with the hammer](docs/images/showcase/custom-design-hammer.gif) |
+
+---
+
+### Dig up the daily glowing spot
+
+Once per town day, a golden sparkle appears on a clear grass tile. Dig there with **any shovel** to receive **1,000 Bells**. The hole keeps its golden glow: bury a Bell bag in that hole to plant a money tree. Filling the hole or burying another item uses up that day's planting opportunity.
+
+| Amount buried | Bells in each of the tree's three bags |
+|---|---|
+| 100â€“1,000 | Always 1,000 |
+| 2,000â€“9,000 | 70%: 1,000; 30%: the amount buried |
+| 10,000â€“99,000 | 70%: 10,000; 30%: the amount buried |
+
+The reward is decided when planting succeeds and is saved with the tree. Reloading does not reroll it. The tree uses Wild World's normal growth and spacing rules and produces one harvest. Ordinary money-tree planting elsewhere keeps its original behaviour. The daily opportunity is shared by the town's residents and resets at **6 a.m.**; turning the clock backwards does not create extra spots.
+
+[Implementation and save details](docs/features/glowing-spot.md)
 
 ---
 
@@ -74,7 +105,7 @@ Storage grows with house upgrades from **100 to 2,000 entries per resident**. A 
 
 The wardrobe is an **outfit-building system**: try several clothes and accessories together, see the complete look on your character, and apply the outfit in one confirmation. Wardrobes and other former storage furniture now open this dressing interface rather than the old item-storage menu.
 
-Open a wardrobe at home to browse clothes from your pockets and home storage, plus skin-tone, shoe and sock colours. Your character appears in an empty preview studio so the room's furniture does not obscure the outfit. Draft selections stay on while you change categories: choosing shoes or a skin tone does not undo the shirt you were trying.
+Open a wardrobe at home to try on a complete outfit. Mix what you're wearing with clothes from your pockets and home storage, then adjust your skin tone, shoes and socks. The preview keeps your choices as you switch categories.
 
 Use the **shopping-cart button** to confirm the complete outfit. The system equips your choices and transfers displaced clothes to storage as needed. **Quit** discards changes made since the last confirmation; an outfit you already confirmed stays equipped. Leaving restores the normal house view.
 
@@ -101,7 +132,7 @@ The inventory includes a calendar tab and a home-only storage tab.
 
 ### 32 usable custom designs
 
-Keep **32 designs across four pages of eight**. Use them directly for clothing, hats, umbrellas, paths and supported decoration, without copying a design into the first page. Page arrows and L/R navigate the inventory design bank and the personal-design selector at Able Sisters.
+Keep **32 designs across four pages of eight**. Use any page for clothes, hats, umbrellas, paths, the town flag and decorations. Tap the page arrows, or use **Select + Left/Right** in your inventory and **L/R** at Able Sisters.
 
 The first eight slots belong to each resident; the additional 24 slots are shared by the town. Designs retain their names and can be edited at Able Sisters.
 
@@ -113,7 +144,7 @@ The first eight slots belong to each resident; the additional 24 slots are share
 
 The museum now accepts batches instead of requiring a separate conversation for every object. Give Blathers several fossils to identify in one visit, or submit several exhibits for donation. The selection tray supports dragging items or marking them with **Y**, then confirming with **Start/the confirmation control**.
 
-A single fossil keeps its individual identification dialogue; a batch uses a collection message. Duplicate exhibits and objects already represented in the museum are returned.
+Blathers names a single fossil and comments on larger batches before handing them back. When you donate, he keeps new exhibits and tells you how many duplicates he’s returning.
 
 | Assess several fossils | Donate several exhibits |
 |:---:|:---:|
@@ -146,6 +177,19 @@ The demolition service removes supported public works for free. Bridge demolitio
 | ![Bridge placement preview](docs/images/showcase/bridge-preview.png) | ![Partial payment through the donation keypad](docs/images/showcase/public-works-funding.png) |
 
 ---
+
+### Town ordinances
+
+At the town hall, choose **Other services → Ordinances**. Read what each rule does, check its current status, and enable or disable it. Rules apply to the whole town and can be enabled together, without a fee. Save normally to keep your choices.
+
+| Ordinance | Effect |
+|---|---|
+| **Beautiful town** | Flowers stay watered and do not wilt as days pass, including days spent away. Daily weed batches appear at one quarter of their normal rate. Existing weeds remain. |
+| **Neighbours stay** | Prevents villagers from moving away, including residents already packing. Empty places can still receive new neighbours. |
+| **Close Reset Center** | Reassigns the brothers to tunnel maintenance and mineral prospecting. Resetti no longer visits after quitting without saving while this ordinance is enabled. |
+| **Extended hours** | Nook's shop and Able Sisters open from **7:00 a.m. to 1:00 a.m.** They still close for renovations and retain other native access restrictions. |
+
+Disabling a rule restores the normal behaviour. The clock and the 6:00 a.m. town-day change stay the same. Beautiful town does not remove placement requirements for saplings or protect flowers from being deliberately picked or trampled.
 
 ### Monthly calendar
 
@@ -195,11 +239,11 @@ This is an experimental build, not a stable release. Keep save backups.
 
 These are planned experiences, not features available in the current release:
 
+- **Seasonal crops and Verdina.** Grow vegetables, water them for bigger harvests and buy seeds from a travelling merchant. A greenhouse ordinance would allow year-round planting.
+
 - **Municipal ambassadors and offline town visits.** A program introduced by the mayor, with invitation letters to neighbouring towns. Visit towns to meet villagers, shop and gather fruit without multiplayer. Named destinations would use stable seeds so returning to the same town feels familiar, with a travel history showing previous visits.
 - **Campsite.** A public work that brings occasional visiting villagers to town. Meet them inside their tent and invite them to move in. If the town is full, choose a resident to replace or let the visitor choose randomly.
 - **More fruit varieties.** Additional fruit, including lemon and fig, with matching inventory, tree and ground artwork, and native-fruit choices during town creation.
-- **Town ordinances.** A town-hall service for changing town-wide behaviour, such as adjusting shop opening hours or preventing villagers from moving away.
-- **More outdoor interactions.** Sitting on outdoor furniture and switching outdoor lamps on and off.
 
 ---
 
@@ -209,22 +253,22 @@ Download the latest patch from **[GitHub Releases](https://github.com/iBManu/acw
 
 Releases contain **BPS patches, not ROMs**. Apply the matching patch to your own clean dump with a BPS-compatible patcher. Do not apply it to an already patched ROM.
 
-Use your own clean **European ADMP** dump, CRC32 **`C677970C`**. USA dumps are not supported by Wilder World.
+Use your own clean **European ADMP** dump, CRC32 **`C677970C`**, or **USA Rev 1 ADME** dump, CRC32 **`7E62F586`**. Select the patch for that exact version. The original USA revision (`F24508AA`) cannot use the Rev 1 patch.
 
 ### Apply the BPS in your browser
 
 1. Download the **`.bps` patch** from this repository's [Releases page](https://github.com/iBManu/acww-wilder/releases). Extract it first if it is inside a ZIP archive.
 2. Open **[Rom Patcher JS](https://www.marcrobledo.com/RomPatcher.js/)** in your browser. You do not need to compile the mod or install a patching program.
-3. Under **ROM file**, select your own clean European **Animal Crossing: Wild World `.nds`** dump (ADMP). Check that the displayed **CRC32 is `C677970C`**.
+3. Under **ROM file**, select your own clean **Animal Crossing: Wild World `.nds`** dump. Check its **CRC32**: `C677970C` for EUR, or `7E62F586` for USA Rev 1.
 4. Under **Patch file**, select the Wilder World **`.bps`** you downloaded.
 5. Click **Apply patch** and save the resulting patched **`.nds`** file. Keep your original dump unchanged.
 6. Open the patched `.nds` in your emulator, or copy it to your compatible flashcart / TWiLight Menu++ / NDS Forwarder setup. Follow the save instructions below before reusing an existing town.
 
-If the patcher reports that the ROM does not match, check its CRC32: a USA dump, a trimmed or modified dump, or an already patched ROM will not match the required clean European base. To update Wilder World, apply the new BPS to your **clean original dump**, not to the previous patched `.nds`.
+If the patcher reports that the ROM does not match, check its region, revision and CRC32. A patch for another region/revision, a trimmed or modified dump, or an already patched ROM will not match. To update Wilder World, apply the new BPS to your **clean original dump**, not to the previous patched `.nds`.
 
 ### Set up your save
 
-The expanded **EU build uses a 512 KiB save**. Preserve your original and convert an existing save before using it:
+Both versions use a **512 KiB save**. Back up your save before updating. If you already have a 512 KiB Wilder World raw save, keep it with the same region. For an original 256 KiB raw save, make an expanded copy first.
 
 ```sh
 python tools/expand_home_save.py original.sav expanded.sav
@@ -232,7 +276,7 @@ python tools/expand_home_save.py original.sav expanded.sav
 python tools/expand_home_save.py original.dsv expanded.dsv
 ```
 
-Close the emulator before replacing its save. Use the expanded file under the patched ROM's base name in your loader's save directory. On TWiLight Menu++/NDS Forwarder, ensure the loader uses 512 KiB backup memory. New games use the expanded format. Do not reuse an expanded EU save with an older build or another region. See [storage/save details](docs/TRASTERO_Y_VESTIDOR.md).
+Close the emulator before replacing its save. Use the expanded file under the patched ROM's base name in your loader's save directory. On TWiLight Menu++/NDS Forwarder, ensure the loader uses 512 KiB backup memory. New games use the expanded format. This tool expands the save; it does not convert towns between regions. Keep each save with its matching region and do not reuse it with vanilla or older builds. See [storage/save details](docs/TRASTERO_Y_VESTIDOR.md) and [USA Rev 1 instructions](docs/release/README_USA_REV1.md).
 
 ---
 
@@ -242,7 +286,7 @@ Windows, Python 3.12, `dsd`, a licensed Metrowerks DS compiler and your own clea
 
 ```sh
 python tools/build_rom.py --release --region eu
-python tools/make_patch.py v0.2.0 --region eu
+python tools/make_patch.py v1.1.0 --region eu
 ```
 
 Build the ROM and generate the BPS locally. See the [local build and manual release instructions](docs/CI_RELEASES.md) for packaging and publishing a release.

@@ -1,3 +1,4 @@
+from region_resources import languages, table_path
 """Native bulletin-board buttons and fonts for the read-only calendar.
 
 All artwork and glyphs are taken from the owner's ADMP ROM at build time.
@@ -10,7 +11,7 @@ import bmg_tool
 FONT_A=96*33
 FONT_B=96*9
 FONT_BYTES=FONT_A+FONT_B
-TEXT_BYTES=150*16+41*32
+TEXT_BYTES=150*16+42*32
 BUTTON_FIRST=320
 BUTTON_BYTES=6*18*32
 RESOURCE_SIZE=FONT_BYTES+TEXT_BYTES+BUTTON_BYTES+6*32
@@ -73,7 +74,7 @@ def native_button(src,font,caption):
 def calendar_files(src:Path,dst:Path):
     with (Path(__file__).resolve().parent.parent/'translations/calendar.csv').open(encoding='utf-8-sig',newline='') as f:
         rows=list(csv.DictReader(f))
-    assert len(rows)==41
+    assert len(rows)==42
     with (Path(__file__).resolve().parent.parent/'translations/visited_towns.csv').open(encoding='utf-8-sig',newline='') as f:
         towns=list(csv.DictReader(f))
     assert len(towns)==6
@@ -82,7 +83,7 @@ def calendar_files(src:Path,dst:Path):
     assert len(navigation)==3
     a=native_font(src,'fontA');b=native_font(src,'fontB')
     paths=[]
-    for lang in ('ENG','FRN','GER','ITA','SPN'):
+    for lang in languages(src):
         labels=bytearray();captions=[]
         for row in rows:
             text=ascii_text(row[lang]);limit=int(row['max_chars'])

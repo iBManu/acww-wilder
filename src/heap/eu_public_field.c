@@ -1,3 +1,5 @@
+#include "heap/eu_glowing_spot.h"
+#include "heap/eu_crops.h"
 #include "heap/eu_public_projects.h"
 #include "heap/eu_barriers.h"
 #include "heap/eu_ambassadors.h"
@@ -56,6 +58,20 @@ typedef struct {
     void *file;
 } CampMesh;
 static CampMesh s_camp_tent, s_camp_person;
+static CampMesh s_seed_mesh;
+static u16 s_seed_yaw;
+static u8 s_seed_talking;
+int seed_visitor_purchase(u16 *,unsigned,u32 *,unsigned);
+static void seed_visitor_reset(void);
+static void seed_visitor_tick(u32);
+static void seed_visitor_draw(int,int);
+static int seed_visitor_tile(int,int);
+static int seed_visitor_available(void);
+static int seed_visitor_try(u32);
+static int seed_visitor_voice(void *);
+static void seed_visitor_answer(u8 *,unsigned,int);
+static CampMesh s_crop_mesh;
+static u8 s_crop_attempted;
 static CampMesh s_work_clerk, s_work_fence, s_work_gyroid;
 static u32 s_camp_mesh_heap;
 static u8 s_camp_tent_attempted, s_camp_person_id;
@@ -73,7 +89,14 @@ static u32 s_work_locked_actor;
 static s32 s_work_hall_front[3], s_work_plaza[3];
 static u8 s_work_arrival, s_work_turnaround;
 static s32 s_work_height, s_work_px, s_work_pz;
-static u8 s_work_intro, s_work_motion, s_work_bank, s_work_receipt;
+static u8 s_work_intro, s_work_motion, s_work_receipt;
+extern u8 s_work_bank;
+extern u8 *seed_delivery_anim;
+extern void *seed_delivery_mesh;
+extern unsigned seed_delivery_frame;
+void seed_delivery_load(u32,void (*)(void *,const char *));
+void seed_delivery_free(u32,void (*)(void *));
+void seed_delivery_draw(void (*)(void *,int,int,int,int),int,int,int);
 static u16 s_work_yaw;
 static u32 s_work_anim[8];
 static u8 *s_work_idle, *s_work_walk, *s_work_talk_anim;
@@ -109,6 +132,9 @@ int home_wardrobe_mode(int);
 int hook_public_preview_actor(u32 actor) {
     unsigned profile = *(const u16 *)(actor+0xC);
     if(home_wardrobe_mode(-1)==2 && profile>=0x2F && profile<=0x50) return 0;
+    if (actor == FN_GET_PLAYER_ACTOR(4)) {
+        seed_visitor_tick(actor);
+    }
     if (s_work_arrival && actor == FN_GET_PLAYER_ACTOR(4)) {
         public_work_pin_player(actor);
         *(u16 *)(actor+0x8e)=s_work_px < s_work_plaza[0] && s_work_ready ? 0xc000 : 0x4000;
@@ -156,7 +182,8 @@ int public_camp_needs_vram(void) {
     ProjectFunding *fund = project_funding_record();
     if (!p)
         return 0;
-    return (p->kind || (fund && fund->active) ? 2 : 0) + (p->camp.phase >= CAMP_OPEN ? 1 : 0);
+    /* Keep one texture allowance for the daily glow even after furniture claims its arenas. */
+    return 2 + (seed_visitor_available() ? 1 : 0) + (p->kind || (fund && fund->active) ? 2 : 0) + (p->camp.phase >= CAMP_OPEN ? 1 : 0);
 }
 
 enum {
@@ -177,7 +204,12 @@ static void public_camp_free_mesh(CampMesh *mesh) {
     }
 }
 
+static CampMesh s_glow_mesh;
+static u8 s_glow_attempted;
 static void public_camp_visual_reset(void) {
+    seed_visitor_reset();
+    public_camp_free_mesh(&s_glow_mesh);
+    s_glow_attempted=0;
     public_camp_free_mesh(&s_camp_tent);
     public_camp_free_mesh(&s_camp_person);
     public_work_free_animation();
@@ -281,8 +313,10 @@ static void public_draw_mesh_world(CampMesh *mesh, s32 x, s32 z, s32 height, s32
     PF_ROTATE_X(matrix, tilt);
     if (mesh == &s_work_clerk && s_work_yaw)
         FN_MTX_ROTATE_Y_MODEL(matrix, s_work_yaw);
+    if (mesh == &s_seed_mesh) FN_MTX_ROTATE_Y_MODEL(matrix,s_seed_yaw);
     scale[0] = scale[1] = scale[2] = factor;
-    PF_MODEL_DRAW(mesh->model, scale);
+    if(mesh==&s_glow_mesh || mesh==&s_crop_mesh) PF_FN(0x0205574C,void (*)(void *,void *))(mesh->model,scale);
+    else PF_MODEL_DRAW(mesh->model, scale);
 }
 
 static void public_draw_mesh(CampMesh *mesh, int x, int z, s32 height, s32 factor) {
@@ -291,6 +325,112 @@ static void public_draw_mesh(CampMesh *mesh, int x, int z, s32 height, s32 facto
 
 static void public_camp_draw_mesh(CampMesh *mesh, int x, int z, s32 factor) {
     public_draw_mesh(mesh, x, z, 0, factor);
+}
+
+/* Supplied golden mark/open-hole atlas. No world actor is needed.
+ * Reuse the native field world matrix, with an XZ decal slightly above the ground. */
+static void public_glowing_draw(int ax,int az) {
+ static unsigned frame,check;
+ static u32 dl[32];
+ int x,z;unsigned n=0,i,pulse,uv;
+ static const s16 px[4]={-4096,4096,4096,-4096},pz[4]={-4096,-4096,4096,4096};
+ u8 *model,*dict,*shape;u32 saved[2];
+ if(PF_FN(0x020B55BC,int (*)(void))()!=0 || !FN_GET_PLAYER_ACTOR(4)) return;
+ if(!(check++ & 63)) {glowing_daily();crops_tick();}
+ if(!glowing_visible(&x,&z) || ax!=x>>4 || az!=z>>4 || s_pf_view) return;
+ if(!s_glow_mesh.file) {
+  if(s_glow_attempted) return;
+  s_camp_mesh_heap=*ROOT_HEAP_PTR_ADDR;
+  if(!s_camp_mesh_heap || FN_HEAP_ALLOCATABLE(s_camp_mesh_heap,4)<0x3c00) return;
+  /* A failed asset/VRAM load must not retry card IO on every frame. */
+  s_glow_attempted=1;
+  public_camp_load_mesh(&s_glow_mesh,"/fg/glowing.nsbmd");
+  if(!s_glow_mesh.file) return;
+ }
+ model=(u8 *)s_glow_mesh.model[0x5c/4];
+ dict=model+*(u32 *)(model+12);
+ if(dict[1]!=1) return;
+ shape=dict+*(u32 *)(dict+*(u16 *)(dict+6)+4);
+ pulse=(frame++ & 63);if(pulse>31) pulse=63-pulse;
+ uv=glowing_record()->phase==2 ? 32 : 0;
+ dl[n++]=0x29;dl[n++]=0x3b0000c0u | ((28+(pulse>>3))<<16);
+ dl[n++]=0x20;dl[n++]=0x7fff;
+ dl[n++]=0x40;dl[n++]=1; /* textured quad on the ground */
+ for(i=0;i<4;i++) {
+  dl[n++]=0x2322;
+  dl[n++]=((uv+((i==1 || i==2)?32:0))*16)|((i>=2 ? 32*16 : 0)<<16);
+  dl[n++]=(px[i]&65535u)|(512u<<16);dl[n++]=pz[i]&65535u;
+ }
+ dl[n++]=0x41;
+ saved[0]=*(u32 *)(shape+8);saved[1]=*(u32 *)(shape+12);
+ *(u32 *)(shape+8)=(u8 *)dl-shape;*(u32 *)(shape+12)=n*4;
+ ((void (*)(void *,u32))0x02117994)(dl,n*4);
+ public_draw_mesh(&s_glow_mesh,x,z,0,0x1000);
+ *(u32 *)(shape+8)=saved[0];*(u32 *)(shape+12)=saved[1];
+}
+
+
+/* Every plant shares this atlas/model. One transparent quad per tile, with
+ * no per-plant allocations and no pixel-by-pixel polygon expansion. */
+void crops_free_models(void) {
+ seed_visitor_reset();
+ public_camp_free_mesh(&s_crop_mesh);s_crop_attempted=0;
+}
+int crops_mesh_ready(void) {
+ if(!WW_CROPS_ENABLED) return 0;
+ {
+ if(!s_crop_mesh.file && !s_crop_attempted) {
+  s_camp_mesh_heap=*ROOT_HEAP_PTR_ADDR;
+  if(!s_camp_mesh_heap || FN_HEAP_ALLOCATABLE(s_camp_mesh_heap,4)<0x4800) return 0;
+  s_crop_attempted=1;public_camp_load_mesh(&s_crop_mesh,"/fg/crops.nsbmd");
+ }
+ return s_crop_mesh.file && ((const u8 *)s_crop_mesh.request)[0xD]!=1;
+}
+}
+static void crop_draw_world(unsigned item,s32 x,s32 z,s32 height,s32 scale) {
+ static u32 dl[36];unsigned stage=crop_stage(item),icon=crop_icon(item),n=0,i;
+ u8 *model,*dict,*shape;u32 saved[2];int sx,sy,uw,vh;
+ static const s16 vx[4]={-4096,4096,4096,-4096},vy[4]={8192,8192,0,0};
+ if(!stage && !icon) return;
+ if(!crops_mesh_ready()) return;
+ if(stage && scale==0x1000) scale=crops_appear_scale(x>>13,z>>13);
+ sx=stage ? (stage-1)*32 : 224+((icon-1)&1)*16;
+ sy=stage ? 0 : ((icon-1)>>1)*16;
+ if(icon>=4){sx=(icon-4)*16;sy=32;}
+ uw=stage ? 32 : 16;vh=stage ? 24 : 16;
+ model=(u8 *)s_crop_mesh.model[0x5C/4];dict=model+*(u32 *)(model+12);
+ if(dict[1]!=1) return;
+ shape=dict+*(u32 *)(dict+*(u16 *)(dict+6)+4);
+ dl[n++]=0x29;dl[n++]=0x1F00C0; /* opaque polygon; palette zero stays transparent */
+ dl[n++]=0x20;dl[n++]=0x7FFF;
+ dl[n++]=0x40;dl[n++]=1;
+ for(i=0;i<4;i++) {
+  unsigned u=(sx+((i==1 || i==2)?uw:0))*16;
+  unsigned v=(sy+(i>=2?vh:0))*16;
+  dl[n++]=0x2322;dl[n++]=u|(v<<16);
+  dl[n++]=(vx[i]&65535u)|(((stage ? vy[i]*3/4 : vy[i])&65535u)<<16);dl[n++]=0;
+ }
+ dl[n++]=0x41;
+ saved[0]=*(u32 *)(shape+8);saved[1]=*(u32 *)(shape+12);
+ *(u32 *)(shape+8)=(u8 *)dl-shape;*(u32 *)(shape+12)=n*4;
+ ((void (*)(void *,u32))0x02117994)(dl,n*4);
+ public_draw_mesh_world(&s_crop_mesh,x,z,height,scale);
+ *(u32 *)(shape+8)=saved[0];*(u32 *)(shape+12)=saved[1];
+}
+void crops_draw_item(unsigned item,const s32 *pos,const s32 *scale) {
+ crop_draw_world(item,pos[0],pos[2],pos[1],scale ? scale[0] : 0x1000);
+}
+void crops_draw_acre(int ax,int az) {
+ if(!WW_CROPS_ENABLED) return;
+ {
+ unsigned i;u16 *items;
+ /* Read the live acre, not the layout snapshot exported by inventory/save.
+  * A granted planting is visible here while the player is still sowing. */
+ items=PF_FN(0x0204ED00,u16 *(*)(void *,int,int,int,int,int))(*(void **)0x021C7BA4,ax,az,0,0,0);
+ if(!items || PF_FN(0x020B55BC,int (*)(void))()!=0) return;
+ for(i=0;i<256;i++) if(crop_is(items[i]) || crop_icon(items[i]))
+  crop_draw_world(items[i],((ax*16+(i&15))<<13)+0x1000,((az*16+(i>>4))<<13)+0x1000,0,0x1000);
+}
 }
 
 static void public_funding_anchor(const ProjectFunding *fund, int *x, int *z) {
@@ -328,7 +468,18 @@ static int public_work_walkable(int x,int z) {
            PF_CAN_PLACE(x>>13,z>>13);
 }
 
-static s32 public_work_abs(s32 v) { return v < 0 ? -v : v; }
+s32 public_work_abs(s32 v);
+
+static int public_work_fraction(int distance,int length) {
+    int fraction=0,i;
+    for(i=0;i<12;i++) {
+        distance<<=1;fraction<<=1;
+        if(distance>=length) {distance-=length;fraction|=1;}
+    }
+    return fraction;
+}
+
+
 
 /* Cheap length estimate, stable at the cardinal and diagonal headings. */
 static int public_work_length(int dx, int dz) {
@@ -414,15 +565,7 @@ static void public_work_follow(u32 actor) {
             s_work_count--;
             budget -= length;
         } else {
-            int fraction=0, i;
-            for (i=0;i<12;i++) {
-                budget <<= 1;
-                fraction <<= 1;
-                if (budget >= length) {
-                    budget -= length;
-                    fraction |= 1;
-                }
-            }
+            int fraction=public_work_fraction(budget,length);
             s_work_px += (dx*fraction)>>12;
             s_work_pz += (dz*fraction)>>12;
             s_work_height += ((next->y-s_work_height)*fraction)>>12;
@@ -670,6 +813,14 @@ static void public_visual_tick(int ax, int az) {
  * scenery until the order actually takes effect. */
 const u16 *hook_public_preview_item(void *map, const s32 *point, int layer) {
     const u16 *item = PF_FN(0x0204ECC8, const u16 *(*)(void *,const s32 *,int))(map,point,layer);
+    if(!layer && item && (crop_is(*item) || crop_icon(*item))) return 0;
+    /* Keep the native hole in the grid for shovel/bury/save logic, but let
+     * the custom open-hole decal supply its only visible surface. */
+    if(!layer && item && (*item==0xfc || *item==0xfd)) {
+        int x,z;
+        if(glowing_visible(&x,&z) && glowing_record()->phase==2 &&
+           x==(point[0]>>13) && z==(point[2]>>13)) return 0;
+    }
     if(!layer && item && barrier_is(*item)) barrier_position(point[0]>>13,point[2]>>13);
     if (s_pf_view && !layer && item && urban_removable(*item)) {
         int x = point[0] >> 13, z = point[2] >> 13;
@@ -707,6 +858,8 @@ void hook_public_draw_acre(u8 *model, void *unused) {
         PF_MODEL_DRAW(model, unused);
     }
     public_camp_draw(ax, az);
+    public_glowing_draw(ax,az);
+    if(!s_pf_view) {crops_draw_acre(ax,az);seed_visitor_draw(ax,az);}
     if (!s_pf_view)
         public_work_draw(ax, az);
 }
@@ -737,6 +890,7 @@ extern int hook_ov003_item_shape(u32, int *, int *, u32 *, int, int);
 int hook_public_item_shape(u32 context, int *radius, int *height, u32 *kind, int x, int z) {
     PublicProjects *p = project_save_record();
     u16 *barrier=public_field_item(x,z);
+    if(seed_visitor_tile(x,z)) {*radius=0xA00;*height=0x2000;*kind=6;return 1;}
     if(barrier && barrier_is(*barrier)) {*radius=0xE00;*height=0x1800;*kind=6;return 1;}
     if (p && p->kind && s_work_ready && !s_pf_receiver &&
             x == s_work_px >> 13 && z == s_work_pz >> 13) {
@@ -780,7 +934,7 @@ static void public_camp_name(u8 *receiver, unsigned species, int part) {
 }
 
 static int public_field_has_answers(unsigned line) {
-    return line < 0xA4 || (line >= PF_CAMP_INVITE && line <= PF_CAMP_CONFIRM) ||
+    return (line==0xC0 || line==0xC1 || line==0xC8) || line < 0xA4 || (line >= PF_CAMP_INVITE && line <= PF_CAMP_CONFIRM) ||
            line == PF_CAMP_LAST_PAGE || line == PF_WORK_LOCATE || line == PF_WORK_DEBT ||
            line == PF_WORK_CANCEL_FUND;
 }
@@ -872,6 +1026,7 @@ static void public_field_close(u8 *receiver) {
         if (s_pf_work_voice && talk)
             PF_FN(0x02068578, void (*)(void *))(talk+PF_TALK_VOICE);
         s_pf_work_voice = 0;
+        s_seed_talking = 0;
         public_visual_stop();
         *(const u32 **)receiver = s_pf_original;
         s_pf_receiver = 0;
@@ -903,6 +1058,9 @@ static void public_field_answer(u8 *receiver) {
     u8 now[8];
     int choice, result;
     u32 *wallet;
+    if (s_seed_talking && line>=0xC0) {
+        seed_visitor_answer(receiver,line,PF_PICK(PF_ANSWERS(talk)));PF_RELEASE(talk);return;
+    }
     if (!public_field_has_answers(line) || !p || !fund)
         return;
     choice = PF_PICK(PF_ANSWERS(talk));
@@ -1020,17 +1178,25 @@ static int public_field_show(unsigned line) {
     public_field_vtable[28]=(u32)public_field_close;
     if (line == PF_WORK_ESCORT || line == PF_WORK_LOCATE)
         public_field_vtable[27]=(u32)public_work_voice_mode;
+    if (line>=0xC0) public_field_vtable[27]=(u32)seed_visitor_voice;
     *(u32 **)receiver = public_field_vtable;
     if (!PF_SHOW(activity,public_field_file,line)) {
         *(const u32 **)receiver = s_pf_original;
         return 0;
     }
-    s_pf_work_voice = line == PF_WORK_ESCORT || line == PF_WORK_LOCATE;
+    if(line==0xC4) seed_delivery_frame=1;
+    s_seed_talking = line>=0xC0;
+    s_pf_work_voice = line == PF_WORK_ESCORT || line == PF_WORK_LOCATE || s_seed_talking;
     if (s_pf_work_voice) {
         u16 person = public_work_clerk_person();
+        if(s_seed_talking) {
+            u8 name=0;
+            PF_FN(0x020B3AD8,void (*)(void *,const u8 *,const char *))(receiver+0x20,&name,"st_seed_visitor");
+            *(int *)(receiver+0x2C)=1;receiver[0x40]=0;
+        }
         /* Use the localized NPC name and the normal special-NPC bubble.
          * PF_SHOW resets the receiver, so set these before releasing it. */
-        if (PF_FN(0x0208182C, int (*)(void *, const u16 *))(receiver+0x20,&person)) {
+        if (!s_seed_talking && PF_FN(0x0208182C, int (*)(void *, const u16 *))(receiver+0x20,&person)) {
             *(int *)(receiver+0x2C) = 1;
             receiver[0x40] = 0;
         }
@@ -1226,6 +1392,13 @@ void hook_public_bank_cancel(int outcome) {
 }
 
 void hook_public_bank_pay(u8 *amount_screen) {
+    if(s_work_bank==4) {
+        u8 *rec=FN_PLAYER_RECORD_CURRENT();
+        int result=seed_visitor_purchase((u16 *)(rec+PREC_POCKET_ITEMS),*(u32 *)(rec+PREC_POCKET_FLAGS),
+            (u32 *)(rec+PF_WALLET),PF_FN(0x02296364,int (*)(void *))(amount_screen+0x25C));
+        s_work_bank=0;s_work_receipt=result>0 ? 0xC4 : result<0 ? 0xC6 : 0xC5;
+        return;
+    }
     if (s_work_bank == 2) {
         PublicProjects *p = project_save_record();
         ProjectFunding *fund = project_funding_record();
@@ -1304,6 +1477,7 @@ int public_field_try(u32 actor) {
     ProjectFunding *fund;
     if (actor != FN_GET_PLAYER_ACTOR(4))
         return 0;
+    if(seed_visitor_try(actor)) return 1;
     PF_POS(&x,&z,(const void *)(actor+0x5C));
     p = project_save_record();
     fund = project_funding_record();
@@ -1339,3 +1513,5 @@ int public_field_try(u32 actor) {
     }
     return 0;
 }
+
+#include "heap/eu_seed_visitor.inc"

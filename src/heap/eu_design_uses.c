@@ -15,6 +15,8 @@ u32 hook_design_tex_upload(void *tex_res, void *keys);
 typedef struct { s32 m[12]; } DuMatrix;
 typedef struct { u32 model[0xB1], upload[0xE]; } DuTexture;
 static DuTexture *s_du_textures[24];
+/* Do not retry failed cartridge reads or allocations every rendered frame. */
+static u32 s_du_missing;
 static u32 s_du_heap;
 static unsigned s_du_context;
 static u8 s_du_usage[16];
@@ -24,7 +26,7 @@ static int s_du_usage_ready;
 static unsigned du_usage(u8 *record, unsigned kind) {
     unsigned resident;
     DpArchive archive;
-    u32 town = dp_hash(DP_TOWN+2,14,2166136261u);
+    u32 town = dp_hash(DP_TOWN+2,10,2166136261u);
     int i;
     if (!record || kind >= 4) return 0;
     if (*(void **)0x020CC0C8 && DP_LINKED(*(void **)0x020CC0C8)) return 0;
@@ -87,6 +89,7 @@ static void du_free_textures(void) {
         s_du_textures[i]=0;
     }
     s_du_context=0;
+    s_du_missing=0;
 }
 
 static void *du_texture(unsigned key) {
@@ -96,6 +99,8 @@ static void *du_texture(unsigned key) {
     if (key >= 24) return 0;
     entry=s_du_textures[key];
     if (entry) return DU_FN(0x0203C78C,void *(*)(void *))(entry->model);
+    if (s_du_missing & (1u<<key)) return 0;
+    s_du_missing |= 1u<<key;
     if (!dp_read_extra(key,image)) return 0;
     s_du_heap=*ROOT_HEAP_PTR_ADDR;
     entry=FN_HEAP_ALLOC(s_du_heap,sizeof(*entry));
@@ -111,6 +116,7 @@ static void *du_texture(unsigned key) {
         FN_HEAP_FREE(s_du_heap,entry);
         return 0;
     }
+    s_du_missing &= ~(1u<<key);
     s_du_textures[key]=entry;
     return tex;
 }
@@ -180,7 +186,9 @@ void dp_refresh_extra(unsigned key, const void *image) {
     u8 *dest;
     void *tex;
     int i;
-    if (key >= 24 || !(entry=s_du_textures[key])) return;
+    if (key >= 24) return;
+    s_du_missing &= ~(1u<<key);
+    if (!(entry=s_du_textures[key])) return;
     pixels=DU_FN(0x0207218C,const u8 *(*)(const void *))(image);
     dest=DU_FN(0x0203C7A8,u8 *(*)(void *))(entry->model);
     for (i=0;i<512;i++) dest[i]=pixels[i];
@@ -278,7 +286,7 @@ int hook_dp_pick_ground(int slot, const int *tile) {
             return DU_FN(0x020426B0,int (*)(void *,int,int,const int *,int,int,int,int,int,int))(
                 *(void **)0x021C7730,slot,3,tile,ITEM_EMPTY,*item,0,0,0,-1);
     }
-    return DU_FN(0x020432D0,int (*)(int,const int *))(slot,tile);
+    return crops_request_pickup(slot,tile);
 }
 
 int hook_dp_receive(u16 *item) {
@@ -322,7 +330,7 @@ void *hook_dp_ground_draw(void *process,const u16 *code,DuMatrix matrix) {
         return result;
     }
     code=&proxy;
-    if (!(tex=du_texture(design-8))) {
+    if (!model || !(tex=du_texture(design-8))) {
         if(barrier_shape) barrier_restore(barrier_shape,barrier_saved);
         return 0;
     }

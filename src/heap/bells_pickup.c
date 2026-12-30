@@ -16,6 +16,9 @@
  */
 
 #include "acww.h"
+#ifdef ACWW_EU_FEATURES
+#include "heap/eu_crops.h"
+#endif
 
 #define FN_PICK_UP_FLOW         ((void (*)(u32 actor, u8 *state, int pockets_full))(0x0200A900 | 1))
 #define FN_ANIM_CLOCK_ENDED     ((int (*)(u32 clock))(0x02056850 | 1))
@@ -84,6 +87,11 @@ static int pocket_stack(u16 item) {
 
 /* Hook: the pick-up flow calls in player_action_19_tick and player_action_1b_tick. */
 void hook_pick_up_flow(u32 actor, u8 *state, int pockets_full) {
+#ifdef ACWW_EU_FEATURES
+    unsigned stage=crop_stage(*(u16 *)(actor+ACTOR_PICKED_ITEM));
+    if(stage>=CROP_ONE && stage<=CROP_THREE)
+        *(u16 *)(actor+0x81C)=*(u16 *)(actor+0x81E)=(u16)(CROP_PRODUCT+stage-CROP_ONE);
+#endif
     if (*state == 0 && FN_ANIM_CLOCK_ENDED(actor + ACTOR_ANIM_CLOCK)
             && pocket_stack(*(u16 *)(actor + ACTOR_PICKED_ITEM))) {
         *state = PICK_UP_DONE;
@@ -94,6 +102,10 @@ void hook_pick_up_flow(u32 actor, u8 *state, int pockets_full) {
 
 /* Hook: pocket_put_item in ov003_player_action_60_end (shovel put-away). */
 int hook_dig_pocket_put(const u16 *item) {
+#ifdef ACWW_EU_FEATURES
+    u16 moved;
+    if(crop_is(*item)) {moved=(u16)(CROP_PLANT+*item-CROP_FIELD-1);item=&moved;}
+#endif
     if (pocket_stack(*item)) {
         return 1;
     }

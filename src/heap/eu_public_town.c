@@ -1,4 +1,5 @@
 #include "heap/eu_public_projects.h"
+#include "mod_features.h"
 #include "heap/eu_camp_residents.h"
 #include "heap/eu_ambassadors.h"
 
@@ -93,13 +94,39 @@ static unsigned public_hall_menu(void) {
 void hook_public_hall_answer(u8 *talk, u32 arg) {
     unsigned line = talk[0x1E];
     unsigned pick = PW_PICKED(PW_CHOICES(talk));
-    if ((line == 4 || line == 28 || line == 52 || line == 93 || line == 94) &&
+    if (line == 0xA1 && pick == 2) {
+        public_hall_say(talk, 0xDA);
+    } else if ((line == 0xDA || line == 0xE7 || line == 0xE8) && pick < 5) {
+        unsigned flags = town_ordinances();
+        public_hall_say(talk, pick == 4 ? 52 :
+            pick == 0 ? ((flags & ORDINANCE_BEAUTIFUL) ? 0xDC : 0xDB) :
+                        pick == 1 ? ((flags & ORDINANCE_HOURS) ? 0xDE : 0xDD) :
+                        pick == 2 ? ((flags & ORDINANCE_NO_RESETTI) ? 0xE1 : 0xE0) :
+                        WW_CROPS_ENABLED ? 0xE6 : ((flags & ORDINANCE_STAY) ? 0xE5 : 0xE4));
+    } else if(line==0xE6 && pick<3) {
+        unsigned flags=town_ordinances();
+        if(!WW_CROPS_ENABLED) {public_hall_say(talk,pick==0 ?
+            ((flags&ORDINANCE_STAY) ? 0xE5 : 0xE4) : 52);return;}
+        public_hall_say(talk,pick==2 ? 52 : pick==0 ?
+            ((flags&ORDINANCE_CROPS) ? 0xE3 : 0xE2) :
+            ((flags&ORDINANCE_STAY) ? 0xE5 : 0xE4));
+    } else if (line == 0xDF && pick == 0) {
+        public_hall_say(talk, 52);
+    } else if (((line >= 0xDB && line <= 0xDE) || line == 0xE0 || line == 0xE1 || line == 0xE2 || line == 0xE3 || line == 0xE4 || line == 0xE5) && pick < 2) {
+        if (pick == 1) public_hall_say(talk, 52);
+        else {
+            unsigned flag = line <= 0xDC ? ORDINANCE_BEAUTIFUL : line <= 0xDE ? ORDINANCE_HOURS : line <= 0xE1 ? ORDINANCE_NO_RESETTI : line <= 0xE3 ? ORDINANCE_CROPS : ORDINANCE_STAY;
+            int active = line == 0xDB || line == 0xDD || line == 0xE0 || line == 0xE2 || line == 0xE4;
+            public_hall_say(talk, town_ordinance_set(flag,active) ?
+                (active ? 0xE7 : 0xE8) : 0xDF);
+        }
+    } else if ((line == 4 || line == 28 || line == 52 || line == 93 || line == 94) &&
             (pick == 2 || pick == 3)) {
         public_hall_say(talk, pick == 2 ? 0xA1 : public_hall_menu());
     } else if ((line == 8 || line == 99 || line == 100) && pick == 2) {
         public_hall_say(talk, public_hall_menu());
     } else if (line == 0xA1 && pick == 3) {
-        public_hall_say(talk, ambassador_travel_active() ? 0xB8 : 0xC0);
+        public_hall_say(talk,52); /* Other services: Back. */
     } else if (line>=0xC0 && line<=0xD8 && pick<5) {
         unsigned page=line-0xC0;
         if(pick<2) {
@@ -118,8 +145,8 @@ void hook_public_hall_answer(u8 *talk, u32 arg) {
         public_hall_say(talk,pick ? 0xA1 : 0xB9);
     } else if(line==0xB4 && pick<2) {
         public_hall_say(talk,pick ? 0xA1 : ambassador_reissue());
-    } else if (line == 0xA1 && pick == 2) {
-        public_hall_say(talk, 52); /* Back: ambassador service is disabled. */
+    } else if ((line == 0xA0 || line == 0xA8) && pick == 2) {
+        public_hall_say(talk,52);
     } else if (line == 0xB1 && pick < 2) {
         public_hall_say(talk, pick == 0 ? ambassador_hall_join() : 0xB3);
     } else if (line == 0xA1 && pick < 2) {

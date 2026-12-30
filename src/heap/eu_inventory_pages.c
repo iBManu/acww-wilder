@@ -81,9 +81,10 @@ static u32 inventory_icon_signature(const u8 *parent) {
  return hash;
 }
 int hook_inventory_draw(u8 *parent) {
-    static const u16 icons[4][4]={
-        {0x00A0,0x419D,0xE098,0}, {0x80A0,0x01AD,0xE09A,0},
-        {0x00A0,0x4183,0xE09C,0}, {0x80A0,0x0193,0xE09E,0}
+    /* Native OAM submission reads words: u16 arrays may be only halfword-aligned. */
+    static const u32 icons[4][2]={
+        {(0x419Du<<16)|0x00A0,0xE098}, {(0x01ADu<<16)|0x80A0,0xE09A},
+        {(0x4183u<<16)|0x00A0,0xE09C}, {(0x0193u<<16)|0x80A0,0xE09E}
     };
     static const char *const files[4]={"menu/tag/calendar1.bin","menu/tag/calendar2.bin",
         "menu/tag/storage1.bin","menu/tag/storage2.bin"};

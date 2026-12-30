@@ -11,6 +11,7 @@ u.mem_write(0x0229f9a0,(root/'build/extracted/arm9/hx_autoload.bin').read_bytes(
 regs=[UC_ARM_REG_R0,UC_ARM_REG_R1,UC_ARM_REG_R2,UC_ARM_REG_R3]
 ret,rec,meta,legacy,cache,item=0x023f1000,0x02300000,0x02310000,0x02311000,0x02320000,0x02330000
 card=bytearray(b'\xff'*0x80000);slot=-1;fail=False;writes=0;scene=1
+available=0x20000;alloc_fail=False;read_fail=False
 
 def put(a,v,n=4):u.mem_write(a,int(v).to_bytes(n,'little'))
 def get(a,n=4):return int.from_bytes(u.mem_read(a,n),'little')
@@ -31,11 +32,13 @@ def native(uc,addr,size,ctx):
  elif addr==0x02098bc4:answer=0
  elif addr==0x02098bd8:answer=rec
  elif addr==0x02097cfc:answer=legacy
- elif addr==0x020e96a4:answer=0x20000
- elif addr==0x020e9288:answer=cache
+ elif addr==0x020e96a4:answer=available
+ elif addr==0x020e9288:answer=0 if alloc_fail else cache
  elif addr==0x020e927c:answer=0
  elif addr==0x02050130:
-  assert d+c<=len(card);uc.mem_write(b,bytes(card[d:d+c]));answer=0
+  assert d+c<=len(card)
+  if read_fail:answer=1
+  else:uc.mem_write(b,bytes(card[d:d+c]));answer=0
  elif addr==0x02050218:
   assert b+d<=len(card);writes+=1
   if fail:answer=1
@@ -79,6 +82,23 @@ assert get(cache,2)==0x2400 and get(cache+2,2)==0x2000
 print('PASS: all capacities, legacy 90-item import, full/occupied-slot refusal, exact transfers, snapshot reload, failed-write preservation and atomic outfit exchanges.')
 
 
+# A reused resident slot, a wrapped item or a selection outside the house's
+# capacity must not let an old draft transfer anything.
+identity=bytes(u.mem_read(rec,20))
+put(rec,0xee,1)
+assert call('home_storage_open')==0
+u.mem_write(rec,identity)
+assert call('home_storage_open')==1
+put(rec+0x1b22,0x11a9,2);put(rec+0x1b44,1)
+put(cache+200,0x11a9,2)
+for index in (100,2000,2015):
+ u.mem_write(selected,struct.pack('<3H',index,0xffff,0xffff))
+ protected=tuple(bytes(u.mem_read(a,n)) for a,n in [(cache,4000),(rec,0x228c),(outfit,6)])
+ assert call('home_wardrobe_apply',selected,outfit,0)==0
+ assert protected==tuple(bytes(u.mem_read(a,n)) for a,n in [(cache,4000),(rec,0x228c),(outfit,6)])
+put(rec+0x1b44,0)
+print('PASS: stale resident, locked slots, wrapped pockets and invalid indices rejected.')
+
 # Clothes selected from pockets join the same atomic storage exchange.
 u.mem_write(cache,struct.pack('<2000H',*([0xfff1]*2000)))
 put(rec+0x1b22,0x11a9,2);put(rec+0x1b24,0x1432,2)
@@ -91,3 +111,27 @@ for code in (0x12b0,0x12e8,0x450c,0x45db):
  put(item,code,2);assert call('home_storage_deposit',item,0)==1
  put(item,0xfff1,2);assert call('home_storage_withdraw',2,item)==1 and get(item,2)==code
 print('PASS: pocket clothing exchanges and exact fish, bug and identified-fossil deposits/withdrawals.')
+
+# A refused open must never replace the committed storage with an empty import.
+assert call('home_storage_snapshot',4)==1
+slot=4
+saved_card=bytes(card);saved_meta=bytes(u.mem_read(meta,32))
+expected_cache=bytes(u.mem_read(cache,4000))
+call('home_storage_reset')
+for available,alloc_fail,read_fail in [(0,False,False),(20383,False,False),(0x20000,True,False),(0x20000,False,True)]:
+ put(item,0x1518,2)
+ assert call('home_storage_open')==0
+ assert call('home_storage_deposit',item,7)==0 and get(item,2)==0x1518
+ assert bytes(card)==saved_card and bytes(u.mem_read(meta,32))==saved_meta
+ assert call('home_storage_items')==0
+available=0x20000;alloc_fail=read_fail=False
+address=0x45000+0x800
+card[address]^=1
+assert call('home_storage_open')==0
+assert bytes(u.mem_read(meta,32))==saved_meta and call('home_storage_items')==0
+card[:]=saved_card
+available=20384
+assert call('home_storage_open')==1
+assert bytes(u.mem_read(cache,4000))==expected_cache
+available=0x20000
+print('PASS: low RAM, allocation failure, failed reads and corrupt storage refuse access without removing the pocket item, changing metadata or overwriting the committed save; recovery reload preserves every item.')

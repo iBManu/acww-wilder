@@ -46,7 +46,12 @@ int barrier_change(int x,int z,unsigned next) {
 }
 void barrier_position(int x,int z) {s_bx=x;s_bz=z;}
 void barrier_free(void) {unsigned i;if(s_bdl) FN_HEAP_FREE(s_bheap,s_bdl);s_bdl=0;s_bcursor=s_bnext=0;for(i=0;i<8;i++) s_bcache[i].words=0;}
-static void bw(u32 w) {s_bdl[s_bstart+s_bn++]=w;}
+static void bw(u32 w) {
+ /* Never write past the reserved display list, even if a future shape
+    emits more vertices than its estimate. Reject it at the final count. */
+ if(s_bn<s_bcursor-s_bstart) s_bdl[s_bstart+s_bn]=w;
+ s_bn++;
+}
 static int wall_cell(unsigned mask,int x,int z) {
  return (x==1 && z==1) || (x==1 && z==0 && (mask&1)) ||
   (x==2 && z==1 && (mask&2)) || (x==1 && z==2 && (mask&4)) ||
@@ -112,8 +117,8 @@ int barrier_prepare(void *model,unsigned code,void **saved_shape,u32 *saved) {
  if(shapes[1]!=1) return 0;
  info=shapes+*(u16 *)(shapes+6);shape=shapes+*(u32 *)(info+4);
  if(!s_bdl) {
-  s_bheap=*ROOT_HEAP_PTR_ADDR;
-  if(FN_HEAP_ALLOCATABLE(s_bheap,4)<0x6000) return 0;
+  s_bheap=*FIELD_HEAP_PTR_ADDR;
+  if(!s_bheap || FN_HEAP_ALLOCATABLE(s_bheap,4)<0x6000) return 0;
   s_bdl=FN_HEAP_ALLOC(s_bheap,0x2000);if(!s_bdl) return 0;
  }
  type=(code-BARRIER_FIRST)/(2*BARRIER_PATTERNS);mask=barrier_connections(code,s_bx,s_bz);

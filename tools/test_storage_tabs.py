@@ -7,6 +7,8 @@ from unicorn import Uc,UC_ARCH_ARM,UC_MODE_THUMB,UC_HOOK_CODE
 from unicorn.arm_const import *
 s={n:int(a,16) for a,n in (l.split() for l in (root/'build/heap.map').read_text().splitlines())}
 u=Uc(UC_ARCH_ARM,UC_MODE_THUMB);u.mem_map(0x02000000,0x400000)
+from arm_test_core import load_core
+load_core(u,root,"eu")
 u.mem_write(0x0229f9a0,(root/'build/extracted/arm9/hx_autoload.bin').read_bytes())
 regs=[UC_ARM_REG_R0,UC_ARM_REG_R1,UC_ARM_REG_R2,UC_ARM_REG_R3]
 ret,rec,menu,kind,out=0x023f1000,0x02310000,0x02320000,0x02330000,0x02331000
@@ -80,3 +82,8 @@ home=0;call('home_wardrobe_mode',0)
 call('hook_home_wardrobe_open',0x22);assert requests[-1]==0x22
 call('hook_home_menu_start',9);assert requests[-1]==9
 print('PASS direct furniture entry and startup routing; other menus and non-home fallback unchanged.')
+
+# ARM9 LDR rotates an unaligned word; OAM templates must be 4-byte aligned.
+icon_symbols=[(n,a) for n,a in s.items() if 'hook_inventory_draw' in n and 'icons' in n]
+assert len(icon_symbols)==1 and icon_symbols[0][1]%4==0,icon_symbols
+print('PASS: extra-tab OAM templates are word-aligned for native ARM9 reads.')

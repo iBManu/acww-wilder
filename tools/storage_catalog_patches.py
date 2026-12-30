@@ -1,6 +1,9 @@
 """Redirect storage catalog calls, leaving Nook's original catalog behavior intact."""
 import struct,re
-def patch_catalog(root,blob,symbols,encode):
+def patch_catalog(root,blob,symbols,encode,port=None):
+ if port is not None:
+  from regional_catalog_patch import patch_catalog_port
+  return patch_catalog_port(root,blob,symbols,encode,port)
  p=root/'arm9_overlays/ov142.bin';d=bytearray(p.read_bytes());assert len(d)==12416
  # Relocate past the inventory parent's icon overlay, like the chest.
  old,delta=0x02295B20,0x2D00;end=old+len(d)+224

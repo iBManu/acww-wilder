@@ -14,6 +14,9 @@
  */
 
 #include "acww.h"
+#ifdef ACWW_EU_FEATURES
+#include "heap/eu_crops.h"
+#endif
 
 #define FRUIT_FIRST             0x1518
 #define FRUIT_LAST              0x151C
@@ -48,6 +51,10 @@ static const u32 s_item_value_orig[4] = {
 /* Fruit kind (0..4) and count of an item; count 0 = not fruit. */
 static int fruit_count(u16 item, int *kind) {
 #ifdef ACWW_EU_FEATURES
+    if(WW_CROPS_ENABLED && item>=CROP_SEED && item<CROP_PRODUCT+9) {
+        *kind=item<CROP_PRODUCT ? 21 : 22;
+        return item-(item<CROP_PRODUCT ? CROP_SEED : CROP_PRODUCT)+1;
+    }
     if (item>=0x1554 && item<=0x155C) {
         *kind=12+item-0x1554;return 1;
     }
@@ -74,6 +81,7 @@ static int fruit_count(u16 item, int *kind) {
 
 static u16 fruit_item(int kind, int count) {
 #ifdef ACWW_EU_FEATURES
+    if(kind==21 || kind==22) return (kind==21 ? CROP_SEED : CROP_PRODUCT)+count-1;
     if (kind>=12)
         return count==1 ? 0x1554+kind-12 : 0x1618 + (kind-12)*8+count-2;
     if (kind >= 5)
@@ -114,6 +122,9 @@ int fruit_stack(u16 item) {
 /* Hook: item_value's entry. A stack is worth count x one fruit (town fruit and foreign fruit alike). */
 int hook_item_value(const u16 *item) {
     int kind, n = fruit_count(*item, &kind);
+#ifdef ACWW_EU_FEATURES
+    if(!WW_CROPS_ENABLED && CROP_RESERVED_ITEM(*item)) return 0;
+#endif
     if (n >= 2) {
         u16 one = fruit_item(kind, 1);
         return n * FN_ITEM_VALUE_ORIG(&one);
@@ -126,6 +137,9 @@ int hook_equip_kind(u8 *ps) {
     u16 item = *(u16 *)(ps + PS_HELD_ITEM);
     int fruit_kind=-1;
     fruit_count(item,&fruit_kind);
+#ifdef ACWW_EU_FEATURES
+    if(ps[PS_HELD_STATE]==2 && ps[PS_HELD_FROM]==0 && WW_CROPS_ENABLED && seed_is(item)) return 5;
+#endif
     if (ps[PS_HELD_STATE] == 2 && ps[PS_HELD_FROM] == 0 && (stack_less_one(item)
 #ifdef ACWW_EU_FEATURES
             || exotic_ordinal(item) >= 0
@@ -169,8 +183,17 @@ void hook_eat_slot_clear(u8 *ps, int slot) {
 }
 
 /* Hook: item_to_field_obj_ids in func_02043d0c (an item put in a hole). A stack plants as one fruit. */
+
+#ifdef ACWW_EU_FEATURES
+int glowing_bury_override(s16 *,s16 *,unsigned);
+#endif
 int hook_bury_field_ids(s16 *obj, s16 *obj2, u32 item) {
     int kind;
+#ifdef ACWW_EU_FEATURES
+    if(!WW_CROPS_ENABLED && CROP_RESERVED_ITEM(item)) return 0;
+    if(crops_plant_ids(obj,obj2,item)) return 1;
+    if(glowing_bury_override(obj,obj2,item)) return 1;
+#endif
     if (fruit_count((u16)item, &kind) >= 2) {
         item = fruit_item(kind, 1);
     }

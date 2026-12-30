@@ -1,3 +1,5 @@
+#include "heap/eu_glowing_spot.h"
+#include "heap/eu_crops.h"
 /* Extra fruit species reuse the stock tree growth and map codes. A saved bit
  * per town tile distinguishes each species from its stock tree counterpart. */
 #include "acww.h"
@@ -150,8 +152,7 @@ int hook_exotic_tile_put(int player, const int *tile, unsigned item, unsigned be
         if (bits && k >= 0)
             item = xf_seed[k];
     }
-    ok = XF_FN(0x020457B4, int (*)(int, const int *, unsigned, unsigned,
-                                  int, int, int, int, int, int))
+    ok = crops_commit
          (player, tile, item, before, kind, arg1, arg2, place, layer, token);
     if (ok && bits)
         xf_mark(bits, tile[0], tile[1], k >= 0);
@@ -161,7 +162,7 @@ int hook_exotic_tile_put(int player, const int *tile, unsigned item, unsigned be
 u16 hook_exotic_drop_item(const u16 *answer, unsigned code) {
     unsigned tile = answer[1];
     int k = xf_species_at(code, tile >> 8, tile & 0xff);
-    return k < 0 ? XF_FN(0x02044E00, u16 (*)(const u16 *, unsigned))(answer, code) :
+    return k < 0 ? glowing_tree_drop(answer,code,XF_FN(0x02044E00, u16 (*)(const u16 *, unsigned))(answer, code)) :
                   hook_exotic_fruit_id(5 + k);
 }
 
@@ -235,6 +236,7 @@ int hook_exotic_draw_moving_fruit(void *process, unsigned fruit, const void *pos
     unsigned offset = fruit - EXOTIC_FIRST;
     int species = offset < EXOTIC_KINDS * 9 ? (int)((offset*57)>>9) : -1;
     int tree = xf_draw_tree_species, result;
+    if(crop_icon(fruit) || crop_is(fruit)) {crops_draw_item(fruit,position,scale);return 1;}
     if (species < 0 && ((tree == 5 && fruit == 0x1548) ||
             ((unsigned)tree < 5 && fruit == 0x1518 + xf_stock[tree])))
         species = tree;
@@ -280,16 +282,20 @@ void hook_exotic_spawn_falling(int player, unsigned item, const void *tile,
 void hook_exotic_pickup_draw(unsigned item, const void *pos, const void *scale,
                               int ax, int ay, int az) {
     unsigned address = item-EXOTIC_FIRST < EXOTIC_KINDS*9 ? 0x0222083C : 0x022207F0;
+    if(crop_icon(item) || crop_is(item)) {crops_draw_item(item,pos,scale);return;}
     XF_FN(address, void (*)(unsigned,const void *,const void *,int,int,int))
         (item,pos,scale,ax,ay,az);
 }
 
+void tool_swap_reset(void);
 void hook_exotic_field_teardown(void) {
     unsigned i;
+    tool_swap_reset();
     for(i=0;i<EXOTIC_KINDS;i++) {
         if(xf_draw_lists[i]) FN_HEAP_FREE(xf_draw_heap,xf_draw_lists[i]);
         xf_draw_lists[i]=0;xf_draw_sizes[i]=0;
     }
+    crops_free_models();
     xf_draw_attempted = 0;
     xf_draw_tree_species = -1;
     hook_ov003_teardown();

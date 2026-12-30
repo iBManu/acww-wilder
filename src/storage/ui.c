@@ -25,6 +25,7 @@ static unsigned s_hs_saves,s_hs_saved_shirt;
 static char s_hs_path[24];
 unsigned home_storage_category(u16 code) {
     int kind;
+    if(code>=0x1660 && code<0x16B8) return 8;
     if(code==ITEM_EMPTY) return 0;
     if(code>=0x450C && code<=0x45DB) return 11;
     if(code>=0x3000 && code<0x5000) return 1;

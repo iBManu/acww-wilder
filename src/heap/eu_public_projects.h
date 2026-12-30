@@ -33,6 +33,10 @@ typedef struct {
 
 typedef int (*CampSiteClear)(void *, unsigned, unsigned);
 
+enum { ORDINANCE_BEAUTIFUL = 1, ORDINANCE_HOURS = 2, ORDINANCE_NO_RESETTI = 4, ORDINANCE_CROPS = 8, ORDINANCE_STAY = 16 };
+u16 *town_ordinance_record(void);
+unsigned town_ordinances(void);
+int town_ordinance_set(unsigned, int);
 PublicProjects *project_save_record(void);
 ProjectFunding *project_funding_record(void);
 u32 project_day(const u8 *date_time);

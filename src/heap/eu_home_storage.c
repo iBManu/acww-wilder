@@ -12,9 +12,7 @@ unsigned home_storage_capacity(unsigned stage) {
     static const u16 capacities[8]={100,200,400,800,1200,1600,2000,2000};
     return capacities[stage<8 ? stage : 7];
 }
-static u32 hs_hash(const void *data,unsigned size,u32 seed) {
-    const u8 *p=data;while(size--) seed=(seed^*p++)*16777619u;return seed;
-}
+extern u32 dp_hash(const void *,unsigned,u32);
 void home_storage_reset(void) {
     if(s_hs_items) FN_HEAP_FREE(s_hs_heap,s_hs_items);
     s_hs_items=0;s_hs_player=-1;
@@ -26,19 +24,20 @@ int home_storage_open(void) {
     u8 *rec;int player,slot;HomeStorageMeta *meta;u32 owner;unsigned i;u16 *legacy;
     if(!home_storage_is_home()) return 0;
     rec=FN_PLAYER_RECORD_CURRENT();
+    if(!rec) return 0;
     player=HS_FN(0x02098BC4,int (*)(u8 *))(rec);slot=home_storage_slot();
     meta=home_storage_meta();
     if(!meta || (unsigned)player>=4 || *(u32 *)HS_CARD<0x80000) return 0;
-    if(s_hs_items && player==s_hs_player) return 1;
+    owner=dp_hash(HS_FN(0x02098BD8,void *(*)(u8 *))(rec),20,2166136261u);
+    if(s_hs_items && player==s_hs_player) return meta->owner[player]==owner;
     if(s_hs_items) return 0; /* Player switching requires the native save/reload. */
     s_hs_heap=*ROOT_HEAP_PTR_ADDR;
     if(FN_HEAP_ALLOCATABLE(s_hs_heap,4)<HS_ITEMS*2+0x4000) return 0;
     s_hs_items=FN_HEAP_ALLOC(s_hs_heap,HS_ITEMS*2);
     if(!s_hs_items) return 0;
-    owner=hs_hash(HS_FN(0x02098BD8,void *(*)(u8 *))(rec),20,2166136261u);
     if(meta->owner[player]==owner && meta->hash[player] && slot>=3) {
         if(HS_READ(HS_CARD,s_hs_items,HS_ITEMS*2,HS_FIRST+(slot-3)*HS_STRIDE+HS_DATA+player*HS_ITEMS*2) ||
-           hs_hash(s_hs_items,HS_ITEMS*2,owner)!=meta->hash[player]) {home_storage_reset();return 0;}
+           dp_hash(s_hs_items,HS_ITEMS*2,owner)!=meta->hash[player]) {home_storage_reset();return 0;}
     } else {
         for(i=0;i<HS_ITEMS;i++) s_hs_items[i]=ITEM_EMPTY;
         legacy=HS_FN(0x02097CFC,u16 *(*)(u8 *))(rec);
@@ -46,12 +45,12 @@ int home_storage_open(void) {
         for(i=0;i<90;i++) s_hs_items[i]=legacy[i];
         meta->owner[player]=owner;
     }
-    meta->hash[player]=hs_hash(s_hs_items,HS_ITEMS*2,owner);
+    meta->hash[player]=dp_hash(s_hs_items,HS_ITEMS*2,owner);
     s_hs_player=player;return 1;
 }
 static void hs_changed(void) {
     HomeStorageMeta *meta=home_storage_meta();
-    meta->hash[s_hs_player]=hs_hash(s_hs_items,HS_ITEMS*2,meta->owner[s_hs_player]);
+    meta->hash[s_hs_player]=dp_hash(s_hs_items,HS_ITEMS*2,meta->owner[s_hs_player]);
 }
 int home_storage_deposit(u16 *item,unsigned stage) {
     unsigned i;if(!item || *item==ITEM_EMPTY || !home_storage_open()) return 0;
@@ -84,8 +83,10 @@ int home_storage_snapshot(int target) {
 /* Validate a whole outfit before moving anything. 0xFFFF keeps that slot. */
 int home_wardrobe_apply(const u16 *selected,u16 *outfit,unsigned stage) {
     unsigned i,j,free=0,needed=0,limit=home_storage_capacity(stage);
-    u16 next[3],*pockets=(u16 *)(FN_PLAYER_RECORD_CURRENT()+0x1B22);
-    if(!selected || !outfit || !home_storage_open()) return 0;
+    u8 *record=FN_PLAYER_RECORD_CURRENT();
+    u16 next[3],*pockets;
+    if(!record || !selected || !outfit || !home_storage_open()) return 0;
+    pockets=(u16 *)(record+PREC_POCKET_ITEMS);
     for(i=0;i<limit;i++) if(s_hs_items[i]==ITEM_EMPTY) free++;
     for(i=0;i<3;i++) {
         if(selected[i]==0xFFFF) {next[i]=outfit[i];continue;}
@@ -94,7 +95,9 @@ int home_wardrobe_apply(const u16 *selected,u16 *outfit,unsigned stage) {
             next[i]=ITEM_EMPTY;if(outfit[i]!=ITEM_EMPTY) needed++;
             continue;
         }
-        if(selected[i]>=HS_ITEMS+15) return 0;
+        if(selected[i]>=HS_ITEMS+POCKET_SLOTS) return 0;
+        if(selected[i]<HS_ITEMS ? selected[i]>=limit :
+           ((*(u32 *)(record+PREC_POCKET_FLAGS)>>(2*(selected[i]-HS_ITEMS)))&3)) return 0;
         if((selected[i]<HS_ITEMS ? s_hs_items[selected[i]] : pockets[selected[i]-HS_ITEMS])==ITEM_EMPTY) return 0;
         {
             unsigned code=selected[i]<HS_ITEMS ? s_hs_items[selected[i]] : pockets[selected[i]-HS_ITEMS];

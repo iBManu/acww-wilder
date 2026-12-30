@@ -1,10 +1,12 @@
 /* ADMP: use a design as a brush and paint the town tile the player is facing. */
 #include "acww.h"
+#include "heap/eu_crops.h"
 #include "heap/eu_ambassadors.h"
 #include "heap/eu_public_projects.h"
 #include "heap/eu_barriers.h"
 unsigned s_barrier_kind;
 static void brush_mesh(u8 *,int);
+extern int s_sow_token;
 
 #define BR_THUMB(a, t) ((t)((a) | 1))
 #define BR_SCENE BR_THUMB(0x020B55BC, int (*)(void))
@@ -55,7 +57,7 @@ static void brush_mesh(u8 *,int);
 #define BR_BUTTON_FIRST_TILE 0xC6
 #define BR_MODEL 50
 #define BR_REQUEST_CODE 0x13A8  /* state 3F's ordinal for held model #64, never written as an item */
-#define BR_SWING 0x62         /* the watering animation has a suitable downward stroke */
+#define BR_SWING 0x62         /* native shovel/refill state; seeds override its gesture */
 #define BR_STROKE 0x51
 #define BR_MARKER 0x4272
 #define BR_PATH_FIRST 0xA7
@@ -105,6 +107,7 @@ u16 hook_brush_design_worn(void *menu, int part) {
 /* Put the old physical tool in a pocket, reusing an existing brush's slot when possible.
  * As with an original umbrella, an equipped design umbrella has no pocket item. */
 int dp_gallery_page(u8 *menu);
+int dp_can_equip(unsigned design);
 int dp_gallery_use(u8 *menu, unsigned place);
 int hook_dp_selected(u8 *menu, unsigned place);
 int dp_use_select(u8 *record, unsigned kind, unsigned design);
@@ -134,6 +137,12 @@ int hook_brush_design(u8 *menu) {
         return 1;
     }
 
+    /* Empty, unreadable and corrupt records cannot become path IDs. */
+    if (selected >= 8 && !dp_can_equip(selected)) {
+        BR_BACK_TO_IDLE(menu);
+        BR_SOUND(0x73);
+        return 1;
+    }
     old = *(u16 *)(rec + PREC_HELD_ITEM);
     if (old == ITEM_BRUSH) {
         if (!dp_use_select(rec,3,selected)) { BR_SOUND(0x73); return 1; }
@@ -190,7 +199,7 @@ int hook_brush_design(u8 *menu) {
 }
 
 int hook_brush_equip_request(u32 actor, unsigned item, int priority, int next) {
-    return BR_EQUIP_REQUEST(actor, item == ITEM_BRUSH ? BR_REQUEST_CODE : item, priority, next);
+    return seed_equip_request(actor,item,priority,next);
 }
 
 static int brush_pattern(u32 actor) {
@@ -227,12 +236,13 @@ static const u16 *brush_paintable_cell(const int *tile) {
 /* These three native states dispatch interaction requests before the older
  * item-only hook. Give the escort first refusal, including screen taps. */
 int hook_brush_act(u32 actor);
+int tools_action(u32 actor);
 int hook_public_player_action(u32 actor) {
     if (actor == FN_GET_PLAYER_ACTOR(4)) {
         if (ambassador_travel_frame(actor)) return 1;
-        if (public_work_searching() || ((PAD_PRESSED & KEY_A) &&
-                *(u16 *)(FN_PLAYER_RECORD_CURRENT()+PREC_HELD_ITEM)==ITEM_BRUSH))
-            return hook_brush_act(actor);
+        if (public_work_searching()) return hook_brush_act(actor);
+        if (tools_action(actor)) return 1;
+        if ((PAD_PRESSED & KEY_A) && hook_brush_act(actor)) return 1;
         if (public_field_hall_after_cancel(actor))
             return 1;
     }
@@ -242,7 +252,7 @@ int hook_public_player_action(u32 actor) {
 int hook_brush_act(u32 actor) {
     int tile[2], feet[2], aim[3];
     u32 req[8];
-    int accepted;
+    int accepted, sow=WW_CROPS_ENABLED && seed_is(*(u16 *)(FN_PLAYER_RECORD_CURRENT()+PREC_HELD_ITEM));
     if (ambassador_travel_frame(actor)) return 1;
     if (brush_offline_town() && public_field_escort_intro(actor))
         return 1;
@@ -251,7 +261,7 @@ int hook_brush_act(u32 actor) {
         return 1;
     if (actor == FN_GET_PLAYER_ACTOR(4) && public_work_searching())
         return 0;
-    if (!(PAD_PRESSED & KEY_A) || brush_pattern(actor) < 0) {
+    if (actor!=FN_GET_PLAYER_ACTOR(4) || !(PAD_PRESSED & KEY_A) || (!sow && brush_pattern(actor) < 0) || !brush_offline_town()) {
         return BR_ACT_TARGET(actor);
     }
     /* The native short-range field aim uses the player's actual yaw. The
@@ -266,11 +276,14 @@ int hook_brush_act(u32 actor) {
         aim[2] += (feet[1] << 13) + 0x1000 - *(const int *)(actor+0x64);
         BR_POS_TILE(&tile[0], &tile[1], aim);
     }
-    if (!brush_paintable_cell(tile) || (!s_barrier_kind && barrier_is(*brush_paintable_cell(tile))))
+    if(sow) {tile[0]=feet[0];tile[1]=feet[1];}
+    if (!brush_paintable_cell(tile) || (!s_barrier_kind && barrier_is(*brush_paintable_cell(tile)))) {
+        if(sow) {BR_SOUND(0x73);return 1;}
         return BR_ACT_TARGET(actor);
+    }
     BR_REQ_CTOR(req);
     BR_REQ_SET(req, BR_SWING, 6, -1);
-    req[3] = BR_MARKER | ((u32)tile[0] << 16) | ((u32)tile[1] << 24);
+    req[3] = (sow ? BR_MARKER+2 : BR_MARKER) | ((u32)tile[0] << 16) | ((u32)tile[1] << 24);
     req[4] = 0; /* return to the ordinary field control state */
     accepted = BR_REQ_SUBMIT(actor, req);
     BR_REQ_END(req);
@@ -278,7 +291,7 @@ int hook_brush_act(u32 actor) {
 }
 
 static int brush_swing(u32 actor) {
-    return (unsigned)(*(const u16 *)(actor + 0x7D0) - BR_MARKER) <= 1 && actor == FN_GET_PLAYER_ACTOR(4);
+    return (unsigned)(*(const u16 *)(actor + 0x7D0) - BR_MARKER) <= 3 && actor == FN_GET_PLAYER_ACTOR(4);
 }
 
 void hook_brush_face(u32 actor) {
@@ -297,10 +310,20 @@ void hook_brush_stroke(u32 actor) {
     int tile[2], pattern;
     const u16 *cell;
     u16 *stamp = (u16 *)(actor + 0x7D0);
-    const u32 anim = *(const u32 *)(actor + 0x700);
+    u32 anim = *(const u32 *)(actor + 0x700);
     if (!brush_swing(actor)) {
         BR_WATER_EFFECT(actor);
         return;
+    }
+    if(*stamp==BR_MARKER+2 && (anim==0x49 || anim==BR_STROKE)) {
+        BR_THUMB(0x0201042C,void (*)(u32,int,int,int))(actor,0x61,3,0);
+        BR_BODY_UPDATE(actor);return;
+    }
+    if(*stamp==BR_MARKER+2 && anim==0x61 &&
+       ((*(const u32 *)(actor+0x2D4)>>12)&65535)>=5) {
+        *stamp=BR_MARKER+3;BR_CLEAR_FLAG(actor,0x1C);
+        BR_POS_TILE(&tile[0],&tile[1],(const void *)(actor+0x7D4));
+        if(!crops_sow(actor,tile)) BR_SOUND(0x73);
     }
     if (*stamp == BR_MARKER && anim == BR_STROKE &&
         ((*(const u32 *)(actor + 0x2D4) >> 12) & 0xFFFF) >= 5) {
@@ -331,11 +354,18 @@ void hook_brush_stroke(u32 actor) {
 }
 
 void hook_brush_end(u32 actor) {
-    if (brush_swing(actor) && *(const u32 *)(actor + 0x700) == BR_STROKE) {
+    if (brush_swing(actor) && (*(const u32 *)(actor + 0x700) == BR_STROKE || *(const u32 *)(actor+0x700)==0x61)) {
         if (BR_ANIM_DONE((const void *)(actor + 0x2CC)) ||
             ((*(const u32 *)(actor + 0x2D4) >> 12) & 0xFFFF) >= 21) {
+            if(crops_sow_wait()) return;
             *(u32 *)(actor + 0x7F8) = 0; /* admit the normal idle request */
-            BR_STAND(actor, 3, 1, -1);
+            if(*(u16 *)(actor+0x7D0)==BR_MARKER+3 &&
+               *(u16 *)(FN_PLAYER_RECORD_CURRENT()+PREC_HELD_ITEM)==ITEM_EMPTY) {
+                u16 empty=ITEM_EMPTY;
+                if(BR_EQUIP(&empty)) s_sow_token=-2;
+            } else {
+                BR_STAND(actor,3,1,-1);
+            }
         }
     } else {
         BR_WATER_END(actor);
@@ -425,7 +455,10 @@ static void brush_mesh(u8 *mesh, int size) {
 int hook_brush_load_model(void *pool, int index, int model) {
     /* Uses a separate copy of the shovel's mesh, then reshapes it before uploading. */
     if (model == BR_MODEL) {
-        int size = BR_LOAD_MODEL(pool, index, 16);
+        int size;
+        if(WW_CROPS_ENABLED && seed_is(*(u16 *)(FN_PLAYER_RECORD_CURRENT()+PREC_HELD_ITEM)))
+            return BR_LOAD_MODEL(pool,index,50);
+        size = BR_LOAD_MODEL(pool, index, 16);
         if (size > 0) {
             u8 *mesh = BR_MODEL_BUFFER(pool, index);
             brush_mesh(mesh, size);

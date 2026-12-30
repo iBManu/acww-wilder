@@ -59,15 +59,18 @@ static void attic_floor_uv(void *surface, int kind) {
     unsigned i;
     if(!model || (*(u32 *)model!=0x11D8 && *(u32 *)model!=0x11D0)) return;
     display=model+0x77C;
-    /* The built-in wood spans two texture periods. Catalog carpets need one
-     * complete 128x128 image; player patterns cover six columns/five rows. */
+    /* Native carpets compose their full image from mirrored 128px quarters.
+     * Both attic models put the floor material TEXIMAGE_PARAM at 0x294.
+     * Match the regular room's S mirror for carpets; restore attic wood's
+     * original flags for designs/default. Keep the existing texture binding. */
+    *(u32 *)(model+0x294)=(*(u32 *)(model+0x294)&~(1u<<18)) | (kind==1 ? 1u<<18 : 0);
     for(i=0;i<sizeof(s_attic_floor_uv)/sizeof(s_attic_floor_uv[0]);i++) {
         const AtticFloorTexCoord *uv=&s_attic_floor_uv[i];
         s16 *p=(s16 *)(display+uv->offset);
-        p[0]=kind==1 ? uv->s/2 : uv->s;
-        p[1]=kind==1 ? uv->t/2 : kind==2 ? ((uv->t*5u+3)*10923u)>>16 : uv->t;
+        p[0]=uv->s;
+        p[1]=kind==2 ? ((uv->t*5u+3)*10923u)>>16 : uv->t;
     }
-    ((void (*)(const void *,u32))0x02117994)(display,524);
+    ((void (*)(const void *,u32))0x02117994)(model,*(u32 *)model);
 }
 
 static int is_attic(void) {

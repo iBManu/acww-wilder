@@ -1,5 +1,6 @@
 /* EU ADMP: a read-only calendar inside the native bulletin-board scene. */
 #include "acww.h"
+#include "mod_features.h"
 #include "ftr_shared.h"
 #include "heap/eu_ambassadors.h"
 int inventory_extra_mode(void);
@@ -7,7 +8,7 @@ int inventory_extra_input(u8 *);
 #define CAL_FN(a,t) ((t)((a)|1))
 #define CAL_FONT_A (96*33)
 #define CAL_FONT_BYTES (96*33+96*9)
-#define CAL_BUTTON_DATA (CAL_FONT_BYTES+150*16+41*32)
+#define CAL_BUTTON_DATA (CAL_FONT_BYTES+150*16+42*32)
 #define CAL_RESOURCE (CAL_BUTTON_DATA+6*18*32+6*32)
 #define CAL_PEN_DOWN (*(volatile const u8 *)0x021F7E18 && *(volatile const u8 *)0x021F7E1C)
 #define CAL_PEN_X (*(volatile const u8 *)0x021F2C98)
@@ -55,17 +56,8 @@ int hook_calendar_start(u8 *owner) {
     return 1;
 }
 
-int calendar_month_days(unsigned year,unsigned month) {
-    static const u8 days[12]={31,28,31,30,31,30,31,31,30,31,30,31};
-    if (month<1 || month>12) return 0;
-    return days[month-1]+(month==2 && (year&3)==0);
-}
-int calendar_weekday(unsigned year,unsigned month,unsigned day) {
-    unsigned i,n=6+year+(year+3)/4+day-1;
-    for (i=1;i<month;i++) n+=calendar_month_days(year,i);
-    while (n>=7) n-=7;
-    return n;
-}
+int calendar_month_days(unsigned,unsigned);
+int calendar_weekday(unsigned,unsigned,unsigned);
 static const char *calendar_label(Calendar *c,unsigned i) {
     return (const char *)c->resource+CAL_FONT_BYTES+150*16+i*32;
 }
@@ -96,7 +88,7 @@ static int calendar_buttons(Calendar *c) {
     for (i=0;i<96;i++) footer[i]=16;
     for (i=0;i<5;i++) {
         id=order[i];
-        if(inventory_extra_mode() && (id==4 || (inventory_extra_mode()==17 && id==2))) continue;
+        if(inventory_extra_mode() && id==4) continue;
         for (y=0;y<3;y++) for (x=0;x<6;x++) {
             if (id==4) tile=320+(c->active ? 36 : 0)+y*6+x;
             else if (id==2 && c->active) tile=338+y*6+x;
@@ -140,6 +132,7 @@ static unsigned calendar_number(Calendar *c,unsigned x,unsigned y,unsigned n,int
     text[0]=(char)('0'+tens);text[1]=(char)('0'+n);text[2]=0;
     return calendar_text(c,x,y,text+(!zero && !tens),0);
 }
+#if ACWW_AMBASSADORS_ENABLED
 static const char *calendar_town_label(Calendar *c,unsigned i) {
     return (const char *)c->resource+CAL_BUTTON_DATA+6*18*32+i*32;
 }
@@ -171,6 +164,7 @@ static void calendar_visits(Calendar *c) {
         calendar_number(c,x,88,date>>9,1);
     }
 }
+#endif
 static void calendar_native_chars(Calendar *c) {
     /* The post's six line bitmaps remain in the scene's RAM while the calendar
      * borrows their VRAM characters. Restore them before displaying posts. */
@@ -213,9 +207,11 @@ void calendar_collect(Calendar *c) {
     }
     if (c->month==10) c->days[31]|=1u<<19; /* Halloween */
     if (c->month==12) c->days[25]|=1u<<20; /* Christmas */
-    /* Saturday concerts, also informational; no visitor scheduling. */
-    for (day=1;day<=n;day++)
-        if (calendar_weekday(c->year,c->month,day)==6) c->days[day]|=1u<<21;
+    /* K.K. stays on Saturday; Verdina visits on Wednesday. */
+    for (day=1;day<=n;day++) {
+        unsigned weekday=calendar_weekday(c->year,c->month,day);
+        c->days[day]|=((unsigned)(weekday==6)<<21)|((unsigned)(WW_CROPS_ENABLED && weekday==3)<<22);
+    }
     if (c->day>n) c->day=(u8)n;
     c->event=0;
 }
@@ -224,7 +220,9 @@ static void calendar_render(Calendar *c) {
     u16 *screen=calendar_screen(c);
     u32 mask=c->days[c->day];
     for (i=0;i<1920;i++) c->canvas[i]=0x55555555;
+#if ACWW_AMBASSADORS_ENABLED
     if(inventory_extra_mode()==17) {calendar_visits(c);goto upload;}
+#endif
     calendar_text(c,12,0,calendar_label(c,7+c->month),1);
     calendar_text(c,116,2,"20",0);calendar_number(c,126,2,c->year,1);
     for (i=0;i<7;i++) calendar_text(c,6+i*22,17,calendar_label(c,20+(i==6 ? 0 : i+1)),0);
@@ -243,7 +241,7 @@ static void calendar_render(Calendar *c) {
         if (++col==7) { col=0;week++; }
     }
     for (xx=0;xx<160;xx++) calendar_pixel(c,xx,86,7);
-    for (i=0;i<22;i++) if (mask&(1u<<i)) { if (count==c->event) selected=i;count++; }
+    for (i=0;i<23;i++) if (mask&(1u<<i)) { if (count==c->event) selected=i;count++; }
     if (selected<8) {
         x=calendar_text(c,1,88,calendar_name(c,c->npc[selected]),0);
         calendar_text(c,x+4,88,calendar_label(c,3),0);
@@ -376,7 +374,9 @@ int hook_calendar_input(u8 *owner) {
         calendar_buttons(c);calendar_upload(c);
         if(inventory_extra_mode()) {
             c->active=1;calendar_collect(c);
+#if ACWW_AMBASSADORS_ENABLED
             if(inventory_extra_mode()==17) c->day=0;
+#endif
             calendar_render(c);return 1;
         }
     }
@@ -388,7 +388,9 @@ int hook_calendar_input(u8 *owner) {
             c->active=1;c->lit=0;
             CAL_FN(0x02298C00,void (*)(u8 *))(owner);
             calendar_collect(c);
+#if ACWW_AMBASSADORS_ENABLED
             if(inventory_extra_mode()==17) c->day=0;
+#endif
             calendar_render(c);
         }
         return 1;
@@ -403,6 +405,7 @@ int hook_calendar_input(u8 *owner) {
     }
     if(!inventory_extra_mode()) CAL_FN(0x022996A0,void (*)(u8 *))(owner);
     if (keys) CAL_FN(0x022040B4,int (*)(u8 *,int))(owner,1);
+#if ACWW_AMBASSADORS_ENABLED
     if(inventory_extra_mode()==17) {
         int delta=0;
         if(keys&KEY_L) delta=-1;
@@ -418,6 +421,7 @@ int hook_calendar_input(u8 *owner) {
         if(changed) calendar_render(c);
         return 1;
     }
+#endif
     if ((keys&(KEY_B|KEY_X))) {
         calendar_restore(c);CAL_FN(0x02004100,void (*)(int))(0x12);return 1;
     }
@@ -453,7 +457,7 @@ int hook_calendar_input(u8 *owner) {
     if (day>=1 && day<=calendar_month_days(c->year,c->month) && day!=c->day) { c->day=(u8)day;c->event=0;changed=1; }
     if ((keys&KEY_A) || (CAL_PEN_DOWN && CAL_PEN_X>=48 && CAL_PEN_X<208 && CAL_PEN_Y>=120 && CAL_PEN_Y<136)) {
         unsigned n=0;
-        for (i=0;i<22;i++) if (c->days[c->day]&(1u<<i)) n++;
+        for (i=0;i<23;i++) if (c->days[c->day]&(1u<<i)) n++;
         if (n && ++c->event>=n) c->event=0;
         changed=1;
     }

@@ -18,6 +18,7 @@ regs = [UC_ARM_REG_R0, UC_ARM_REG_R1, UC_ARM_REG_R2, UC_ARM_REG_R3]
 ret = 0x023f1000
 scene, house, owner = 7, 0, 1
 actions = []
+pushes = []
 
 
 def put(address, value, size=4):
@@ -28,6 +29,11 @@ def native(uc, address, size, context):
     result = None
     if address == 0x020b55bc:
         result = scene
+    elif address == 0x020b57a4:
+        result = int(scene in (6, 7, 8))
+    elif address == 0x0200d714:
+        pushes.append(uc.reg_read(regs[0]))
+        result = 0
     elif address == 0x020b57cc:
         result = house
     elif address == 0x0220bf34:
@@ -84,3 +90,23 @@ for scene, house, owner, expected in ((7, 0, 1, 1), (6, 0, 1, 1),
     assert actions == [expected], (scene, house, owner, actions)
 print('PASS attic footprint, fixed-object exclusion and patched native wardrobe gate; owner and outdoor checks retained.')
 
+
+# Run the actual native state-8 input handler with its patched predicate.
+# Decorative beds read directional input; resident beds retain the save flow.
+actor=0x02360000
+for scene,x,z,active,expected in ((7,5,12,1,True),(7,6,9,1,False),
+                                (6,5,12,1,True),(1,6,9,1,True),
+                                (7,5,12,0,False)):
+    put(symbols['s_af_active_floor'], 0x02350000 if active else 0)
+    put(actor+0x5c,(x*8192)+4096)
+    put(actor+0x64,(z*8192)+4096)
+    pushes.clear()
+    call(0x02227cc8,actor)
+    assert bool(pushes)==expected,(scene,x,z,active,pushes)
+# The shared checksum remains byte-identical for every persistence subsystem.
+for data,seed in ((b'',2166136261),(b'Wild World',2166136261),(bytes(range(256)),0xffffffff)):
+    u.mem_write(0x02370000,data or b'\0')
+    expected=seed
+    for byte in data: expected=((expected^byte)*16777619)&0xffffffff
+    assert call('dp_hash',0x02370000,len(data),seed)==expected
+print('PASS decorative attic beds accept dismount input; resident beds retain native save control; shared FNV hash unchanged.')

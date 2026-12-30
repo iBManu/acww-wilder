@@ -1,4 +1,4 @@
-"""Regression: decorated attic floors cover one carpet or a 6x5 design grid."""
+"""Native carpet quarter symmetry, complete attic UV coverage and exact restoration."""
 import sys,struct
 from pathlib import Path
 root=Path(__file__).resolve().parent.parent
@@ -28,17 +28,20 @@ put(part+0x20f4,model)
 for stem,magic,offset in [(1003,0x11d8,0x9f8),(1008,0x11d0,0x878)]:
  data=(root.parent/f'ADMP-extracted/files/bg/a256/{stem}.arc').read_bytes()
  original=data[offset:offset+524];assert len(original)==524
- put(model,magic);u.mem_write(model+0x77c,original)
+ original_model=data[offset-0x77c:offset-0x77c+magic];assert len(original_model)==magic
+ u.mem_write(model,original_model)
+ assert struct.unpack_from("<I",original_model,0x294)[0]&0xf0000==0xb0000
  for code in range(0x1144,0x1188):
   call(code)
   buf=bytes(u.mem_read(model+0x77c,524))
-  assert struct.unpack_from('<hh',buf,8)==(1024,2048)
-  assert struct.unpack_from('<hh',buf,28)==(2048,2048)
-  call(0xfff1);assert bytes(u.mem_read(model+0x77c,524))==original
+  assert struct.unpack_from('<hh',buf,8)==(2048,4096)
+  assert struct.unpack_from('<hh',buf,28)==(4096,4096)
+  assert int.from_bytes(u.mem_read(model+0x294,4),'little')&0xf0000==0xf0000
+  call(0xfff1);assert bytes(u.mem_read(model,magic))==original_model
  for code in [*range(0x1188,0x11a8),*range(0x1600,0x1618)]:
   call(code);buf=bytes(u.mem_read(model+0x77c,524))
   assert struct.unpack_from('<hh',buf,8)==(2048,3413)
   assert struct.unpack_from('<hh',buf,28)==(4096,3413)
-  call(0xfff1);assert bytes(u.mem_read(model+0x77c,524))==original
-assert flush and all(p==model+0x77c and length==524 for p,length in flush)
+  call(0xfff1);assert bytes(u.mem_read(model,magic))==original_model
+assert flush and all(p==model and length in (0x11d8,0x11d0) for p,length in flush)
 print('PASS both attic models: all 68 carpets, original and extra designs, repeated changes and exact restoration of the original floor.')

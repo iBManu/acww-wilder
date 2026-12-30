@@ -3,6 +3,7 @@
 Requires `pip install unicorn`; run after tools/build_rom.py --release.
 Only the UI/heap/file APIs are mocked, not the game's date or festival code.
 """
+from features import CROPS_ENABLED
 import sys,struct,datetime,calendar
 from pathlib import Path
 root=Path(__file__).resolve().parent.parent
@@ -10,7 +11,10 @@ sys.path.insert(0,str(root.parent/'arm-test-deps'))
 from unicorn import Uc,UC_ARCH_ARM,UC_MODE_THUMB,UC_HOOK_CODE
 from unicorn.arm_const import *
 s={name:int(a,16) for a,name in (line.split() for line in (root/'build/heap.map').read_text().splitlines())}
+s.update({n:int(a,16) for a,n in (l.split() for l in (root/'build/payload.map').read_text().splitlines())})
 u=Uc(UC_ARCH_ARM,UC_MODE_THUMB);u.mem_map(0x02000000,0x400000)
+from arm_test_core import load_core
+load_core(u,root,'eu')
 u.mem_write(0x02000000,(root/'build/extracted/arm9/arm9.bin').read_bytes())
 u.mem_write(0x020e8180,(root/'build/extracted/arm9/unk_autoload_2.bin').read_bytes())
 u.mem_write(0x0229f9a0,(root/'build/extracted/arm9/hx_autoload.bin').read_bytes())
@@ -29,7 +33,7 @@ for year in range(100):
    assert call('calendar_weekday',year,month,day)==(datetime.date(2000+year,month,day).weekday()+1)%7
 print('PASS: all months, leap years and weekdays in 2000..2099.',flush=True)
 c,owner=0x0229A0E0,0x02340000
-CAL_DATE=0x3530
+CAL_DATE=0x3550
 resource=(root/'build/extracted/files/menu/bbs/calendar.bin').read_bytes()
 language='ENG'
 uploads=[]
@@ -102,6 +106,12 @@ assert marked(date(26,1),18)==[1], 'New Year'
 assert marked(date(26,10),19)==[31], 'Halloween'
 assert marked(date(26,12),20)==[25], 'Christmas'
 assert marked(date(26,11),21)==[7,14,21,28], 'Saturday concerts'
+for year in (0,4,26,27,99):
+ for month in range(1,13):
+  days=date(year,month)
+  expected=[day for day in range(1,calendar.monthrange(2000+year,month)[1]+1) if datetime.date(2000+year,month,day).weekday()==5]
+  assert marked(days,22)==([day for day in range(1,calendar.monthrange(2000+year,month)[1]+1) if datetime.date(2000+year,month,day).weekday()==2] if CROPS_ENABLED else []), ('Verdina visits',year,month)
+  assert marked(days,21)==expected, 'Saturday concerts must remain unchanged'
 assert town_before==bytes(u.mem_read(0x021daa04,0x16000)), 'Calendar changed town/player data'
 print('PASS: native festival spans, current residents, missing residents; no save data changed.',flush=True)
 
@@ -171,5 +181,6 @@ for language in ('ENG','FRN','GER','ITA','SPN'):
  put(0x021f2c98,175,1);put(0x021f2c94,125,1)
  key(0);assert get(c+CAL_DATE+7,1)==1
  put(0x021f7e18,0,1);key(1);assert get(c+CAL_DATE+7,1)==0
+ key(0);key(1);assert get(c+CAL_DATE+7,1)==1
  call('hook_calendar_close',owner)
 print('PASS: all five language resources, preserved paper pin and touch/A cycling of simultaneous events.',flush=True)

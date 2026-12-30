@@ -5,8 +5,10 @@ root=Path(__file__).resolve().parent.parent
 sys.path.insert(0,str(root.parent/'arm-test-deps'))
 from unicorn import Uc,UC_ARCH_ARM,UC_MODE_THUMB,UC_HOOK_CODE
 from unicorn.arm_const import *
+from arm_test_core import load_core
 s={n:int(a,16) for a,n in (l.split() for l in (root/'build/heap.map').read_text().splitlines())}
 u=Uc(UC_ARCH_ARM,UC_MODE_THUMB);u.mem_map(0x02000000,0x400000)
+load_core(u,root,'eu')
 u.mem_write(0x0229f9a0,(root/'build/extracted/arm9/hx_autoload.bin').read_bytes())
 regs=[UC_ARM_REG_R0,UC_ARM_REG_R1,UC_ARM_REG_R2,UC_ARM_REG_R3]
 ret,rec,menu,kind,out=0x023f1000,0x02310000,0x02320000,0x02330000,0x02331000
@@ -64,7 +66,7 @@ for lang in ('ENG','FRN','GER','ITA','SPN'):
  for file,size in (('always.bin',12),('indoor.bin',4),('dma.bin',20)):
   vanilla=(root.parent/'ADMP-extracted/files/item_info'/lang/file).read_bytes()
   data=(root/'build/extracted/files/item_info'/lang/file).read_bytes()
-  assert len(data)==0x660*size
+  assert len(data)==0x6c0*size
   for k in range(9):
    single=vanilla[(0x554+k)*size:(0x555+k)*size]
    for n in range(2,10):
@@ -75,6 +77,6 @@ for lang in ('ENG','FRN','GER','ITA','SPN'):
 print('PASS all 72 localized stack records: native icons/models/names, exact cumulative prices and expanded table bounds.')
 
 arm9=(root/'build/extracted/arm9/arm9.bin').read_bytes()
-assert int.from_bytes(arm9[0x62698:0x6269c],'little')==0x660
+assert int.from_bytes(arm9[0x62698:0x6269c],'little')==0x6c0
 assert len(data)%(8*size)==0
 print('PASS native loader capacity and complete eight-record cache blocks, including the last shell stack.')

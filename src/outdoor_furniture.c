@@ -1,7 +1,7 @@
 /*
  * AC:WW+ Outdoor Furniture
  * Compiled with Metrowerks CodeWarrior (mwccarm.exe -O4,s -inline off -proc arm946e -thumb -interworking)
- * Linked at 0x01FFDC00 (unused ITCM tail: 0x01FFDAE0..0x02000000).
+ * Linked at 0x01FFDB00 (unused ITCM tail: 0x01FFDAE0..0x02000000).
  *
  * Furniture dropped outdoors (item ids 0x3000..0x4BA3 on the town grid) is drawn as its real 3D model,
  * is solid, keeps the player's facing, and covers its full footprint (1x1, 2x1 rotated, 2x2).
@@ -13,6 +13,8 @@
 
 static OutdoorFtrCache *s_cache;
 static u16 s_dropping_item; /* furniture id being dropped from the pockets (0 = none) */
+/* Relocated outdoor controller publishes a temporary render offset while dragging. */
+s32 g_furniture_motion[3]; /* anchor pointer, local X/Z offset (20.12) */
 u32 g_ftr_perf[4];          /* perf counters: models loaded, evictions, loads refused, draws */
 u32 g_ftr_dbg[4];           /* debug counters: shape calls, furniture hits, markers written, markers cleared */
 
@@ -259,8 +261,8 @@ static OutdoorFtrCache *get_or_create_cache(u32 root_heap, u32 ctx) {
     c->heap_free_seen = 0;
     c->fail_count = 0;
     c->retry_seq = 1 + ARENA_DELAY_FRAMES;
-    c->neg_model = 0xFFFF;
-    c->neg_seq = 0;
+    c->neg_cursor = 0;
+    for (i=0;i<16;i++) c->neg_model[i]=0xFFFF;
     for (i = 0; i < NUM_ARENAS; i++) {
         c->arena_key[i] = 0;
         c->arena_size[i] = 0;
@@ -334,7 +336,7 @@ static void lamp_set_shade(u8 *mdl, int off) {
 }
 
 static int draw_outdoor_furniture(u32 ctx, const u16 *item_ptr, const u32 *mtx_src) {
-    u32 root_heap = *ROOT_HEAP_PTR_ADDR;
+    u32 root_heap = *FIELD_HEAP_PTR_ADDR;
     u16 item = *item_ptr == ITEM_WORKS_GYROID ? 0x4688 : *item_ptr;
     OutdoorFtrCache *cache;
     u16 model_id;
@@ -383,8 +385,9 @@ static int draw_outdoor_furniture(u32 ctx, const u16 *item_ptr, const u32 *mtx_s
         if (!cache->vram_claimed) {
             ((void (*)(OutdoorFtrCache *))g_hx_fn[HX_CLAIM_VRAM])(cache);
         }
-        if (model_id == cache->neg_model && cache->frame_seq < cache->neg_seq) {
-            return 0;
+        for (i=0;i<16;i++) {
+            if (cache->neg_model[i]==model_id && (s32)(cache->neg_until[i]-cache->frame_seq)>0)
+                return 0;
         }
         if (!((int (*)(OutdoorFtrCache *, u32))g_hx_fn[HX_CAN_PLACE])(cache, dist)) {
             return 0;
@@ -394,8 +397,9 @@ static int draw_outdoor_furniture(u32 ctx, const u16 *item_ptr, const u32 *mtx_s
         slot_idx = ((int (*)(OutdoorFtrCache *, u16, u32, u32))g_hx_fn[HX_LOAD_MODEL])(cache, model_id, root_heap, dist);
         if (slot_idx < 0) {
             cache->fail_count++;
-            cache->neg_model = model_id;
-            cache->neg_seq = cache->frame_seq + RETRY_DELAY_FRAMES;
+            i = cache->neg_cursor++ & 15;
+            cache->neg_model[i] = model_id;
+            cache->neg_until[i] = cache->frame_seq + RETRY_DELAY_FRAMES;
             return 0;
         }
     }
@@ -419,6 +423,12 @@ static int draw_outdoor_furniture(u32 ctx, const u16 *item_ptr, const u32 *mtx_s
     for (i = 0; i < 12; i++) {
         mtx_dst[i] = mtx_src[i];
     }
+    if ((u32)g_furniture_motion[0] == (u32)item_ptr && g_furniture_motion[1]) {
+        const s32 *motion=(const s32 *)g_furniture_motion[1];
+        for (i=0;i<3;i++)
+            mtx_dst[9+i] += (((s32)mtx_src[i]*motion[0])>>12) +
+                            (((s32)mtx_src[6+i]*motion[1])>>12);
+    }
     /* 2x2 pieces sit on the corner shared by their four squares (+half a square in x and z) */
     footprint_init(fp, &item);
     if (fp[0] == 2) {
@@ -427,8 +437,11 @@ static int draw_outdoor_furniture(u32 ctx, const u16 *item_ptr, const u32 *mtx_s
         }
     }
     facing = (u32)(item & 3);
+    facing <<= 14;
+    if ((u32)g_furniture_motion[0] == (u32)item_ptr && g_furniture_motion[1])
+        facing=((const s32 *)g_furniture_motion[1])[2];
     if (facing != 0) {
-        FN_MTX_ROTATE_Y_MODEL(mtx_dst, facing << 14);
+        FN_MTX_ROTATE_Y_MODEL(mtx_dst, facing);
     }
 
     emi = FN_LIGHT_SLOT2_TO_EMI();
@@ -502,7 +515,7 @@ icon:
  */
 void hook_ov003_teardown(void) {
     OutdoorFtrCache *c = s_cache;
-    u32 root_heap = *ROOT_HEAP_PTR_ADDR;
+    u32 root_heap = *FIELD_HEAP_PTR_ADDR;
     if (c != 0 && c->magic == CACHE_MAGIC && root_heap != 0) {
         int i;
         for (i = 0; i < MAX_FTR_SLOTS; i++) {
@@ -533,6 +546,8 @@ int hook_ov003_item_shape(u32 unused, int *radius, int *height, u32 *kind, int u
         return 0;
     }
     item = *item_ptr;
+    if (g_furniture_motion[2] &&
+        ((u32)item_ptr==(u32)g_furniture_motion[0] || item==ITEM_FTR_COVERED)) return 0;
     g_ftr_dbg[0]++;
     if (item == ITEM_WORKS_GYROID) {
         shape = s_furniture_shape;
@@ -630,6 +645,7 @@ u32 hook_tree_drop_item(u32 player, int *unit_xz, u32 item, u32 expect, u32 a5, 
  * With empty hands, A switches a lamp on the square the player faces off or back on. Returns 1 when A was used
  * for a lamp.
  */
+#if ACWW_OUTDOOR_INTERACTIONS_ENABLED
 static int ftr_lamp_use(u32 player) {
     static const s8 s_dir[4][2] = { { 0, 1 }, { 1, 0 }, { 0, -1 }, { -1, 0 } };   /* facing down, right, up, left */
     u32 d = ((u32)(*(volatile u16 *)(player + 0x8E) + 0x2000) >> 14) & 3;
@@ -695,6 +711,8 @@ static int ftr_sit_use(u32 player) {
     return ((int (*)(u32, int, int, u32))g_hx_fn[HX_SIT_REQUEST])(player, ux, uz, *a & 3);
 }
 
+#endif
+
 /*
  * Player actions 0x25 / 0x28 / 0x2C (sit down, sitting, stand up) live in ov004. Their entries in the action
  * tables point here: indoors (ov004 loaded) the ov004 handler runs, in town our version (src/heap/sit.c).
@@ -722,6 +740,7 @@ SIT_PASS(sit_remote_2C, 0x0222481C)
  * first.
  */
 int hook_ov003_act_on_target(u32 player) {
+#if ACWW_OUTDOOR_INTERACTIONS_ENABLED
     static u8 s_a_prev;
     u32 a = (*REG_KEYINPUT & 1) == 0;
     u32 rec = PLAYER_REC_BASE + PLAYER_REC_SIZE * *(volatile u32 *)(*(volatile u32 *)PLAYER_IDX_PTR + 0x68);
@@ -731,5 +750,6 @@ int hook_ov003_act_on_target(u32 player) {
         (ftr_lamp_use(player) || ftr_sit_use(player))) {
         return 1;
     }
+#endif
     return FN_OV003_ACT_ON_TARGET(player);
 }

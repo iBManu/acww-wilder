@@ -58,6 +58,9 @@
 #define PLAYER_REC_SIZE             0x228C
 #define PLAYER_REC_HAND             0x220A       /* u16 held item, 0xFFF1 = empty */
 #define ROOT_HEAP_PTR_ADDR          ((volatile u32 *)0x021F7ECC)
+/* Outdoor models live until field teardown, before this native scene heap dies.
+ * Do not consume the small parent heap needed by menus and scene changes. */
+#define FIELD_HEAP_PTR_ADDR         ((volatile u32 *)0x021C95F8)
 #define TOWN_MAP_PTR_ADDR           ((volatile u32 *)0x021C7BA4)
 #define TOWN_GRID_RAM               0x021E6D4C   /* 16 acres x 16x16 u16 (save 0xC354), acre-major */
 #define VRAM_PAL_CUR_ADDR           ((volatile u32 *)0x021F2CB0)
@@ -71,7 +74,7 @@
 #define ITEM_FTR_COVERED            0xF031
 
 /* Budgets */
-#define MAX_FTR_SLOTS               24
+#define MAX_FTR_SLOTS               12 /* bounded cache; scene objects remain unlimited */
 #define NUM_ARENAS                  2
 #define TEX_ALIGN                   0x40     /* sub-allocation granule inside an arena */
 #define PLTT_SLOT_SIZE              0x80     /* every ftr palette is <= 0x80 bytes (ROM survey) */
@@ -93,7 +96,7 @@ typedef struct {
     u16 tex_size;       /* bytes used inside the arena (TEX_ALIGN multiple) */
     u32 last_used_tick; /* monotonic access counter for LRU eviction */
     u32 last_frame_seq; /* frame_seq when drawn, so slots drawn this frame are not evicted */
-    void *arc_buf;      /* decompressed NARC buffer on root_heap */
+    void *arc_buf;      /* decompressed NARC buffer on the owning scene heap */
     void *mdl_ptr;      /* NNSG3dResMdl* inside arc_buf */
     u32 vram_slot[5];   /* 0x14-byte VRAM key set (vtable, tex, tex4x4, pltt, flag) */
     u32 mdl_obj[39];    /* 0x9C-byte AC:WW render model wrapper */
@@ -110,8 +113,8 @@ typedef struct {
     u32 heap_free_seen; /* debug: largest free block at the last load attempt */
     u32 fail_count;     /* debug: loads refused (VRAM / heap / file) */
     u32 retry_seq;      /* no load attempts before this frame_seq (scene settle delay, one load per frame) */
-    u32 neg_model;      /* model whose load was refused last, and the frame_seq until it is not retried */
-    u32 neg_seq;
+    /* Keep subsequent offsets stable for the native scene module. */
+    u32 neg_cursor, neg_reserved;
     u32 arena_key[NUM_ARENAS];  /* NNS tex keys of the claimed texture arenas (0 = none) */
     u32 arena_size[NUM_ARENAS];
     u32 pltt_key;       /* NNS pltt key: MAX_FTR_SLOTS * PLTT_SLOT_SIZE bytes, slot i owns part i */
@@ -119,6 +122,9 @@ typedef struct {
     int player_gx;      /* player tile in grid coordinates (see grid_coords), this frame */
     int player_gz;
     OutdoorFtrSlot slots[MAX_FTR_SLOTS];
+    /* Each failed model gets its own deadline so two misses cannot alternate reads. */
+    u16 neg_model[16];
+    u32 neg_until[16];
 } OutdoorFtrCache;
 
 

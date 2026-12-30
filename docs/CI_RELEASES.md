@@ -1,6 +1,6 @@
 # Animal Crossing: Wilder World — Local builds and manual releases
 
-Build the European ROM and BPS on your own computer, then upload the patch manually to GitHub Releases. There are no GitHub Actions workflows and no runner is required. Tags do not trigger builds or publication.
+Build the ROM and BPS on your own computer, then upload the patch manually to GitHub Releases. There are no GitHub Actions workflows and no runner is required. Tags do not trigger builds or publication.
 
 ## Local prerequisites
 
@@ -38,4 +38,31 @@ Patch generation reapplies the BPS and checks that it reconstructs the built ROM
 
 Attach only the files for the intended version: `build/release/` can also contain older patches. Do not upload the ROM, extracted game resources, compiler or licence.
 
-Wilder World currently supports the European version (ADMP), not USA. Existing saves need the documented 512 KiB conversion. See the main README for player setup.
+## USA Rev 1 alpha
+
+The expanded USA port uses a separate builder. Do not use the legacy
+`build_rom.py --region us1` / `make_patch.py --region us1` route for Wilder World;
+that older route builds the base QoL feature set.
+
+Configure `US1_ROM` (clean ADME Rev 1, CRC32 `7E62F586`) and
+`US1_VANILLA_EXTRACTED` in the local config, alongside the EUR extraction used
+for address matching and the compiler/dsd paths. Python test dependencies include
+Pillow, Unicorn and Capstone. Then run:
+
+```sh
+python tools/port_runtime_map.py us1 --output build/runtime-map-us1.json
+python tools/build_region_port.py --region us1 --map build/runtime-map-us1.json --experimental
+python tools/validate_usa_port.py
+python tools/package_usa_port.py --version alpha-2026-11-26 --output ../release-usa-rev1
+```
+
+The local ROM stays in `build/us1-port/wilder-world-us1-experimental.nds`.
+The packager requires all automated regressions to pass for that exact ROM,
+verifies that the BPS reconstructs it byte for byte, and creates a ZIP beside
+the chosen output folder. The folder/ZIP contain the BPS, hashes, validation
+report, instructions, save converter, MIT licence and legal notice; no ROM or
+save is included. Upload the ZIP manually after reviewing the alpha testing
+limitations in its instructions. The original USA revision is not covered.
+
+Both expanded regions require 512 KiB saves. Expansion does not convert saves
+between regions. See the main README for player setup.

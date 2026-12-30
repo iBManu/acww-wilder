@@ -1,3 +1,4 @@
+#if ACWW_OUTDOOR_INTERACTIONS_ENABLED
 /*
  * AC:WW+ code home: sitting on outdoor chairs, benches and sofas.
  *
@@ -117,3 +118,10 @@ void hx_sit_tick(u32 p, u32 id) {
         queue_action(p, ACT_STAND_UP);
     }
 }
+
+#else
+int hx_is_seat_model(unsigned m) {(void)m;return 0;}
+int hx_sit_request(unsigned p,int x,int z,unsigned f) {(void)p;(void)x;(void)z;(void)f;return 0;}
+void hx_sit_start(unsigned p,unsigned r,unsigned i) {(void)p;(void)r;(void)i;}
+void hx_sit_tick(unsigned p,unsigned i) {(void)p;(void)i;}
+#endif

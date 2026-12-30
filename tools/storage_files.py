@@ -1,3 +1,4 @@
+from region_resources import languages, table_path
 """Storage UI uses the ROM's own small font and editable localized captions."""
 import csv
 from pathlib import Path
@@ -12,7 +13,7 @@ def storage_files(src, dst):
     assert len(wardrobe)==5
     font=native_font(src,'fontB')
     paths=[]
-    for lang in ('ENG','FRN','GER','ITA','SPN'):
+    for lang in languages(src):
         data=bytearray(font)
         for row in rows:
             text=ascii_text(row[lang]).encode('ascii')

@@ -18,9 +18,9 @@ TAG = re.compile(r'\{[^}]*\}')
 
 def selected(row):
     number = int(row['id'], 0)
-    return ('pelican_.bmg' in row['file'] and 160 <= number <= 169 or
+    return ('pelican_.bmg' in row['file'] and (160 <= number <= 169 or 218 <= number <= 232) or
             'sequence2_.bmg' in row['file'] and
-            (160 <= number <= 167 or 179 <= number <= 190))
+            (160 <= number <= 167 or 179 <= number <= 190 or 192 <= number <= 199))
 
 
 def main():
@@ -30,7 +30,7 @@ def main():
 
     def width(text):
         # Public-works {4:f} substitutes the outstanding donation (max 40000).
-        text = text.replace('{4:f}', '40000')
+        text = text.replace('{4:f}', '40000').replace('{4:3}', 'W'*8)
         return sum(widths[c] for c in TAG.sub('', text))
 
     path = ROOT / 'translations/texts.csv'
@@ -42,6 +42,13 @@ def main():
             continue
         checked += 1
         old = row['text']
+        for page in old.split('{2:')[0].split('{1:1}'):
+            # Visitor scripts use automatic three-line pages in sequence2.
+            if 'sequence2_.bmg' in row['file'] and 192 <= int(row['id']) <= 199:
+                lines = len(page.split(r'\n'))
+                assert lines <= 3 or lines % 3 == 0, (row['file'], row['id'], 'partial automatic page')
+                continue
+            assert len(page.split(r'\n')) <= 3, (row['file'],row['id'],'page overflow',page)
         parts = re.split(r'(\{1:1\}|\{2:[^}]*\})', old)
         choices = False
         for i, part in enumerate(parts):

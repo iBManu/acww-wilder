@@ -7,7 +7,8 @@ void inventory_storage_leaving(void);
 void hook_inventory_child_closed(u8 *);
 #define CF(a,t) ((t)((a)|1))
 #define U16(p,o) (*(u16 *)((p)+(o)))
-static u16 list[2024];
+static u16 list[2032];
+typedef char WardrobeRowsFit[(HS_ITEMS+POCKET_SLOTS+3+1 <= sizeof(list)/sizeof(list[0])) ? 1 : -1];
 static unsigned loaded=255,limit,total;
 static char wc_labels[160];
 int home_wardrobe_mode(int);
@@ -32,20 +33,22 @@ static void collect(u8 *s) {
  total=0;for(i=0;i<limit;i++) if(items[i]!=ITEM_EMPTY) {c=category(items[i]);U16(s,0xC4+2*c)++;total++;}
  for(i=0;i<9;i++) U16(s,0xD6+2*i)=limit;
  if(wardrobe()) wc_counts(s);
- loaded=255;
+ loaded=255;wc_rows=0;
 }
 u16 *hook_storage_catalog_item(u8 *s,int row) {
  unsigned i,n=0,c=s[0xBC];u16 *items;
  if(!active()) return CF(0x022998DC,u16 *(*)(u8 *,int))(s,row);
  if(loaded!=c) {
   items=home_storage_items();
+  if(!items) {list[2020]=ITEM_EMPTY;return list+2020;}
   if(wardrobe()) n=wc_list(c);
   else for(i=0;i<limit;i++) if(items[i]!=ITEM_EMPTY && category(items[i])==c) list[n++]=items[i];
-  while(n<2024) list[n++]=ITEM_EMPTY;loaded=c;
+  while(n<2032) list[n++]=ITEM_EMPTY;loaded=c;
  }
- return list+(row<0 ? 0 : row<2015 ? row : 2015);
+ return list+(row<0 ? 0 : row<2020 ? row : 2020);
 }
 void hook_storage_catalog_setup(u8 *s) {
+ if(active()) {limit=total=wc_rows=0;loaded=255;}
  CF(0x0229AD18,void (*)(u8 *))(s);
  if(active() && home_storage_open()) {
  unsigned i;char path[]="menu/inventory/wcENG.bin";
@@ -62,7 +65,7 @@ int hook_storage_catalog_pick(u8 *s,int c,int row) {
  if(!active()) return CF(0x02299378,int (*)(u8 *,int,int))(s,c,row);
  changed=s[0xBE]!=c || (s16)U16(s,0xB8)!=row;s[0xBE]=(u8)c;U16(s,0xB8)=(u16)row;
  if(wardrobe()) {
-  if(row>=0) wc_try(s[0xBC],row);
+  if(row>=0 && s[0xBC]<9) {hook_storage_catalog_item(s,row);wc_try(s[0xBC],row);}
   U16(s,0xB6)|=0x2E;s[0xBF]=5;return changed;
  }
  if(row<0) {U16(s,0xB6)&=~0x60;s[0xBF]=6;CF(0x02239124,void (*)(void *))(CF(0x022390FC,void *(*)(void))());}
@@ -72,10 +75,12 @@ int hook_storage_catalog_pick(u8 *s,int c,int row) {
 void hook_storage_catalog_order(u8 *s) {
  unsigned i,p;u16 value,*items,*pockets;int row=(s16)U16(s,0xB8);
  if(!active()) {CF(0x0229A3EC,void (*)(u8 *))(s);return;}
+ if(!home_storage_items()) return;
  if(wardrobe()) {wc_confirm(s);return;}
  if(row<0) return;value=*hook_storage_catalog_item(s,row);if(value==ITEM_EMPTY) return;
  pockets=(u16 *)(FN_PLAYER_RECORD_CURRENT()+0x1B22);
- for(p=0;p<15 && pockets[p]!=ITEM_EMPTY;p++);
+ for(p=0;p<POCKET_SLOTS;p++) if(pockets[p]==ITEM_EMPTY &&
+   !((*(u32 *)(FN_PLAYER_RECORD_CURRENT()+PREC_POCKET_FLAGS)>>(2*p))&3)) break;
  if(p==15) {CF(0x02004100,void (*)(int))(0x2B);return;}
  items=home_storage_items();for(i=0;i<limit;i++) if(items[i]==value) break;
  if(i==limit) return;pockets[p]=value;items[i]=ITEM_EMPTY;home_storage_changed();
@@ -119,7 +124,7 @@ int hook_storage_catalog_name(void *text,const u16 *item) {
  if(wardrobe() && *item>=0xF000 && *item<0xF100) {
   char name[48];char number[3];unsigned i=0,j,n=*item&15,c=(*item>>4)&15;const char *lang=CF(0x020661A0,const char *(*)(void))(),*label;
   label=wc_labels+(c==9 ? 128 : c==7 ? 0 : c==4 ? 32 : 64);
-  while(*label) name[i++]=*label++;
+  while(i<31 && *label) name[i++]=*label++;
   if(c==9) {name[i]=0;CF(0x020627DC,void (*)(void *,const char *))(text,name);return 1;}
   name[i++]=32;
   n++;j=0;if(n>=10) {number[j++]='1';n-=10;}number[j++]=(char)('0'+n);number[j]=0;

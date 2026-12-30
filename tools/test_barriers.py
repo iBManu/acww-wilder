@@ -10,6 +10,7 @@ u=Uc(UC_ARCH_ARM,UC_MODE_THUMB);u.mem_map(0x02000000,0x400000)
 u.mem_write(0x0229f9a0,(root/'build/extracted/arm9/hx_autoload.bin').read_bytes())
 regs=[UC_ARM_REG_R0,UC_ARM_REG_R1,UC_ARM_REG_R2,UC_ARM_REG_R3];ret=0x023f1000
 walk=1;changing=-1;alloc=0x02360000;flushes=0
+field_heap=0x02310000;field_free=0x10000;released=[]
 
 def put(a,v,n=4):u.mem_write(a,int(v&((1<<(n*8))-1)).to_bytes(n,'little'))
 def get(a,n=4):return int.from_bytes(u.mem_read(a,n),'little')
@@ -27,13 +28,22 @@ def native(uc,a,size,ctx):
  if a==0x02030fd4:result=walk
  elif a==0x0204547c:result=changing
  elif a==0x02220304:setcell(v[0],v[1],v[2]);result=0
- elif a==0x020e96a4:result=0x10000
- elif a==0x020e9288:result=alloc
+ elif a==0x020e96a4:
+  assert v[0]==field_heap, "Barrier buffer must not use parent heap"
+  result=field_free
+ elif a==0x020e9288:
+  assert v[0]==field_heap
+  result=alloc
  elif a in (0x020e927c,0x02117994):
   if a==0x02117994:flushes+=1
+  else:
+   assert v[0]==field_heap
+   released.append(v[1])
   result=0
  if result is not None:uc.reg_write(regs[0],result&0xffffffff);uc.reg_write(UC_ARM_REG_PC,uc.reg_read(UC_ARM_REG_LR))
 u.hook_add(UC_HOOK_CODE,native)
+put(0x021C95F8,field_heap)
+put(0x021F7ECC,0x02300000)
 u.mem_write(0x021e6d28+36,struct.pack('<4096H',*([0xfff1]*4096)))
 seen=set()
 for k in range(3):
@@ -134,3 +144,17 @@ for repeat in range(3):
 assert flushes==previous, 'Mixed straight variants thrash the shared cache'
 call('barrier_free');assert not get(s['s_bdl'])
 print('PASS all three models and every connection variant fit the scratch buffer; native shape restored after each draw and RAM released.')
+
+# A tight parent heap does not hide geometry backed by the scene heap.
+assert released and all(p==alloc for p in released)
+field_free=0x2000
+assert not call('barrier_prepare',model,c,out,saved)
+assert not get(s['s_bdl'])
+field_free=0x10000
+assert call('barrier_prepare',model,c,out,saved)
+call('barrier_restore',get(out),saved)
+call('barrier_free');before=len(released);call('barrier_free')
+assert len(released)==before
+put(0x021C95F8,0)
+assert not call('barrier_prepare',model,c,out,saved)
+print('PASS scene-owned barrier allocation/free, tight-parent isolation, real scene shortage refusal and repeated cleanup.')

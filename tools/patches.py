@@ -136,7 +136,7 @@ EU_REPLACED_HOOKS = {
 }
 EU_REPLACED_SITES = {("ov003", 0x022212C2), ("ov003", 0x02220ADA), ("ov004", 0x0222D5B2), ("arm9", 0x020B2A90)} | {("arm9", addr) for addr in FRUIT_ITEM_CLAMPS}
 EU_PATCHES = [
-    ("arm9", 0x02062698, "bytes", "00060000", "60060000", "Load expanded item tables with complete eight-record cache blocks"),
+    ("arm9", 0x02062698, "bytes", "00060000", "c0060000", "Load expanded item tables with complete eight-record cache blocks"),
     ("arm9", 0x0200C81E, "bl", "03f0ddfb", "hook_public_player_action", "Handle escort actions ahead of normal field interactions"),
     ("arm9", 0x0200CDBC, "bl", "03f00ef9", "hook_public_player_action", "Guard local movement interactions during works escort"),
     ("ov003", 0x022092F2, "bl", "06f673fe", "hook_public_player_action", "Guard the outdoor actor's interactions during works escort"),
@@ -157,6 +157,8 @@ EU_PATCHES = [
     ("ov003", 0x02221B06, "bl", "00f02dfa", "hook_exotic_draw_moving_fruit", "Draw bananas on palm branches"),
     ("ov117", 0x022961EC, "bl", "00f092fa", "hook_public_map_bridges", "Draw the original bridge icons from the current town layout"),
     ("ov117", 0x02295F30, "bl", "00f070f8", "hook_public_map_pixels", "Mark the existing campsite on the town map"),
+    ("ov130", 0x02296AFE, "bl", "d9f511f9", "hook_seed_quantity_label", "Use a seed unit label only for Verdina purchases"),
+    ("ov131", 0x02297486, "bl", "fef76fff", "hook_public_bank_limits", "Bound the visitor native quantity keypad to nine seeds"),
     ("ov131", 0x02297422, "bl", "c9f5aff8", "hook_public_bank_due", "Use project balance in the native mortgage keypad"),
     ("ov131", 0x02297618, "bl", "d7f502fd", "hook_public_bank_cancel", "Discard the works keypad context on cancel"),
     ("ov131", 0x0229767E, "bl", "fff74dfe", "hook_public_bank_pay", "Route the exact payment to the correct balance"),
@@ -175,7 +177,7 @@ EU_PATCHES = [
     ("ov004", 0x0222F032, "bl", "25f6c9fc", "hook_public_camp_room_draw", "Show the visiting villager inside the campsite"),
     ("arm9", 0x02069D94, "bl", "3ff032fa", "hook_public_camp_choices", "Show the actual residents in the campsite menu"),
     ("arm9", 0x02069E56, "bl", "3ff0d1f9", "hook_public_camp_choices", "Show the last page of campsite residents"),
-    *[("arm9", addr, "bytes", "6e050000", "60060000", "Include tools, fruit and beach shell stacks in item records")
+    *[("arm9", addr, "bytes", "6e050000", "c0060000", "Include tools, fruit and beach shell stacks in item records")
       for addr in FRUIT_ITEM_CLAMPS],
     ("arm9", 0x0204C58C, "bytes", "0520", "0b20", "Choose the town fruit from all eleven species"),
     ("ov051", 0x0225C912, "bl", "0bf625fa", "hook_taxi_fruit_prompt", "Ask about fruit after confirming the character"),
@@ -212,6 +214,8 @@ EU_PATCHES = [
     ("ov125", 0x0229B322, "bl", "d6f53bfe", "hook_dp_shop_pattern", "Read the shop design name"),
     ("ov125", 0x0229B91C, "bl", "d6f53efb", "hook_dp_shop_pattern", "Read the shop design image"),
     ("ov125", 0x0229B964, "bl", "d6f51afb", "hook_dp_shop_pattern", "Read the shop design palette"),
+    ("ov004", 0x02221094, "bl", "4ff6fcfe", "hook_dp_flag_swap", "Exchange the selected archived drawing with the town flag"),
+    ("ov004", 0x022211BA, "bl", "4ff6dbff", "hook_dp_flag_copy", "Copy the selected archived drawing to the town flag"),
     ("ov125", 0x0229B184, "bl", "d3f566ff", "hook_dp_shop_select", "Remember the selected design page and slot"),
     ("ov126", 0x0229B066, "bl", "d3f5f5ff", "hook_dp_shop_select_native", "Reset the page for the stock selector"),
     ("ov126", 0x0229B250, "bl", "d6f5a4fe", "hook_dp_name_read", "Load the archived design name in the naming screen"),
@@ -272,6 +276,7 @@ EU_PATCHES = [
     ("ov004", 0x0220B99A, "bl_r5", "a9f603ff", "hook_attic_special_object", "Use normal touch selection for decorations"),
     ("ov004", 0x0220BABA, "bl_r5", "a9f673fe", "hook_attic_special_object", "Use normal touch selection when an object moves"),
     ("ov004", 0x02214764, "bl_r4", "a1f61ef8", "hook_attic_special_object", "Only resident beds offer the attic bedtime action"),
+    ("ov004", 0x02227CCC, "bl", "8df66afd", "hook_attic_bed_locked", "Allow dismounting decorative attic beds; retain resident save beds"),
     ("ov096", 0x022996F0, "bl", "1cf66cf8", "hook_attic_can_decorate", "Wallpaper and carpet in the attic's pocket menu"),
     ("ov121", 0x02297F86, "bl", "1df621fc", "hook_attic_can_decorate", "Place custom patterns in the attic"),
     ("ov004", 0x0222EC06, "bl", "00f053f8", "hook_attic_surfaces", "Load saved attic surfaces"),
@@ -349,3 +354,57 @@ EU_PATCHES += [("ov004",0x0222F7EC,"bl","00f01cfb","hook_wardrobe_floor_item","H
 
 
 EU_PATCHES += [("arm9",0x0203ADFC,"bl","08f272fb","hook_wardrobe_camera","Initialize close wardrobe framing"), ("arm9",0x0203AD92,"bl","08f2a7fb","hook_wardrobe_camera","Update wardrobe framing")]
+
+# Ordinances preserve the native updater and shop exception checks.
+EU_PATCHES += [
+    ("arm9", 0x0204693E, "bl", "01f0d1fb", "hook_ordinance_weeds", "Beautiful town: fewer daily weed batches"),
+    ("arm9", 0x02046948, "bl", "01f0ccfb", "hook_ordinance_weeds", "Beautiful town: seasonal weed branch"),
+    ("arm9", 0x020469FE, "bl", "02f0f7fb", "hook_ordinance_flowers", "Beautiful town: protect daily flowers"),
+    ("arm9", 0x02046A2C, "bl", "02f05efb", "hook_ordinance_flowers_extra", "Beautiful town: protect skipped days too"),
+    ("arm9", 0x0209A4F0, "bl", "12f084fb", "hook_ordinance_shop_open", "Extended shop hours in town state"),
+    ("ov003", 0x0221AC70, "bl", "82f6f8fa", "hook_ordinance_shop_clock", "Extended Nook and Able doors; retain native exceptions"),
+    ("ov050", 0x02260AFE, "bl", "26f603fc", "hook_ordinance_shop_closing", "Extended Nook closing deadline"),
+    ("ov050", 0x02260B42, "bl", "26f6e1fb", "hook_ordinance_shop_closing", "Extended Nook closing deadline"),
+    ("ov050", 0x02260B88, "bl", "26f6befb", "hook_ordinance_shop_closing", "Extended Nook closing deadline"),
+    ("ov050", 0x02260BEA, "bl", "26f68dfb", "hook_ordinance_shop_closing", "Extended Nook closing deadline"),
+    ("ov050", 0x02260C28, "bl", "26f66efb", "hook_ordinance_shop_closing", "Extended Nook closing deadline"),
+    ("ov050", 0x02260C40, "bl", "26f662fb", "hook_ordinance_shop_closing", "Extended Nook closing deadline"),
+]
+
+EU_PATCHES += [
+    ("arm9",0x020435EE,"bl","00f03bf8","hook_glowing_request_dig","Scope golden-hole planting to the native shovel request"),
+    ("arm9",0x020438CC,"bl","fef7f0fe","hook_glowing_dig_add","Excavate daily golden spot through native shovel pickup"),
+]
+
+EU_PATCHES += [
+    ("arm9",0x02040AC2,"bl","46f0f9fb","hook_ordinance_resetti","Reset Center ordinance: pending visitor/event priority"),
+    ("arm9",0x02083E80,"bl","03f01afa","hook_ordinance_resetti","Reset Center ordinance: pending visitor/event priority"),
+]
+
+EU_PATCHES += [
+ ("arm9",0x02042DF0,"bl","00f0aeff","hook_bury_field_ids","Plant crop seeds through the flower planting request"),
+ ("arm9",0x0204513A,"bl","fdf725fb","hook_crops_water","Water crops with the native watering can"),
+]
+
+
+EU_PATCHES.append(("ov096",0x0229C2E0,"bl","faf7e6fe","hook_crop_plant_clear","Consume one seed per planted crop"))
+
+EU_PATCHES.extend([
+ ("ov094",0x02296FD8,"bl","00f05cfb","hook_crop_icon_palette","Crop PNG palette on refreshed/held icons"),
+ ("ov094",0x02297436,"bl","00f02df9","hook_crop_icon_palette","Crop PNG palette on newly loaded icons"),
+])
+
+EU_PATCHES.extend([
+ ("arm9",0x0207B214,"bl","00f07ef8","hook_ordinance_resident_day","Stay ordinance: resume packed residents before daily ageing"),
+ ("arm9",0x0207B224,"bl","00f0acf8","hook_ordinance_move_plan","Stay ordinance: prevent new move-out plans"),
+ ("arm9",0x0207B584,"bl","fff7a2ff","hook_ordinance_move_ready","Stay ordinance: no outgoing resident; vacant move-ins remain native"),
+])
+
+EU_PATCHES += [
+ *[("arm9",a,"bl",old,"hook_seed_lookup","Use the seed packet held model without changing the saved item")
+   for a,old in [(0x0200F790,"52f0fef8"),(0x0205E53C,"03f028fa"),
+                 (0x0205EF0A,"02f041fd"),(0x0205EF2E,"02f02ffd"),
+                 (0x0205EF56,"02f01bfd"),(0x02076104,"ebf744fc")]],
+ ("arm9",0x02094A8E,"bl","03f0f9ff","hook_seed_set_held","Keep the real equipped seed stack"),
+ ("arm9",0x02094AD8,"bl","03f0d4ff","hook_seed_set_held","Load the real seed packet after equipping"),
+]

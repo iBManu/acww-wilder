@@ -1,3 +1,4 @@
+from region_resources import languages, table_path
 """Editable seeded destination catalog and the native program's dialogue."""
 import csv,struct
 from pathlib import Path
@@ -39,7 +40,7 @@ def ambassador_files(src,dst):
     for t,n in zip(text,[12,64,16]):
         if not t or len(t)>n or any(ord(c)<32 or ord(c)>126 for c in t): raise ValueError("Invalid invitation text")
     (dst/rel).write_bytes(b"".join(b"".join(struct.pack("<H",glyphs[ord(c)]) for c in t).ljust(n*2,b"\0") for t,n in zip(text,[12,64,16])));out.append(rel)
-    for lang in ["ENG","FRN","GER","ITA","SPN"]:
+    for lang in languages(src):
         for name in ["ypelican_","opelican_"]:
             rel=Path("script")/lang/"message/sp/npc"/(name+".bmg")
             msg=bmg_tool.Bmg(dst/rel)

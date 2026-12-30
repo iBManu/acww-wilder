@@ -1,4 +1,4 @@
-﻿key,max_chars,ENG,FRN,GER,ITA,SPN
+key,max_chars,ENG,FRN,GER,ITA,SPN
 posts,12,Posts,Notes,Brett,Avvisi,Anuncios
 calendar,9,Calendar,Calend.,Kalend.,Calend.,Calend.
 empty_day,30,No events.,Aucun evenement.,Keine Termine.,Nessun evento.,No hay eventos.
@@ -40,3 +40,4 @@ new_year,30,New Year'S Day,Nouvel An,Neujahr,Capodanno,Ano Nuevo
 halloween,30,Halloween,Halloween,Halloween,Halloween,Halloween
 christmas,30,Christmas,Noel,Weihnachten,Natale,Navidad
 concert,30,K.K. Slider concert,Concert de Keke,K.K.-Konzert,Concerto di K.K.,Concierto de Totakeke
+verdina,22,Verdina visits,Visite de Verdina,Verdina zu Besuch,Visita di Verdina,Visita de Verdina

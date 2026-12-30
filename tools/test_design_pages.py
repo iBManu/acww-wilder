@@ -22,6 +22,8 @@ screen, tiles, heap = 0x02310000, 0x02311000, 0x02315000
 screen_path = 0x02316000
 uploads, stock_touch = [], []
 fail_write = False
+drop_write = False
+flag = 0x02319000
 mode = 2
 linked = False
 
@@ -45,9 +47,16 @@ def native_hook(uc, addr, size, ctx):
         result = 0
     elif addr == 0x02050218:
         assert b >= 0x3AA10 and b+d <= 0x3FFFC
-        if not fail_write:
+        if not fail_write and not drop_write:
             card[b:b+d] = u.mem_read(c, d)
         result = int(fail_write)
+    elif addr == 0x020709EC:
+        assert (a,b)==(5,0)
+        result=flag
+    elif addr == 0x02071CE4:
+        assert a==flag
+        u.mem_write(a,bytes(u.mem_read(b,0x228)))
+        result=0
     elif addr == 0x02073178:
         result = int(linked)
     elif addr in (0x02204074, 0x0229B8D4, 0x0229B6CC, 0x0229B64C,
@@ -122,7 +131,7 @@ def call(name, *args):
         u.reg_write(r, a)
     u.reg_write(UC_ARM_REG_SP, 0x023F0000)
     u.reg_write(UC_ARM_REG_LR, ret | 1)
-    u.emu_start(symbols[name] | 1, ret, count=150000)
+    u.emu_start(symbols[name] | 1, ret, count=1500000)
     assert u.reg_read(UC_ARM_REG_PC) == ret, name
     return u.reg_read(UC_ARM_REG_R0)
 
@@ -170,6 +179,33 @@ for page in range(1, 4):
         record = call('hook_dp_shop_pattern', native, slot)
         assert get(record) == page * 8 + slot
         assert bytes(u.mem_read(record+0x216, 16)) == f'Design {page}-{slot}'.encode().ljust(16,b'\0')
+# The gate must use the chosen page even if the native order maps to zero.
+snapshot=bytes(u.mem_read(native,0x1148))
+for page in range(1,4):
+    open_shop()
+    for _ in range(page): turn(0x100)
+    for slot in range(8):
+        drawing=bytes(u.mem_read(call('hook_dp_shop_pattern',native,slot),0x228))
+        assert drawing[0]==page*8+slot
+        call('hook_dp_shop_select',slot)
+        assert call('hook_dp_flag_copy',9,0)==1
+        assert bytes(u.mem_read(flag,0x228))==drawing
+assert bytes(u.mem_read(native,0x1148))==snapshot
+other=bytes([0xab])*0x228
+u.mem_write(flag,other)
+drop_write=True
+call('hook_dp_shop_select',7)
+assert call('hook_dp_flag_swap',9,0)==0
+assert bytes(u.mem_read(flag,0x228))==other
+drop_write=False
+open_shop()
+turn(0x200)
+for expected in (drawing,other):
+    call('hook_dp_shop_select',7)
+    assert call('hook_dp_flag_swap',9,0)==1
+    assert bytes(u.mem_read(flag,0x228))==expected
+assert bytes(u.mem_read(native,0x1148))==snapshot
+print('PASS: 24 flag copies, silent write failure, swap and restore without touching native slots.')
 call('hook_dp_shop_select', 7)
 u.mem_write(canvas, b'\x99' * 0x228)
 fail_write = True
@@ -235,4 +271,38 @@ linked = False
 print('Shop arrows: inventory pixels in both shop tiles; touch direction, wrap and release; normal touch and other selectors unaffected.')
 print('Shop: 4 pages; all 24 extra designs persist; failed writes preserve the previous design; native editor paths intact.')
 
+# Recreate a legacy index with the old first drawing in its key. Verify
+# interrupted migration, both headers, and all 24 drawings after reload.
+def fnv(data,h=2166136261):
+    for v in data:h=((h^v)*16777619)&0xffffffff
+    return h
+town=0x021DA9F8
+stable=fnv(bytes(u.mem_read(town+2,10)))
+legacy=fnv(bytes(u.mem_read(town+2,14)))
+oldcard=card[:]
+for off in (0x3aa10,0x3ac10):
+    struct.pack_into('<I',card,off+4,legacy)
+    for k,r in enumerate(card[off+400:off+496]):
+        if not r:continue
+        pos=0x3ae10+(r-1)*552
+        struct.pack_into('<I',card,off+16+4*k,fnv(card[pos:pos+552],legacy^k))
+    struct.pack_into('<I',card,off+12,fnv(card[off+16:off+512],fnv(card[off:off+12])))
+put(symbols['s_af_loaded'],1)
+put(symbols['s_af_identity'],stable)
+put(symbols['s_af_legacy'],legacy)
+u.mem_write(town+12,b'EDIT')
+before=card[:]
+drop_write=True
+assert call('dp_before_save')==0 and before==card
+drop_write=False
+assert call('dp_before_save')==1
+put(symbols['s_af_loaded'],0)
+touch(None,None)
+open_shop()
+for page in range(1,4):
+    turn(0x100)
+    for slot in range(8):
+        assert get(call('hook_dp_shop_pattern',native,slot))==page*8+slot
+assert card[0x3ae10:]==oldcard[0x3ae10:]
+print('PASS: edited first design, interrupted migration, 24 archived drawings unchanged.')
 print('Names: all 24 archived designs retain their own name without changing the live design.')

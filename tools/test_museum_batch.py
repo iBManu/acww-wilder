@@ -31,6 +31,7 @@ def native(uc,addr,size,ctx):
  elif addr==0x0206eec4:result=tray
  elif addr==0x0206eee8:
   u.mem_write(rec+0x1b22,struct.pack('<15H',*original));result=0
+ elif addr in (0x02014db8,0x02014b20,0x020149ec):result=1
  elif addr==0x0202e20c:result=int(allow)
  elif addr==0x02067d60:said.append(get(b,1));result=0
  elif addr in (0x02015048,0x0209e4a8,0x02098368):result=0
@@ -52,15 +53,36 @@ def batch(items,pre_donated=(),cancel=False):
  if cancel:
   # The vanilla cancelled picker restores its own backup before this callback.
   u.mem_write(rec+0x1b22,struct.pack('<15H',*original))
- call('hook_batch_donate',talk)
+ put(talk+0xb4,s['hook_batch_donate']|1);put(talk+0xb8,0)
+ put(talk+0xbc,0);put(talk+0xc0,0)
+ # Run the real native continuation dispatcher, including its B4/BC shuffle.
+ call(0x0225e134,talk)
+ if get(s['s_handoff_talk']):
+  assert list(struct.unpack('<15H',u.mem_read(rec+0x1b22,30)))==original
+  assert get(talk+0xb4)==s['batch_finish_receive']|1
+  assert get(talk+0xbc)==0
+  call(0x0225e134,talk)
+  assert get(talk+0xb4)==s['batch_finish_handoff']|1
+  call(0x0225e134,talk)
+  assert get(s['s_handoff_talk'])==0
+ assert get(talk+0xb4)==0 and get(talk+0xbc)==0
  return list(struct.unpack('<15H',u.mem_read(rec+0x1b22,30)))[:len(items)]
 assert batch([0x450c,0x450d,0x4510])==[0xfff1,0x450d,0xfff1]
-assert said[-1]==0xed
+assert said[-1]==0xf1
 assert batch([0x450c,0x4510],pre_donated=[0x450f])==[0x450c,0xfff1]
-assert said[-1]==0xed
+assert said[-1]==0xf1
 assert batch([0x450c,0x450d],pre_donated=[0x450e])==[0x450c,0x450d]
 assert said[-1]==0xee
-assert batch([0x3894,0x38e4])==[0xfff1,0x38e4] and said[-1]==0xed
+assert batch([0x3894,0x38e4])==[0xfff1,0x38e4] and said[-1]==0xf1
 assert batch([0x12b0,0x12b0,0x12ec])==[0xfff1,0x12b0,0xfff1]
+assert batch([0x12b0,0x12b0,0x12b0])==[0xfff1,0x12b0,0x12b0] and said[-1]==0xf2
 assert batch([0x450c,0x4510],cancel=True)==[0x450c,0x4510]
+for items,previous,expected in (([0x450c],(),[0xfff1]),([0x450c],[0x450f],[0x450c]),([],(),[])):
+ assert batch(items,pre_donated=previous)==expected
+ assert get(talk+0xc4)==0xffffffff and get(talk+0xca,2)==0xfff1
+ assert get(s['s_batch_talk'])==0 and get(s['s_batch_mode'],1)==0
+for returned in range(1,15):
+ assert batch([0x12b0]*(returned+1))==[0xfff1]+[0x12b0]*returned
+ assert said[-1]==(0xed if returned==14 else 0xf0+returned)
+assert not single,'Batch donations must never enter the single-picker hand-off'
 print('PASS native museum ledger: duplicates/rotations, previously donated fossils, mixed genuine/forged paintings, insects/fish and cancel preservation.')

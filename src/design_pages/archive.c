@@ -4,7 +4,7 @@
 
 typedef char CheckIndexSize[(sizeof(DpIndex) == DP_HEADER_BYTES) ? 1 : -1];
 
-static DpWord dp_hash(const void *data, unsigned size, DpWord seed) {
+DpWord dp_hash(const void *data, unsigned size, DpWord seed) {
     const DpByte *b = (const DpByte *)data;
     while (size--)
         seed = (seed ^ *b++) * 16777619u;

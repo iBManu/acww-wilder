@@ -164,7 +164,7 @@ assert bytes(card[0x2c000:0x2d000])==protected
 assert get(image+mark,1)==0xe2
 payload=bytes(card[0x2d000:0x2d77c]);assert payload[:4]==b'ATF6'
 h=sum(get(image+mark+stride*(j+1),1)<<(8*j) for j in range(4))
-assert fnv(payload,identity)==h
+assert fnv(payload,fnv(bytes(u.mem_read(town+2,10))))==h
 # Simulate the game's committed town marker and reload the custom archive.
 u.mem_write(town+mark,bytes([0xe2]))
 for j in range(4):put(town+mark+stride*(j+1),(h>>(8*j))&255,1)

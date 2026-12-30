@@ -6,6 +6,10 @@
 #ifndef ACWW_H
 #define ACWW_H
 
+/* Outdoor sitting/lamp interaction remains unreleased. Keep its source,
+ * but do not reserve live code/RAM for disabled interactions. */
+#define ACWW_OUTDOOR_INTERACTIONS_ENABLED 0
+
 typedef unsigned char      u8;
 typedef unsigned short     u16;
 typedef unsigned int       u32;

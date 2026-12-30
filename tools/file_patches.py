@@ -7,7 +7,9 @@ to the English text until translated).
 from pathlib import Path
 import struct
 
+from toolwheel_files import toolwheel_files
 import bmg_tool
+from region_resources import languages, table_path, item_name_offset
 from exotic_fruit_models import exotic_fruit_models
 from design_use_files import design_use_files
 from calendar_files import calendar_files
@@ -78,8 +80,8 @@ def fruit_stack_items(src: Path, dst: Path):
     for lang in LANGS:
         names = FRUIT_PLURALS.get(lang, FRUIT_PLURALS["ENG"])
         for fname, size in (("always.bin", 12), ("indoor.bin", 4), ("dma.bin", 20)):
-            rel = Path("item_info") / lang / fname
-            name_at = 3                           # dma.bin: EU records have 3 attribute bytes, then the name
+            rel = table_path(src,"item_info",lang,fname)
+            name_at = item_name_offset(src)        # regional attribute width
             if not (src / rel).exists():          # the US games (English only): no language folders, 2 attribute
                 rel = Path("item_info") / fname   # bytes (the EU's first two), the name at +2
                 name_at = 2
@@ -127,7 +129,7 @@ def shell_stack_items(src: Path, dst: Path):
     out=[]
     for lang in LANGS:
         for fname,size in (("always.bin",12),("indoor.bin",4),("dma.bin",20)):
-            rel=Path('item_info')/lang/fname
+            rel=table_path(src,'item_info',lang,fname)
             data=bytearray((dst/rel).read_bytes())
             vanilla=(src/rel).read_bytes()
             assert len(data)==0x600*size
@@ -143,7 +145,7 @@ def shell_stack_items(src: Path, dst: Path):
                     elif fname=='dma.bin':
                         # The icon carries the quantity; retain the full native,
                         # localized name instead of truncating it to prefix a count.
-                        rec[:3]=FRUIT_STACK_ATTR.get(lang,b'\xff\xff\xff')
+                        rec[:item_name_offset(src)]=FRUIT_STACK_ATTR.get(lang,b'\xff\xff\xff')[:item_name_offset(src)]
                     data[index*size:(index+1)*size]=rec
             (dst/rel).write_bytes(data);out.append(rel)
     return out
@@ -152,9 +154,10 @@ def shell_stack_items(src: Path, dst: Path):
 def exotic_fruit_items(src: Path, dst: Path):
     out = []
     for lang, names in EXOTIC_NAMES.items():
+        if lang not in languages(src):continue
         refs = (0x51A, 0x51C, 0x51B, 0x518, 0x519, 0x548, 0x51C)
         for fname, size in (("always.bin", 12), ("indoor.bin", 4), ("dma.bin", 20)):
-            rel = Path("item_info") / lang / fname
+            rel = table_path(src,"item_info",lang,fname)
             data = bytearray((dst / rel).read_bytes())
             vanilla = (src / rel).read_bytes()
             for species, (ref, (single, plural)) in enumerate(zip(refs, names)):
@@ -167,8 +170,8 @@ def exotic_fruit_items(src: Path, dst: Path):
                     elif fname == "dma.bin":
                         name = (single if n == 1 else f"{n} {plural}").encode("latin-1")
                         if n > 1:
-                            rec[:3] = FRUIT_STACK_ATTR.get(lang, b"\xff\xff\xff")
-                        rec[3:] = name.ljust(size - 3, b"\0")
+                            rec[:item_name_offset(src)] = FRUIT_STACK_ATTR.get(lang, b"\xff\xff\xff")[:item_name_offset(src)]
+                        rec[item_name_offset(src):] = name.ljust(size - item_name_offset(src), b"\0")
                     data[i*size:(i+1)*size] = rec
             (dst / rel).write_bytes(data)
             out.append(rel)
@@ -200,6 +203,26 @@ def museum_batch_text(src: Path, dst: Path):
         attr = bytearray(b.msgs[0x0F][1])
         for text in messages.get(lang, messages["ENG"]):
             b.msgs.append([bmg_tool.encode(text), bytes(attr)])
+        # Intermediate comments must not select a native return or farewell.
+        comment_attr = bytearray(b.msgs[0xEB][1]); comment_attr[4] = 0xFF
+        b.msgs[0xEB][1] = bytes(comment_attr)
+        # Keep the localized named reply; our continuation returns the fossil.
+        single_attr = bytearray(b.msgs[0x1B][1])
+        single_attr[4] = 0xFF  # continuation owns the return animation
+        b.msgs.append([bytes(b.msgs[0x1B][0]), bytes(single_attr)])
+        # Exact refused count, without a shared numeric substitution that could
+        # be overwritten by the fossil-name formatter.
+        partial = {
+            "ENG": "{7:0}Hoo! I've put the new\npieces on display. These\n%d must return to you.\nWe already have them, or\ncannot exhibit them here.\nThank you for thinking of us!",
+            "SPN": "{7:0}¡Uhú! Ya he expuesto\nlas piezas nuevas. Estas\n%d te las devuelvo.\nYa las tenemos o no\npodemos exponerlas aquí.\n¡Gracias por tu generosidad!",
+            "FRN": "{7:0}Hou! Les nouvelles pièces\nsont exposées. Je te rends\nces %d objets.\nNous les avons déjà, ou\nne pouvons pas les exposer.\nMerci de penser à nous!",
+            "GER": "{7:0}Huhu! Die neuen Stücke\nsind nun ausgestellt. Diese\n%d gebe ich dir zurück.\nWir haben sie schon oder\nkönnen sie nicht ausstellen.\nDanke für deine Spende!",
+            "ITA": "{7:0}Uhuh! I nuovi esemplari\nsono esposti. Ti restituisco\nquesti %d oggetti.\nLi abbiamo già, oppure\nnon possiamo esporli qui.\nGrazie per il pensiero!",
+        }
+        # Never occupy the FE/FF control IDs. A partial tray returns at most 14.
+        b.msgs[0xED] = [bmg_tool.encode(partial[lang] % 14), bytes(attr)]
+        for count in range(1,14):
+            b.msgs.append([bmg_tool.encode(partial[lang] % count), bytes(attr)])
         b.save(dst / rel)
         out.append(rel)
     return out
@@ -322,18 +345,18 @@ def _attic_texture_slots(data, standard):
 def attic_surface_materials(src: Path, dst: Path):
     """Expose the attic materials to the native renderer and give it safe copy targets."""
     out = []
-    standard = (src / "bg/t256/1002.nsbtx").read_bytes()
+    standard = lz10((src / "bg/t256/1002.nsbtx").read_bytes())
     for model in ("1003", "1008"):
         model_rel = Path("bg/a256") / f"{model}.arc"
         tex_rel = Path("bg/t256") / f"{model}.nsbtx"
-        data = (src / model_rel).read_bytes()
+        data = lz10((src / model_rel).read_bytes())
         for old in (b"m_attic_floor", b"m_attic_wall"):
             # Leave the original texture bindings intact so an undecorated attic looks the same.
             name = old.ljust(16, b"\0")
             assert data.count(name) == 1, f"{model_rel}: expected one {old!r}"
             data = data.replace(name, old.replace(b"attic", b"dummy").ljust(16, b"\0"))
         (dst / model_rel).write_bytes(data)
-        (dst / tex_rel).write_bytes(_attic_texture_slots((src / tex_rel).read_bytes(), standard))
+        (dst / tex_rel).write_bytes(_attic_texture_slots(lz10((src / tex_rel).read_bytes()), standard))
         out.extend((model_rel, tex_rel))
     return out
 
@@ -402,6 +425,7 @@ def design_page_text(src: Path, dst: Path):
                 "Scegli uno spazio e premi Y.\nPoi puoi usare il modello."),
     }
     for lang, lines in messages.items():
+        if lang not in languages(src):continue
         rel = Path("script") / lang / "message/obj/etc/error_.bmg"
         msg = bmg_tool.Bmg(src / rel)
         assert len(msg.msgs) == 0x20
@@ -416,7 +440,7 @@ def design_brush(src: Path, dst: Path):
     out = []
     for lang in LANGS:
         for file, size in (("always.bin", 12), ("dma.bin", 20)):
-            rel = Path("item_info") / lang / file
+            rel = table_path(src,"item_info",lang,file)
             # Fruit stacks use the same files; keep the edits made before this patch.
             data = bytearray((dst / rel).read_bytes())
             start = 0x596 * size
@@ -427,7 +451,7 @@ def design_brush(src: Path, dst: Path):
             else:
                 prefix = {"ENG": b"\x02\x00\xff", "FRN": b"\x02\x00\x01", "GER": b"\x03\x00\x01",
                           "ITA": b"\x02\x00\x01", "SPN": b"\x02\x00\x01"}[lang]
-                rec = (prefix + names[lang].encode("ascii")).ljust(size, b"\0")
+                rec = (prefix[:item_name_offset(src)] + names[lang].encode("ascii")).ljust(size, b"\0")
             data[start:start + size] = rec
             (dst / rel).write_bytes(data)
             out.append(rel)
@@ -540,16 +564,17 @@ def public_projects_text(src: Path, dst: Path):
     }
     out = []
     for lang, (other, works, question, build, remove, camp, back) in labels.items():
+        if lang not in languages(src):continue
         marker_name = {"ENG": "works gyroid", "SPN": "giroide de obras", "FRN": "gyroïde travaux",
                        "GER": "Bau-Gyroid", "ITA": "giroide lavori"}[lang]
         for name, size in (("always.bin", 12), ("indoor.bin", 4), ("dma.bin", 20)):
-            item_rel = Path("item_info") / lang / name
+            item_rel = table_path(src,"item_info",lang,name)
             data = bytearray((dst / item_rel).read_bytes())
             a = 0x597 * size
             assert not any(data[a:a+size])
             record = bytearray(data[0x549 * size:0x54A * size])
             if name == "dma.bin":
-                record[3:] = marker_name.encode("latin-1").ljust(17, b"\0")
+                record[item_name_offset(src):] = marker_name.encode("latin-1").ljust(size-item_name_offset(src), b"\0")
             data[a:a+size] = record
             (dst / item_rel).write_bytes(data)
             out.append(item_rel)
@@ -628,14 +653,16 @@ def public_projects_text(src: Path, dst: Path):
                     question = ("{7:0}¿Una {ff:0:08}obra urbana{ff:0:00}?{1:0:0f00} Vale.\nPuedes elegir el sitio y pagar\na plazos en el giroide.{1:1}"
                                 "{ff:0:04}(Menos mal que no me toca\ncargar con los ladrillos.){ff:0:00}{1:1}"
                                 "{7:b}Bueno, ¿qué vamos a hacer?")
+            from civic_dialogue import works_intro, paginate
+            question = works_intro(src, lang, name == "ypelican_")
             new = (
                 (question + "{2:5:a2a334}" + r"\n" +
                  r"\n".join((build, remove, back)), menu_attr),
                 (services + "{2:5:193534}" + r"\n" +
                  r"\n".join((donation, move, back)), menu_attr),
             )
-            msg.msgs.extend([[bmg_tool.encode(line), attrs] for line, attrs in new] +
-                            [[bmg_tool.encode(line), extra_attr] for line in replies])
+            msg.msgs.extend([[bmg_tool.encode(paginate(src,line)), attrs] for line, attrs in new] +
+                            [[bmg_tool.encode(paginate(src,line)), extra_attr] for line in replies])
             msg.save(dst / rel)
             out.append(rel)
         rel = Path("script") / lang / "message/sp/etc/sequence2_.bmg"
@@ -746,6 +773,8 @@ def public_projects_text(src: Path, dst: Path):
                      "Your wallet is too full.\nMake room and come back.",
                      "If you want to start another\nproject, come talk to me.\nI will keep the plans here!")
         msg.msgs.extend([[bmg_tool.encode(body), attrs] for body in work])
+        for idx in (*range(160,168), *range(179,191)):
+            msg.msgs[idx][0] = bmg_tool.encode(paginate(src,msg.text(idx)))
         msg.save(dst / rel)
         out.append(rel)
     return out
@@ -815,7 +844,7 @@ def campsite_models(src: Path, dst: Path):
     out = []
     for season in "sw":
         base = Path("str/arc/18") / f"str18{season}"
-        arc = (src / base.with_suffix(".arc")).read_bytes()
+        arc = lz10((src / base.with_suffix(".arc")).read_bytes())
         assert arc[:4] == b"NARC"
         fat = struct.unpack_from("<I", arc, 0x14)[0]
         assert arc[0x10 + fat:0x14 + fat] == b"BTNF"
@@ -827,9 +856,9 @@ def campsite_models(src: Path, dst: Path):
         mdl_at = struct.unpack_from("<I", bmd, 16)[0]
         mdl_len = struct.unpack_from("<I", bmd, mdl_at + 4)[0]
         mdl = bmd[mdl_at:mdl_at + mdl_len]
-        btx = (src / base.with_suffix(".nsbtx")).read_bytes()
+        btx = lz10((src / base.with_suffix(".nsbtx")).read_bytes())
         tex_at = struct.unpack_from("<I", btx, 16)[0]
-        shared = (src / f"str/house_pl/house_pl_{season}.nsbtx").read_bytes()
+        shared = lz10((src / f"str/house_pl/house_pl_{season}.nsbtx").read_bytes())
         shared = shared[find_tex0(shared):]
         palettes = struct.unpack_from("<I", shared, 0x38)[0]
         tex = campsite_tent_texture(btx[tex_at:], shared[palettes:])
@@ -852,6 +881,7 @@ def taxi_fruit_text(src: Path, dst: Path):
         "ITA": "{7:30}Arrr! Con tutta questa pioggia,\nil mio taxi finirà per\ngalleggiare in mare...\n{7:30}Se finiamo su un'isola\ndeserta, che frutto mangeresti\nogni giorno, mozzo?",
     }
     for lang, pages in labels.items():
+        if lang not in languages(src):continue
         pages=tuple(intros[lang]+"{2:7:"+page.split("{2:7:",1)[1] for page in pages)
         # Additional fruit is paused: second page offers peach, cherry, back.
         parts=pages[1].split("\n")
@@ -942,9 +972,24 @@ def storage_catalog_text(src,dst):
         yield rel
 
 
-EU_FILE_PATCHES = [calendar_files, storage_files, design_use_files, museum_batch_text, fruit_menu_text, attic_surface_materials,
+EU_FILE_PATCHES = [toolwheel_files, calendar_files, storage_files, design_use_files, museum_batch_text, fruit_menu_text, attic_surface_materials,
                    attic_phone_text, design_brush, design_page_text, public_projects_text, ambassador_files, campsite_models,
                    exotic_fruit_items, shell_stack_items, taxi_fruit_text, works_models, exotic_fruit_models, storage_catalog_text]
 
 from barrier_files import barrier_files
 EU_FILE_PATCHES.append(barrier_files)
+
+from ordinance_files import ordinance_files
+EU_FILE_PATCHES.append(ordinance_files)
+
+from glowing_spot_files import glowing_spot_files
+EU_FILE_PATCHES.append(glowing_spot_files)
+
+from crop_files import crop_items,crop_atlas,crop_shop_text,crop_seed_tool,crop_inventory_icons
+EU_FILE_PATCHES.extend([crop_items,crop_atlas,crop_shop_text,crop_seed_tool,crop_inventory_icons])
+
+from seed_visitor_files import seed_visitor_files
+EU_FILE_PATCHES.append(seed_visitor_files)
+
+from outdoor_sound_files import outdoor_sound_files
+EU_FILE_PATCHES.append(outdoor_sound_files)

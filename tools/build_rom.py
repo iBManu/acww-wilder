@@ -5,7 +5,7 @@ Builds the AC:WW+ ROM (build/acww_plus.nds; the US build: build/us/acww_plus.nds
 usage: py -3.12 tools/build_rom.py [--release] [--region eu|us]
 
 1. Compiles every src/*.c as one unit (build/acww_plus_unity.c) with Metrowerks mwccarm.exe.
-2. Links the ELF object at 0x01FFDC00 (unused ITCM tail) and writes build/payload.map.
+2. Links the ELF object at 0x01FFDB00 (unused ITCM tail) and writes build/payload.map.
 3. Copies fresh vanilla arm9/overlay binaries from the region's vanilla files (read only), appends the
    payload to itcm.bin, and applies tools/patches.py (each patch checks the vanilla bytes first).
 4. Runs dsd rom build.
@@ -50,8 +50,11 @@ OVERLAY_MAP = regions.overlay_map(REGION)
 MWCCARM_EXE = Path(acww_config.get("MWCCARM_EXE"))
 
 ITCM_BASE_ADDR = 0x01FF8000
-PAYLOAD_OFFSET_IN_ITCM = 0x5C00
-PAYLOAD_BASE_ADDR = ITCM_BASE_ADDR + PAYLOAD_OFFSET_IN_ITCM  # 0x01FFDC00
+# Both verified base ROMs end native ITCM at offset 0x5AE0. Reclaim only
+# unused padding, leaving 32 bytes before this payload; the length check below
+# rejects any future native image that would overlap it.
+PAYLOAD_OFFSET_IN_ITCM = 0x5B00
+PAYLOAD_BASE_ADDR = ITCM_BASE_ADDR + PAYLOAD_OFFSET_IN_ITCM  # 0x01FFDB00
 ITCM_END_ADDR = 0x02000000
 
 ARM9_BASE_ADDR = 0x02000000
@@ -73,10 +76,12 @@ def encode_thumb_bl(src_addr: int, target_addr: int) -> bytes:
 def compile_c_source(unity=None, obj=None, include_dir=None):
     unity = unity or UNITY_C
     obj = obj or OBJ_O
+    # Inline small heap helpers to fit the fixed arena; keep the other units
+    # unchanged. Both regional builders use these heap-unit filenames.
     cmd = [
         str(MWCCARM_EXE),
         "-O4,s",
-        "-inline", "off",
+        "-inline", "auto" if unity.name in ("acww_heap_unity.c", "heap.c") else "off",
         "-proc", "arm946e",
         "-thumb",
         "-interworking",
@@ -245,12 +250,13 @@ def module_info():
     return mods
 
 
-def apply_patches(syms):
+def apply_patches(syms, patches_override=None):
     from patches import PATCHES, RELEASE_DISABLED, EU_PATCHES, EU_REPLACED_HOOKS, EU_REPLACED_SITES
     mods = module_info()
     data = {}
     skip = [x for x in os.environ.get("ACWW_SKIP", "").split(",") if x]   # experiments: skip patches by value
     patches = [p for p in PATCHES if p[4] not in EU_REPLACED_HOOKS and p[:2] not in EU_REPLACED_SITES] + EU_PATCHES if REGION == "eu" else PATCHES
+    if patches_override is not None:patches = patches_override
     for mod, addr, kind, expect, value, note in patches:
         if REGION_ADDR is not None:      # EU module, address and bytes -> this region's
             if REGION_EXPECT.get(addr, "") is None:
@@ -295,7 +301,7 @@ def apply_patches(syms):
             shutil.copyfile(src, dst)
 
 
-def apply_file_patches():
+def apply_file_patches(extra_features=False):
     """Restores the files edited by the previous build, then applies tools/file_patches.py on fresh copies."""
     import file_patches
     from file_patches import FILE_PATCHES, EU_FILE_PATCHES
@@ -310,7 +316,7 @@ def apply_file_patches():
             else:
                 (dst / rel).unlink(missing_ok=True)
     done = []
-    for fn in FILE_PATCHES + (EU_FILE_PATCHES if REGION == "eu" else []):
+    for fn in FILE_PATCHES + (EU_FILE_PATCHES if REGION == "eu" or extra_features else []):
         for rel in fn(src, dst):
             done.append(str(rel).replace(chr(92), "/"))
             print(f"      files/{done[-1]}  ({fn.__name__})")
@@ -365,7 +371,7 @@ HEAP_OBJ_O = BUILD_DIR / "acww_heap.o"
 regions.make_vanilla(REGION)            # the US files are extracted from the owner's dump on first use
 _CONSTS = regions.build_constants(REGION)
 HEAP_CODE_BASE = _CONSTS["HEAP_CODE_BASE"]              # EU 0x0229F9A0
-HEAP_CODE_RESERVE = 0x10400 if REGION == "eu" else 0x2000
+HEAP_CODE_RESERVE = 0x13000 if REGION == "eu" else 0x2000
 ARENA_LO_LITERAL = _CONSTS["ARENA_LO_LITERAL"]          # EU 0x02117BD8, unk_autoload_2: SDK main arena lo
                                                         # (OS_InitArena / OS_GetInitArenaLo)
 AUTOLOAD2_BASE = _CONSTS["AUTOLOAD2_BASE"]              # EU 0x020E8180
@@ -375,18 +381,19 @@ HX_EXPORTS = ["hx_claim_vram", "hx_can_place", "hx_load_model", "hx_is_seat_mode
               "hx_sit_tick"]
 
 
-def build_heap_code(itcm_syms):
+def build_heap_code(itcm_syms, full_features=None):
     """src/heap/*.c -> autoload 4 at HEAP_CODE_BASE; the SDK main arena starts HEAP_CODE_RESERVE later."""
+    if full_features is None:full_features = REGION == "eu"
     files = sorted(p for p in (SRC_DIR / "heap").glob("*.c")
-                   if (REGION == "eu" and p.name != "museum_bulk.c")
-                   or (REGION != "eu" and not p.name.startswith("eu_")))
-    defines = "#define ACWW_EU_FEATURES 1\n" if REGION == "eu" else ""
+                   if (full_features and p.name != "museum_bulk.c")
+                   or (not full_features and not p.name.startswith("eu_")))
+    defines = "#define ACWW_EU_FEATURES 1\n" if full_features else ""
     HEAP_UNITY_C.write_text(defines + "".join(f'#include "{p.as_posix()}"' + chr(10) for p in files))
     compile_c_source(HEAP_UNITY_C, HEAP_OBJ_O)
     table = 4 * (1 + len(HX_EXPORTS))
     image, syms, _ = link_elf_object(HEAP_OBJ_O, HEAP_CODE_BASE + table, externs=itcm_syms)
     blob = struct.pack(f"<{1 + len(HX_EXPORTS)}I", HX_MAGIC, *[syms[n] | 1 for n in HX_EXPORTS]) + image
-    if REGION == "eu":
+    if full_features:
         from patches import EU_PATCHES
         # Some inlined scene checks retain the selected furniture in a saved register.
         # The veneer passes it to C without clobbering LR or the saved registers.
@@ -472,7 +479,7 @@ def main():
     print("[3/4] Patching binaries (fresh vanilla copies + tools/patches.py)...")
     vanilla_itcm = (VANILLA_EXTRACTED / "arm9" / "itcm.bin").read_bytes()
     if len(vanilla_itcm) > PAYLOAD_OFFSET_IN_ITCM:
-        raise RuntimeError("Vanilla itcm.bin is larger than expected payload offset 0x5C00")
+        raise RuntimeError("Vanilla itcm.bin is larger than expected payload offset 0x5B00")
     padded_itcm = bytearray(vanilla_itcm) + bytearray(PAYLOAD_OFFSET_IN_ITCM - len(vanilla_itcm)) + bytearray(payload)
     if os.environ.get("ACWW_NO_PAYLOAD") == "1":   # experiments: vanilla ITCM image
         padded_itcm = bytearray(vanilla_itcm)
@@ -512,6 +519,8 @@ def main():
         catalog_blob,catalog_syms,_=link_elf_object(obj,0x0229B980,externs={n:({**heap_syms,**syms})[n]|1 for n in imports})
         if 0x0229B980+len(catalog_blob)>HEAP_CODE_BASE:raise RuntimeError("Storage catalog overlaps permanent heap code")
         heap_syms.update({n:a for n,a in catalog_syms.items() if n and not n.startswith(("@",".")) and 0x0229B980<=a<0x0229B980+len(catalog_blob)})
+    from toolwheel_build import build_module
+    build_module(sys.modules[__name__],SRC_DIR/"toolwheel/module.c",EXTRACTED_DIR/"files/menu/toolwheel/module.bin",exports={**heap_syms,**syms})
     apply_patches({**heap_syms, **syms})
     if storage_blob is not None:
         overlay=EXTRACTED_DIR/"arm9_overlays/ov102.bin"

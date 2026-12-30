@@ -16,7 +16,7 @@ with Emu(ROM_VANILLA if which == "vanilla" else ROM_PLUS, str(save), port=port, 
         ic = e.c.cmd("event_counts")["insn9"]
         e.c.cmd("run_to_event", event="insn9", count=ic + stride, stall=2000)
         pc = e.regs()["r"][15]
-        if 0x01FFDC00 <= pc < 0x02000000 and which == "plus":
+        if 0x01FFDB00 <= pc < 0x02000000 and which == "plus":
             k = bisect.bisect_right(addrs, pc) - 1
             cnt["payload:" + (syms[k][1] if k >= 0 else "?")] += 1
         elif pc < 0x02000000: cnt["itcm/bios"] += 1
